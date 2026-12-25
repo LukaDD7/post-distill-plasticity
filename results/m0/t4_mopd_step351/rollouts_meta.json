@@ -1,0 +1,22 @@
+{
+  "job_type": "rollout_passk",
+  "checkpoint_id": "t4_mopd_step351",
+  "checkpoint_path": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/inputs/T4_ckpt",
+  "dataset": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m0/t4_val_m0_16.parquet",
+  "out": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m0/t4_mopd_step351/rollouts.parquet",
+  "shard_idx": 0,
+  "num_shards": 1,
+  "num_prompts": 16,
+  "n": 8,
+  "num_rollouts": 128,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": -1,
+  "max_new_tokens": 8192,
+  "seed": 42,
+  "mean_response_tokens": 2162.7265625,
+  "truncation_rate": 0.015625,
+  "format_valid_rate": 0.953125,
+  "accuracy": 0.7109375,
+  "elapsed_seconds": 486.02
+}

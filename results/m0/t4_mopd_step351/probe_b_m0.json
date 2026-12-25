@@ -1,0 +1,41 @@
+{
+  "probe": "B_forking_covariance",
+  "baseline": {
+    "path": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m0/t4_mopd_step351/token_stats.parquet",
+    "num_tokens": 276829,
+    "global_mean_entropy": 1.0609805639367456,
+    "local_q80_entropy": 1.2928394079208374,
+    "used_q80_threshold": 1.2928394079208374,
+    "fork_token_fraction": 0.20000433480596325,
+    "fork_mean_entropy": 4.132406508347491,
+    "non_fork_mean_entropy": 0.29310327454086876,
+    "mean_logprob": -0.97683349319086,
+    "top20_semantic_breakdown": {
+      "logical_fork": {
+        "count": 4878,
+        "share_of_top20": 0.08810302165549876,
+        "mean_entropy": 2.080279844077995
+      },
+      "math_symbol": {
+        "count": 2098,
+        "share_of_top20": 0.037892607509888564,
+        "mean_entropy": 2.283215912327071
+      },
+      "lexical_surface": {
+        "count": 48391,
+        "share_of_top20": 0.8740043708346127,
+        "mean_entropy": 4.419440786183399
+      }
+    },
+    "tail_covariance": {
+      "available": true,
+      "num_adv_tokens": 276829,
+      "mean_cov": 0.198094289546642,
+      "mean_abs_cov": 0.8631449283710722,
+      "kappa_0.01": 8.510839005196477,
+      "kappa_0.001": 19.471338485105463,
+      "kappa_0.0005": 20.879846984237584
+    }
+  },
+  "targets": {}
+}

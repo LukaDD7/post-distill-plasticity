@@ -1,0 +1,76 @@
+{
+  "probe": "A_support_matrix",
+  "src_path": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m0/t4_mopd_step351/rollouts.parquet",
+  "dst_path": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m0/t4_mopd_step351/rollouts.parquet",
+  "src_summary": {
+    "num_samples": 16,
+    "mean_format_rate": 0.953125,
+    "active_var_zone_rate": 0.4137987866997719,
+    "all_zero_rate": 0.0625,
+    "all_correct_rate": 0.5,
+    "support_coverage_rate": 0.9375,
+    "pass@1": 0.7109375,
+    "pass@4": 0.9053571428571429,
+    "pass@8": 0.9375
+  },
+  "dst_summary": {
+    "num_samples": 16,
+    "mean_format_rate": 0.953125,
+    "active_var_zone_rate": 0.4137987866997719,
+    "all_zero_rate": 0.0625,
+    "all_correct_rate": 0.5,
+    "support_coverage_rate": 0.9375,
+    "pass@1": 0.7109375,
+    "pass@4": 0.9053571428571429,
+    "pass@8": 0.9375
+  },
+  "src_by_domain": {
+    "comp": {
+      "num_samples": 8,
+      "active_var_zone_rate": 0.49014563858509064,
+      "pass@1": 0.765625,
+      "pass@4": 0.9892857142857143,
+      "pass@8": 1.0
+    },
+    "math": {
+      "num_samples": 8,
+      "active_var_zone_rate": 0.3374519348144531,
+      "pass@1": 0.65625,
+      "pass@4": 0.8214285714285714,
+      "pass@8": 0.875
+    }
+  },
+  "dst_by_domain": {
+    "comp": {
+      "num_samples": 8,
+      "active_var_zone_rate": 0.49014563858509064,
+      "pass@1": 0.765625,
+      "pass@4": 0.9892857142857143,
+      "pass@8": 1.0
+    },
+    "math": {
+      "num_samples": 8,
+      "active_var_zone_rate": 0.3374519348144531,
+      "pass@1": 0.65625,
+      "pass@4": 0.8214285714285714,
+      "pass@8": 0.875
+    }
+  },
+  "transitions": {
+    "num_common_samples": 16,
+    "point_estimates": {
+      "src_ok_dst_ok": 0.9375,
+      "src_ok_dst_fail_erosion": 0.0,
+      "src_fail_dst_ok_gain": 0.0,
+      "src_fail_dst_fail": 0.0625
+    },
+    "erosion_95ci": [
+      0.0,
+      0.0
+    ],
+    "gain_95ci": [
+      0.0,
+      0.0
+    ]
+  }
+}

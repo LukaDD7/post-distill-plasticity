@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "completed_at_utc": "2026-12-25T11:58:59.255456+00:00",
+  "checkpoint_id": "t4_mopd_step351",
+  "dataset": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m0/t4_val_m0_16.parquet",
+  "dataset_sha256": "c07c8b1afbb49e62697d39d3ee14afb935036f46dda141c578056ecebeda4d1f",
+  "n_rollouts": 8,
+  "seed": 42,
+  "artifacts": {
+    "rollouts": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m0/t4_mopd_step351/rollouts.parquet",
+    "rollouts_sha256": "1125f8d6659e1b4bd652a02ddec3223caf36ddbe15d90d60646051ccb3d0022f",
+    "token_stats": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m0/t4_mopd_step351/token_stats.parquet",
+    "token_stats_sha256": "d474fa088db5bb94c69260faafdf5d94a1615cdb276beaa337aede415aa0cfda"
+  },
+  "gates": {
+    "smoke_test": "pass",
+    "verify_rollouts": "pass",
+    "verify_token_stats": "pass",
+    "probes_abc_dry_check": "pass"
+  }
+}
