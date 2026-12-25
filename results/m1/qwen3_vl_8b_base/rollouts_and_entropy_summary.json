@@ -1,0 +1,65 @@
+{
+  "checkpoint_id": "qwen3_vl_8b_base",
+  "job_type": "rollout_and_entropy",
+  "n": 64,
+  "temperature": 1.0,
+  "top_p": 0.949999988079071,
+  "overall": {
+    "num_samples": 600,
+    "num_rollouts": 38400,
+    "accuracy": 0.6499479166666666,
+    "format_valid_rate": 0.9266666666666666,
+    "truncation_rate": 0.06544270833333334,
+    "mean_response_tokens": 1784.8683854166666,
+    "median_response_tokens": 556.0,
+    "all_zero_rate": 0.08666666666666667,
+    "all_correct_rate": 0.29,
+    "active_var_zone_rate": 0.6233333333333333,
+    "pass@1": 0.6499479166666666,
+    "pass@8": 0.8381855019185688,
+    "pass@16": 0.8735893557990577,
+    "pass@64": 0.9133333333333333
+  },
+  "by_domain": {
+    "comp": {
+      "num_samples": 280,
+      "num_rollouts": 17920,
+      "accuracy": 0.6095424107142857,
+      "format_valid_rate": 0.9608816964285715,
+      "truncation_rate": 0.035379464285714285,
+      "mean_response_tokens": 1250.0588169642858,
+      "median_response_tokens": 312.0,
+      "all_zero_rate": 0.10357142857142858,
+      "all_correct_rate": 0.24285714285714285,
+      "active_var_zone_rate": 0.6535714285714286,
+      "pass@1": 0.6095424107142857,
+      "pass@8": 0.8149937172788305,
+      "pass@16": 0.8535525565015551,
+      "pass@64": 0.8964285714285715
+    },
+    "math": {
+      "num_samples": 320,
+      "num_rollouts": 20480,
+      "accuracy": 0.685302734375,
+      "format_valid_rate": 0.896728515625,
+      "truncation_rate": 0.091748046875,
+      "mean_response_tokens": 2252.8267578125,
+      "median_response_tokens": 889.0,
+      "all_zero_rate": 0.071875,
+      "all_correct_rate": 0.33125,
+      "active_var_zone_rate": 0.596875,
+      "pass@1": 0.685302734375,
+      "pass@8": 0.8584783134783397,
+      "pass@16": 0.8911215551843729,
+      "pass@64": 0.928125
+    }
+  },
+  "token_stats": {
+    "num_tokens": 8517001,
+    "mean_entropy": 0.34760980502790234,
+    "std_entropy": 0.5170549663193426,
+    "q50_entropy": 0.0268072672188282,
+    "q80_entropy": 0.73792564868927,
+    "mean_logprob": -0.3057936798873788
+  }
+}

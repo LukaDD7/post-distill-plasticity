@@ -1,0 +1,82 @@
+{
+  "probe": "A_support_matrix",
+  "src_path": "artifacts/m1/qwen3_vl_8b_base/rollouts.parquet",
+  "dst_path": "artifacts/m1/t4_mopd_step351/rollouts.parquet",
+  "src_summary": {
+    "num_samples": 600,
+    "mean_format_rate": 0.9266666666666666,
+    "active_var_zone_rate": 0.3933327354990568,
+    "all_zero_rate": 0.08666666666666667,
+    "all_correct_rate": 0.29,
+    "support_coverage_rate": 0.9133333333333333,
+    "pass@1": 0.6499479166666666,
+    "pass@8": 0.8381855019185688,
+    "pass@16": 0.8735893557990579,
+    "pass@64": 0.9133333333333333
+  },
+  "dst_summary": {
+    "num_samples": 600,
+    "mean_format_rate": 0.9715625,
+    "active_var_zone_rate": 0.2354753120372638,
+    "all_zero_rate": 0.07333333333333333,
+    "all_correct_rate": 0.53,
+    "support_coverage_rate": 0.9266666666666666,
+    "pass@1": 0.7739583333333333,
+    "pass@8": 0.8875843365936344,
+    "pass@16": 0.9065822292893043,
+    "pass@64": 0.9266666666666666
+  },
+  "src_by_domain": {
+    "comp": {
+      "num_samples": 280,
+      "active_var_zone_rate": 0.4292114737711156,
+      "pass@1": 0.6095424107142857,
+      "pass@8": 0.8149937172788305,
+      "pass@16": 0.853552556501555,
+      "pass@64": 0.8964285714285715
+    },
+    "math": {
+      "num_samples": 320,
+      "active_var_zone_rate": 0.3619388395110052,
+      "pass@1": 0.685302734375,
+      "pass@8": 0.8584783134783397,
+      "pass@16": 0.8911215551843726,
+      "pass@64": 0.928125
+    }
+  },
+  "dst_by_domain": {
+    "comp": {
+      "num_samples": 280,
+      "active_var_zone_rate": 0.23534006530870977,
+      "pass@1": 0.755078125,
+      "pass@8": 0.8770776759394874,
+      "pass@16": 0.8970451973133825,
+      "pass@64": 0.9214285714285714
+    },
+    "math": {
+      "num_samples": 320,
+      "active_var_zone_rate": 0.23559365292474857,
+      "pass@1": 0.790478515625,
+      "pass@8": 0.8967776646660133,
+      "pass@16": 0.914927132268236,
+      "pass@64": 0.93125
+    }
+  },
+  "transitions": {
+    "num_common_samples": 600,
+    "point_estimates": {
+      "src_ok_dst_ok": 0.8933333333333333,
+      "src_ok_dst_fail_erosion": 0.02,
+      "src_fail_dst_ok_gain": 0.03333333333333333,
+      "src_fail_dst_fail": 0.05333333333333334
+    },
+    "erosion_95ci": [
+      0.01,
+      0.03166666666666667
+    ],
+    "gain_95ci": [
+      0.02,
+      0.04833333333333333
+    ]
+  }
+}

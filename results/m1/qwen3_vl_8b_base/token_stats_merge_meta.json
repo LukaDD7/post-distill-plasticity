@@ -1,0 +1,17 @@
+{
+  "kind": "token_stats",
+  "num_shards": 8,
+  "inputs": [
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/qwen3_vl_8b_base/shards/token_stats_shard_0.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/qwen3_vl_8b_base/shards/token_stats_shard_1.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/qwen3_vl_8b_base/shards/token_stats_shard_2.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/qwen3_vl_8b_base/shards/token_stats_shard_3.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/qwen3_vl_8b_base/shards/token_stats_shard_4.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/qwen3_vl_8b_base/shards/token_stats_shard_5.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/qwen3_vl_8b_base/shards/token_stats_shard_6.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/qwen3_vl_8b_base/shards/token_stats_shard_7.parquet"
+  ],
+  "out": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/qwen3_vl_8b_base/token_stats.parquet",
+  "num_rows": 8517001,
+  "num_samples": 600
+}
