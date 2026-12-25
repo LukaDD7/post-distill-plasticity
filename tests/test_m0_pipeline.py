@@ -9,6 +9,7 @@ import math
 import subprocess
 import sys
 import tempfile
+import unittest
 from pathlib import Path
 
 import torch
@@ -255,6 +256,26 @@ def test_real_t4_subset_and_manifest() -> None:
         assert validate_submit_manifest(bundle["job1_manifest"]) == []
         assert validate_submit_manifest(bundle["job2_manifest"]) == []
         assert bundle["qz_submit_args"]["gpu_count"] == 1
+
+
+class TestM0Pipeline(unittest.TestCase):
+    def test_sample_id_and_domain(self) -> None:
+        test_sample_id_and_domain()
+
+    def test_qwen_vl_message_conversion(self) -> None:
+        test_qwen_vl_message_conversion()
+
+    def test_real_t4_verifier(self) -> None:
+        test_real_t4_verifier()
+
+    def test_group_advantages(self) -> None:
+        test_group_advantages()
+
+    def test_exact_float32_entropy_and_invariants(self) -> None:
+        test_exact_float32_entropy_and_invariants()
+
+    def test_real_t4_subset_and_manifest(self) -> None:
+        test_real_t4_subset_and_manifest()
 
 
 def main() -> int:

@@ -56,12 +56,14 @@ def binary_search_temperature(
     target_entropy: float,
     *,
     tol: float = 0.01,
-    t_low: float = 1.0,
+    t_low: float = 0.5,
+    t_init: float = 1.0,
     t_high: float = 2.0,
     max_expand: int = 4,
     max_iters: int = 10,
+    t_min: float = 0.1,
 ) -> dict[str, Any]:
-    """Monotonic binary search for temperature T matching target_entropy within +/- tol."""
+    """Bidirectional monotonic binary search for temperature T matching target_entropy within +/- tol."""
     history: list[dict[str, float]] = []
 
     def _probe(t_val: float) -> float:
@@ -69,44 +71,108 @@ def binary_search_temperature(
         history.append({"temperature": float(t_val), "mean_entropy": ent, "delta": ent - target_entropy})
         return ent
 
-    lo = float(t_low)
-    hi = float(t_high)
-    ent_lo = _probe(lo)
-    if abs(ent_lo - target_entropy) <= tol:
+    lo_bound = float(t_low)
+    hi_bound = float(t_high)
+    if lo_bound <= 0.0 or hi_bound <= 0.0 or lo_bound > hi_bound:
+        raise ValueError(f"Invalid temperature bounds: t_low={lo_bound}, t_high={hi_bound}")
+
+    t_start = min(max(float(t_init), lo_bound), hi_bound)
+    ent_start = _probe(t_start)
+    best_t, best_ent = t_start, ent_start
+    if abs(ent_start - target_entropy) <= tol:
         return {
             "converged": True,
-            "best_temperature": lo,
-            "best_entropy": ent_lo,
+            "search_direction": "none",
+            "best_temperature": t_start,
+            "best_entropy": ent_start,
             "target_entropy": target_entropy,
-            "delta": ent_lo - target_entropy,
+            "delta": ent_start - target_entropy,
             "history": history,
         }
 
-    # If target entropy is already below ent(lo), do not expand upward (spec requires T >= 1.0).
-    if ent_lo > target_entropy:
+    def _update_best(t_val: float, ent_val: float) -> None:
+        nonlocal best_t, best_ent
+        if abs(ent_val - target_entropy) < abs(best_ent - target_entropy):
+            best_t, best_ent = t_val, ent_val
+
+    if ent_start > target_entropy:
+        search_direction = "downward"
+        hi, ent_hi = t_start, ent_start
+        lo = lo_bound if lo_bound < hi else max(float(t_min), hi * 0.5)
+        ent_lo = _probe(lo)
+        _update_best(lo, ent_lo)
+        if abs(ent_lo - target_entropy) <= tol:
+            return {
+                "converged": True,
+                "search_direction": search_direction,
+                "best_temperature": lo,
+                "best_entropy": ent_lo,
+                "target_entropy": target_entropy,
+                "delta": ent_lo - target_entropy,
+                "history": history,
+            }
+        expands = 0
+        while ent_lo > target_entropy and expands < max_expand and lo > float(t_min) + 1e-9:
+            hi, ent_hi = lo, ent_lo
+            next_lo = max(float(t_min), lo * 0.5)
+            if next_lo >= lo:
+                break
+            lo = next_lo
+            ent_lo = _probe(lo)
+            _update_best(lo, ent_lo)
+            if abs(ent_lo - target_entropy) <= tol:
+                return {
+                    "converged": True,
+                    "search_direction": search_direction,
+                    "best_temperature": lo,
+                    "best_entropy": ent_lo,
+                    "target_entropy": target_entropy,
+                    "delta": ent_lo - target_entropy,
+                    "history": history,
+                }
+            expands += 1
+    else:
+        search_direction = "upward"
+        lo, ent_lo = t_start, ent_start
+        hi = hi_bound if hi_bound > lo else lo * 1.5
+        ent_hi = _probe(hi)
+        _update_best(hi, ent_hi)
+        if abs(ent_hi - target_entropy) <= tol:
+            return {
+                "converged": True,
+                "search_direction": search_direction,
+                "best_temperature": hi,
+                "best_entropy": ent_hi,
+                "target_entropy": target_entropy,
+                "delta": ent_hi - target_entropy,
+                "history": history,
+            }
+        expands = 0
+        while ent_hi < target_entropy and expands < max_expand:
+            lo, ent_lo = hi, ent_hi
+            hi = hi * 1.5
+            ent_hi = _probe(hi)
+            _update_best(hi, ent_hi)
+            if abs(ent_hi - target_entropy) <= tol:
+                return {
+                    "converged": True,
+                    "search_direction": search_direction,
+                    "best_temperature": hi,
+                    "best_entropy": ent_hi,
+                    "target_entropy": target_entropy,
+                    "delta": ent_hi - target_entropy,
+                    "history": history,
+                }
+            expands += 1
+
+    if not (ent_lo <= target_entropy <= ent_hi):
         return {
             "converged": False,
-            "note": "Target checkpoint entropy at t_low already exceeds Base reference entropy.",
-            "best_temperature": lo,
-            "best_entropy": ent_lo,
-            "target_entropy": target_entropy,
-            "delta": ent_lo - target_entropy,
-            "history": history,
-        }
-
-    # Expand upper bound if target entropy exceeds ent(hi)
-    ent_hi = _probe(hi)
-    expands = 0
-    while ent_hi < target_entropy and expands < max_expand:
-        lo, ent_lo = hi, ent_hi
-        hi = hi * 1.5
-        ent_hi = _probe(hi)
-        expands += 1
-
-    best_t, best_ent = (lo, ent_lo) if abs(ent_lo - target_entropy) <= abs(ent_hi - target_entropy) else (hi, ent_hi)
-    if abs(best_ent - target_entropy) <= tol:
-        return {
-            "converged": True,
+            "search_direction": search_direction,
+            "note": (
+                f"Could not bracket target_entropy={target_entropy:.5f} within "
+                f"[{lo:.4f}, {hi:.4f}] (ent=[{ent_lo:.5f}, {ent_hi:.5f}])."
+            ),
             "best_temperature": best_t,
             "best_entropy": best_ent,
             "target_entropy": target_entropy,
@@ -117,11 +183,11 @@ def binary_search_temperature(
     for _ in range(max_iters):
         mid = 0.5 * (lo + hi)
         ent_mid = _probe(mid)
-        if abs(ent_mid - target_entropy) < abs(best_ent - target_entropy):
-            best_t, best_ent = mid, ent_mid
+        _update_best(mid, ent_mid)
         if abs(ent_mid - target_entropy) <= tol:
             return {
                 "converged": True,
+                "search_direction": search_direction,
                 "best_temperature": mid,
                 "best_entropy": ent_mid,
                 "target_entropy": target_entropy,
@@ -135,6 +201,7 @@ def binary_search_temperature(
 
     return {
         "converged": abs(best_ent - target_entropy) <= tol,
+        "search_direction": search_direction,
         "best_temperature": best_t,
         "best_entropy": best_ent,
         "target_entropy": target_entropy,
@@ -397,7 +464,8 @@ def main() -> int:
     parser.add_argument("--dtype", default="bfloat16")
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.85)
     parser.add_argument("--chunk-size", type=int, default=256)
-    parser.add_argument("--t-low", type=float, default=1.0)
+    parser.add_argument("--t-low", type=float, default=0.5)
+    parser.add_argument("--t-init", type=float, default=1.0)
     parser.add_argument("--t-high", type=float, default=2.0)
     parser.add_argument("--tol", type=float, default=0.01)
     parser.add_argument("--max-iters", type=int, default=8)
@@ -512,6 +580,7 @@ def main() -> int:
         target_entropy=base_ent,
         tol=args.tol,
         t_low=args.t_low,
+        t_init=args.t_init,
         t_high=args.t_high,
         max_iters=args.max_iters,
     )
@@ -521,6 +590,9 @@ def main() -> int:
         "base_checkpoint_id": args.base_checkpoint_id,
         "num_prompts": len(subset),
         "n_rollouts": args.n_rollouts,
+        "t_low": args.t_low,
+        "t_init": args.t_init,
+        "t_high": args.t_high,
         "tol_nat": args.tol,
         "elapsed_seconds": round(time.monotonic() - t0, 2),
         **res,

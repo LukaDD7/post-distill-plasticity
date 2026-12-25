@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import unittest
 from pathlib import Path
 
 import torch
@@ -16,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from mcp_jobs.build_m1_manifests import build_m1_plan, check_m0_gate
-from mcp_jobs.common import compute_sample_id
+from mcp_jobs.common import compute_group_advantages, compute_sample_id
 from mcp_jobs.job1_rollout_passk import write_rollouts
 from mcp_jobs.job1b_iso_entropy_calibrate import (
     binary_search_temperature,
@@ -25,7 +26,9 @@ from mcp_jobs.job1b_iso_entropy_calibrate import (
 from mcp_jobs.job2_logprob_entropy import write_token_stats
 from mcp_jobs.job4_grad_geometry import (
     MODULE_GROUPS,
+    _build_modules_payload,
     accumulate_group_gradients,
+    accumulate_pg_group_gradients,
     build_module_param_groups,
     classify_param_group,
     compute_filter_wise_sharpness,
@@ -33,6 +36,7 @@ from mcp_jobs.job4_grad_geometry import (
     select_disjoint_domain_batches,
 )
 from mcp_jobs.merge_shards import merge_shard_files
+from probes.parse_val_jsonl_curve import build_val_jsonl_curve
 
 
 class DummyQwen3VLConfig:
@@ -207,7 +211,140 @@ def test_grad_geometry_zero_mutation_and_probe_d() -> None:
         assert proc.returncode == 0, proc.stderr
         rep = json.loads(out_p.read_text())
         assert set(rep["module_alignments"].keys()) == set(MODULE_GROUPS)
+        assert "module_alignments_pg" not in rep
         assert len(rep["basin_sharpness"]["by_rho"]) == 3
+
+
+def test_grad_geometry_modules_pg_and_untruncated_token_share() -> None:
+    torch.manual_seed(321)
+    model = DummyQwen3VLForCG(vocab=32, d=12, num_layers=12).eval()
+    groups = build_module_param_groups(model)
+    group_param_counts = {g: sum(p.numel() for _, p in plist) for g, plist in groups.items()}
+    before_weights = {n: p.detach().clone() for n, p in model.named_parameters()}
+
+    def _make_pg_batch(seed_offset: int, dom: str, n_prompts: int = 10, n_zero_var: int = 2) -> list[dict]:
+        gen = torch.Generator().manual_seed(seed_offset)
+        rollout_meta = []
+        for p_idx in range(n_prompts):
+            sid = f"{dom}_{seed_offset}_p{p_idx}"
+            for r_idx in range(8):
+                if p_idx < n_zero_var:
+                    correct = True  # zero-variance prompt -> advantage 0
+                else:
+                    correct = r_idx < 4
+                rollout_meta.append({"sample_id": sid, "rollout_idx": r_idx, "correct": correct})
+        adv_map = compute_group_advantages(rollout_meta)
+        items = []
+        for rec in rollout_meta:
+            sid = rec["sample_id"]
+            r_idx = rec["rollout_idx"]
+            p_ids = torch.randint(0, 32, (1, 5), generator=gen)
+            r_ids = torch.randint(0, 32, (1, 4), generator=gen)
+            items.append(
+                {
+                    "sample_id": sid,
+                    "domain": dom,
+                    "rollout_idx": r_idx,
+                    "input_ids": torch.cat([p_ids, r_ids], dim=1),
+                    "prompt_len": 5,
+                    "resp_len": 4,
+                    "raw_resp_len": 6000 if dom == "math" else 1000,
+                    "advantage": adv_map[(sid, r_idx)],
+                    "target_ids": r_ids[0],
+                    "extra": {},
+                }
+            )
+        return items
+
+    math_a = _make_pg_batch(101, "math", n_prompts=10, n_zero_var=2)
+    math_b = _make_pg_batch(102, "math", n_prompts=10, n_zero_var=2)
+    comp_a = _make_pg_batch(201, "comp", n_prompts=10, n_zero_var=2)
+    comp_b = _make_pg_batch(202, "comp", n_prompts=10, n_zero_var=2)
+
+    pg_grads = {}
+    for key, batch in (
+        (("math", "A"), math_a),
+        (("math", "B"), math_b),
+        (("comp", "A"), comp_a),
+        (("comp", "B"), comp_b),
+    ):
+        g_pg, stats = accumulate_pg_group_gradients(
+            model,
+            batch,
+            groups,
+            device=torch.device("cpu"),
+            chunk_size=2,
+            min_nonzero_adv_prompts=8,
+        )
+        pg_grads[key] = g_pg
+        assert stats["nonzero_adv_prompts"] == 8
+        assert stats["active_rollouts"] == 64
+        assert stats["skipped_rollouts"] == 16
+        assert stats["active_tokens"] == 64 * 4
+
+    # Zero-advantage rollouts must not alter PG gradients.
+    active_only_math_a = [it for it in math_a if abs(it["advantage"]) >= 1e-8]
+    g_active_only, _ = accumulate_pg_group_gradients(
+        model,
+        active_only_math_a,
+        groups,
+        device=torch.device("cpu"),
+        chunk_size=2,
+        min_nonzero_adv_prompts=8,
+    )
+    for g in MODULE_GROUPS:
+        assert torch.allclose(pg_grads[("math", "A")][g], g_active_only[g], atol=1e-6)
+
+    # Fewer than 8 non-zero-advantage prompts must raise explicit ValueError.
+    too_few = _make_pg_batch(301, "math", n_prompts=10, n_zero_var=4)  # only 6 nonzero prompts
+    try:
+        accumulate_pg_group_gradients(
+            model,
+            too_few,
+            groups,
+            device=torch.device("cpu"),
+            chunk_size=2,
+            min_nonzero_adv_prompts=8,
+        )
+    except ValueError as exc:
+        assert "at least 8" in str(exc)
+    else:
+        raise AssertionError("Expected ValueError when non-zero-advantage prompts < 8")
+
+    for n, p in model.named_parameters():
+        assert torch.equal(before_weights[n], p.detach()), f"Weight mutated for {n} during PG!"
+
+    # Raw untruncated token counts (math 6x comp) must drive token_share rather than truncated counts (1:1).
+    raw_counts = {"math": 60000, "comp": 10000}
+    trunc_counts = {"math": 512, "comp": 512}
+    modules_nll = _build_modules_payload(pg_grads, group_param_counts, raw_counts, trunc_counts, grad_mode="nll")
+    modules_pg = _build_modules_payload(pg_grads, group_param_counts, raw_counts, trunc_counts, grad_mode="pg")
+    assert modules_pg["late_mlp"]["grad_mode"] == "pg"
+    assert modules_pg["late_mlp"]["token_counts"] == raw_counts
+    assert modules_pg["late_mlp"]["raw_untruncated_token_counts"] == raw_counts
+    assert modules_pg["late_mlp"]["truncated_grad_token_counts"] == trunc_counts
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        in_p = Path(tmpdir) / "grad_stats_pg.json"
+        out_p = Path(tmpdir) / "probe_d_pg.json"
+        in_p.write_text(
+            json.dumps({"checkpoint_id": "dummy_pg", "modules": modules_nll, "modules_pg": modules_pg}),
+            encoding="utf-8",
+        )
+        proc = subprocess.run(
+            [sys.executable, "probes/domain_geometry.py", "--input", str(in_p), "--out", str(out_p)],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        assert proc.returncode == 0, proc.stderr
+        rep = json.loads(out_p.read_text())
+        assert set(rep["module_alignments"].keys()) == set(MODULE_GROUPS)
+        assert set(rep["module_alignments_pg"].keys()) == set(MODULE_GROUPS)
+        assert rep["module_alignments"]["late_mlp"]["grad_mode"] == "nll"
+        assert rep["module_alignments_pg"]["late_mlp"]["grad_mode"] == "pg"
+        math_share = rep["module_alignments_pg"]["late_mlp"]["token_share"]["math"]
+        assert abs(math_share - (60000.0 / 70000.0)) < 1e-6
 
 
 def test_disjoint_domain_batches() -> None:
@@ -231,22 +368,166 @@ def test_iso_entropy_binary_search_and_scaled_entropy() -> None:
     torch.manual_seed(9)
     hidden = torch.randn(10, 8)
     head = torch.nn.Linear(8, 32, bias=False)
+    e05, _ = compute_exact_scaled_entropy_from_hidden(hidden, head, temperature=0.5, chunk_size=4)
     e1, cnt1 = compute_exact_scaled_entropy_from_hidden(hidden, head, temperature=1.0, chunk_size=4)
     e2, cnt2 = compute_exact_scaled_entropy_from_hidden(hidden, head, temperature=2.0, chunk_size=4)
     assert cnt1 == 10 and cnt2 == 10
-    assert (e2 / cnt2) > (e1 / cnt1)
+    assert (e05 / 10.0) < (e1 / cnt1) < (e2 / cnt2)
 
-    target = 0.5 * (e1 / cnt1 + e2 / cnt2)
-    res = binary_search_temperature(
-        lambda t: compute_exact_scaled_entropy_from_hidden(hidden, head, temperature=t, chunk_size=4)[0] / 10.0,
-        target_entropy=target,
+    eval_fn = lambda t: compute_exact_scaled_entropy_from_hidden(hidden, head, temperature=t, chunk_size=4)[0] / 10.0
+
+    # Upward search (T > 1.0)
+    target_hi = 0.5 * (e1 / cnt1 + e2 / cnt2)
+    res_up = binary_search_temperature(
+        eval_fn,
+        target_entropy=target_hi,
         tol=0.005,
-        t_low=1.0,
+        t_low=0.5,
+        t_init=1.0,
         t_high=2.0,
         max_iters=12,
     )
-    assert res["converged"] is True
-    assert abs(res["best_entropy"] - target) <= 0.005
+    assert res_up["converged"] is True
+    assert res_up["search_direction"] == "upward"
+    assert 1.0 < res_up["best_temperature"] < 2.0
+    assert abs(res_up["best_entropy"] - target_hi) <= 0.005
+
+    # Downward search (T < 1.0 when ent(1.0) > target_entropy)
+    target_lo = 0.5 * (e05 / 10.0 + e1 / cnt1)
+    res_down = binary_search_temperature(
+        eval_fn,
+        target_entropy=target_lo,
+        tol=0.005,
+        t_low=0.5,
+        t_init=1.0,
+        t_high=2.0,
+        max_iters=12,
+    )
+    assert res_down["converged"] is True
+    assert res_down["search_direction"] == "downward"
+    assert 0.5 < res_down["best_temperature"] < 1.0
+    assert abs(res_down["best_entropy"] - target_lo) <= 0.005
+
+    # Unreachable target must return converged=False
+    res_fail = binary_search_temperature(
+        lambda t: 1.5,
+        target_entropy=0.3,
+        tol=0.01,
+        t_low=0.5,
+        t_init=1.0,
+        t_high=2.0,
+        max_expand=2,
+        max_iters=4,
+    )
+    assert res_fail["converged"] is False
+    assert res_fail["search_direction"] == "downward"
+
+
+def test_iso_entropy_rollout_non_converged_gate_fails_fast() -> None:
+    with tempfile.TemporaryDirectory() as tmpdir:
+        out_dir = Path(tmpdir) / "iso_fail_gate"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        calib_json = out_dir / "iso_entropy_calibration.json"
+        calib_json.write_text(
+            json.dumps(
+                {
+                    "converged": False,
+                    "best_temperature": 1.0,
+                    "best_entropy": 1.002,
+                    "target_entropy": 0.359,
+                }
+            ),
+            encoding="utf-8",
+        )
+        proc = subprocess.run(
+            [
+                "bash",
+                "mcp_jobs/run_m1_probe_worker.sh",
+                "--mode",
+                "iso_entropy_rollout",
+                "--checkpoint-id",
+                "t4_mopd_step351",
+                "--out-dir",
+                str(out_dir),
+                "--num-gpus",
+                "1",
+                "--python",
+                sys.executable,
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        assert proc.returncode != 0, "Non-converged iso-entropy calibration must fail fast!"
+        combined = proc.stdout + "\n" + proc.stderr
+        assert "Iso-entropy calibration did not converge" in combined
+        assert not list((out_dir / "shards").glob("*.parquet"))
+
+
+def test_parse_val_jsonl_curve() -> None:
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        val_dir = tmp / "validation"
+        val_dir.mkdir()
+
+        step_specs = {
+            0: [
+                {"output": "a" * 800 + "</think><answer>1</answer>", "acc": 1.0, "format_ok": 1.0},
+                {"output": "b" * 10000 + "</think><answer>2</answer>", "acc": 1.0, "format_ok": 1.0},
+            ],
+            100: [
+                {"output": "a" * 800 + "</think><answer>1</answer>", "acc": 1.0, "format_ok": 1.0},
+                {"output": "b" * 10000 + "</think><answer>2</answer>", "acc": 1.0, "format_ok": 1.0},
+            ],
+            200: [
+                {"output": "a" * 800 + "</think><answer>1</answer>", "acc": 1.0, "format_ok": 1.0},
+                {"output": "c" * 33000, "acc": 0.0, "format_ok": 0.0},
+            ],
+            250: [
+                {"output": "c" * 20000, "acc": 0.0, "format_ok": 0.0},
+                {"output": "c" * 34000, "acc": 0.0, "format_ok": 0.0},
+            ],
+            300: [
+                {"output": "c" * 22000, "acc": 0.0, "format_ok": 0.0},
+                {"output": "c" * 34000, "acc": 0.0, "format_ok": 0.0},
+            ],
+        }
+        for step, rows in step_specs.items():
+            (val_dir / f"{step}.jsonl").write_text(
+                "\n".join(json.dumps(r) for r in rows) + "\n",
+                encoding="utf-8",
+            )
+
+        report = build_val_jsonl_curve(val_dir, steps=[0, 100, 200, 250, 300], tokenizer_path=None, max_new_tokens=8192)
+        assert report["steps_order"] == [0, 100, 200, 250, 300]
+        assert report["eval_mode"] == "greedy_val_jsonl"
+        assert abs(report["steps"]["0"]["format_survival"] - 1.0) < 1e-6
+        assert abs(report["steps"]["200"]["truncation_rate"] - 0.5) < 1e-6
+        assert "0_2k" in report["steps"]["200"]["by_length_bucket"]
+        assert "4k_8k+" in report["steps"]["200"]["by_length_bucket"]
+        assert report["steps"]["200"]["by_length_bucket"]["4k_8k+"]["format_survival"] == 0.0
+        assert report["steps"]["250"]["eos_format_survival"] == 0.0
+
+        out_json = tmp / "val_curve.json"
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "probes/parse_val_jsonl_curve.py",
+                "--val-dir",
+                str(val_dir),
+                "--steps",
+                "0,100,200,250,300",
+                "--approx-tokens",
+                "--out",
+                str(out_json),
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        assert proc.returncode == 0, proc.stderr
+        cli_rep = json.loads(out_json.read_text(encoding="utf-8"))
+        assert len(cli_rep["trajectory"]) == 5
 
 
 def test_merge_shards_parquet_fast() -> None:
@@ -345,11 +626,43 @@ def test_m1_manifest_builder_and_m0_gate() -> None:
         assert "qwen3_vl_8b_base_grad_geometry" in plan["jobs"]
 
 
+class TestM1Pipeline(unittest.TestCase):
+    def test_param_group_classification(self) -> None:
+        test_param_group_classification()
+
+    def test_grad_geometry_zero_mutation_and_probe_d(self) -> None:
+        test_grad_geometry_zero_mutation_and_probe_d()
+
+    def test_grad_geometry_modules_pg_and_untruncated_token_share(self) -> None:
+        test_grad_geometry_modules_pg_and_untruncated_token_share()
+
+    def test_disjoint_domain_batches(self) -> None:
+        test_disjoint_domain_batches()
+
+    def test_iso_entropy_binary_search_and_scaled_entropy(self) -> None:
+        test_iso_entropy_binary_search_and_scaled_entropy()
+
+    def test_iso_entropy_rollout_non_converged_gate_fails_fast(self) -> None:
+        test_iso_entropy_rollout_non_converged_gate_fails_fast()
+
+    def test_parse_val_jsonl_curve(self) -> None:
+        test_parse_val_jsonl_curve()
+
+    def test_merge_shards_parquet_fast(self) -> None:
+        test_merge_shards_parquet_fast()
+
+    def test_m1_manifest_builder_and_m0_gate(self) -> None:
+        test_m1_manifest_builder_and_m0_gate()
+
+
 def main() -> int:
     test_param_group_classification()
     test_grad_geometry_zero_mutation_and_probe_d()
+    test_grad_geometry_modules_pg_and_untruncated_token_share()
     test_disjoint_domain_batches()
     test_iso_entropy_binary_search_and_scaled_entropy()
+    test_iso_entropy_rollout_non_converged_gate_fails_fast()
+    test_parse_val_jsonl_curve()
     test_merge_shards_parquet_fast()
     test_m1_manifest_builder_and_m0_gate()
     print("[PASS] All M1 Phase-1 probe CPU unit & integration tests passed.")

@@ -95,7 +95,11 @@ echo "[M1] Toolchain: ninja=$(command -v ninja || echo MISSING) nvcc=$(command -
 
 cd "$REPO_ROOT"
 
-nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv,noheader
+if command -v nvidia-smi >/dev/null 2>&1; then
+    nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv,noheader
+else
+    echo "[M1] nvidia-smi unavailable (non-GPU host)"
+fi
 
 run_sharded_job1() {
     local temp_val="$1"
@@ -236,6 +240,9 @@ case "$MODE" in
             --top-p "$TOP_P"
             --max-new-tokens "$MAX_NEW_TOKENS"
             --chunk-size "$CHUNK_SIZE"
+            --t-low 0.5
+            --t-init 1.0
+            --t-high 2.0
             --seed "$SEED"
             --out "$CALIB_JSON"
         )
@@ -258,6 +265,9 @@ case "$MODE" in
                 --top-p "$TOP_P"
                 --max-new-tokens "$MAX_NEW_TOKENS"
                 --chunk-size "$CHUNK_SIZE"
+                --t-low 0.5
+                --t-init 1.0
+                --t-high 2.0
                 --seed "$SEED"
                 --out "$CALIB_JSON"
             )
@@ -266,7 +276,7 @@ case "$MODE" in
             fi
             CUDA_VISIBLE_DEVICES=0 "$PYTHON_BIN" mcp_jobs/job1b_iso_entropy_calibrate.py "${CALIB_ARGS[@]}"
         fi
-        CAL_TEMP=$("$PYTHON_BIN" -c "import json; d=json.load(open('$CALIB_JSON')); print(d['best_temperature'])")
+        CAL_TEMP=$("$PYTHON_BIN" -c "import json,sys; d=json.load(open('$CALIB_JSON')); assert d.get('converged'), f'Iso-entropy calibration did not converge: {d}'; print(d['best_temperature'])")
         echo "[M1] Calibrated temperature T=$CAL_TEMP -> launching Job 1B rollouts (n=$N_ROLLOUTS)..."
         run_sharded_job1 "$CAL_TEMP" "$OUT_DIR/rollouts.parquet"
         ;;

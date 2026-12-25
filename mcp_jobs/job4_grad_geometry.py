@@ -42,6 +42,7 @@ from mcp_jobs.common import (
     DEFAULT_MIN_PIXELS,
     atomic_write_json,
     build_qwen_vl_messages,
+    compute_group_advantages,
     decode_pil_images,
     load_prompt_dataset,
     resolve_checkpoint_path,
@@ -155,14 +156,22 @@ def cosine_similarity_cpu(v1: torch.Tensor, v2: torch.Tensor) -> float:
     return float(torch.dot(a, b).item() / (n1 * n2))
 
 
-def prepare_sample_tensors(
+def _raw_response_token_count(rollout_row: dict[str, Any]) -> int:
+    """Return full untruncated response token count from rollout record."""
+    val = rollout_row.get("response_tokens")
+    if val is not None:
+        return int(val)
+    saved_ids = rollout_row.get("response_token_ids")
+    if saved_ids is not None:
+        return len(saved_ids)
+    return 0
+
+
+def prepare_prompt_inputs(
     prompt_row: dict[str, Any],
-    rollout_row: dict[str, Any],
     processor: Any,
-    *,
-    max_response_tokens: int | None = None,
 ) -> dict[str, Any]:
-    """Tokenize prompt + saved response tokens into CPU tensors ready for NLL forward/backward."""
+    """Decode images and tokenize prompt once so multiple rollouts can share prompt tensors."""
     pil_images = decode_pil_images(prompt_row.get("images"))
     messages = build_qwen_vl_messages(prompt_row["prompt"], num_images=len(pil_images))
     prompt_text = processor.apply_chat_template(
@@ -175,13 +184,31 @@ def prepare_sample_tensors(
         images=pil_images if pil_images else None,
         return_tensors="pt",
     )
+    return {
+        "sample_id": str(prompt_row["sample_id"]),
+        "domain": str(prompt_row["domain"]),
+        "prompt_inputs": prompt_inputs,
+    }
+
+
+def attach_response_tensors(
+    prompt_bundle: dict[str, Any],
+    rollout_row: dict[str, Any],
+    tokenizer: Any,
+    *,
+    max_response_tokens: int | None = None,
+    advantage: float = 0.0,
+) -> dict[str, Any]:
+    """Combine a prepared prompt bundle with a rollout's response tokens."""
+    prompt_inputs = prompt_bundle["prompt_inputs"]
     saved_ids = rollout_row.get("response_token_ids")
     if saved_ids is not None and len(saved_ids) > 0:
         resp_ids = [int(t) for t in saved_ids]
     else:
-        resp_ids = processor.tokenizer.encode(str(rollout_row["response_text"]), add_special_tokens=False)
+        resp_ids = tokenizer.encode(str(rollout_row["response_text"]), add_special_tokens=False)
     if not resp_ids:
-        raise ValueError(f"Empty response tokens for sample_id={prompt_row['sample_id']}")
+        raise ValueError(f"Empty response tokens for sample_id={prompt_bundle['sample_id']}")
+    raw_resp_len = _raw_response_token_count(rollout_row) or len(resp_ids)
     if max_response_tokens is not None and max_response_tokens > 0:
         resp_ids = resp_ids[:max_response_tokens]
 
@@ -201,14 +228,36 @@ def prepare_sample_tensors(
         extra["mm_token_type_ids"] = torch.cat([mm_p, mm_r], dim=1)
 
     return {
-        "sample_id": str(prompt_row["sample_id"]),
-        "domain": str(prompt_row["domain"]),
+        "sample_id": prompt_bundle["sample_id"],
+        "domain": prompt_bundle["domain"],
+        "rollout_idx": int(rollout_row.get("rollout_idx", 0)),
         "input_ids": full_ids,
         "prompt_len": prompt_len,
         "resp_len": resp_len,
+        "raw_resp_len": int(raw_resp_len),
+        "advantage": float(advantage),
         "target_ids": resp_tensor[0],
         "extra": extra,
     }
+
+
+def prepare_sample_tensors(
+    prompt_row: dict[str, Any],
+    rollout_row: dict[str, Any],
+    processor: Any,
+    *,
+    max_response_tokens: int | None = None,
+    advantage: float = 0.0,
+) -> dict[str, Any]:
+    """Tokenize prompt + saved response tokens into CPU tensors ready for NLL/PG forward/backward."""
+    prompt_bundle = prepare_prompt_inputs(prompt_row, processor)
+    return attach_response_tensors(
+        prompt_bundle,
+        rollout_row,
+        processor.tokenizer,
+        max_response_tokens=max_response_tokens,
+        advantage=advantage,
+    )
 
 
 def forward_response_nll_sum(
@@ -292,6 +341,109 @@ def accumulate_group_gradients(
     if device.type == "cuda":
         torch.cuda.empty_cache()
     return flat_grads, total_tokens, total_loss_val / float(total_tokens)
+
+
+def accumulate_pg_group_gradients(
+    model: torch.nn.Module,
+    items: list[dict[str, Any]],
+    groups: dict[str, list[tuple[str, torch.nn.Parameter]]],
+    *,
+    device: torch.device,
+    chunk_size: int = 256,
+    adv_eps: float = 1e-8,
+    min_nonzero_adv_prompts: int = 8,
+) -> tuple[dict[str, torch.Tensor], dict[str, Any]]:
+    """Compute exact group-advantage-weighted policy gradients without mutating model weights.
+
+    Minimizing L_PG = (1 / N_tok) * sum_i A_hat_i * NLL_sum(y_i) increases log-prob for A_hat_i > 0
+    and decreases it for A_hat_i < 0. Rollouts with |A_hat_i| < adv_eps are skipped.
+    """
+    active_items = [it for it in items if abs(float(it.get("advantage", 0.0))) >= adv_eps]
+    nonzero_prompts = {str(it["sample_id"]) for it in active_items}
+    if len(nonzero_prompts) < int(min_nonzero_adv_prompts):
+        raise ValueError(
+            f"PG batch has only {len(nonzero_prompts)} non-zero-advantage prompts; "
+            f"require at least {min_nonzero_adv_prompts}."
+        )
+
+    total_active_tokens = sum(int(it["resp_len"]) for it in active_items)
+    if total_active_tokens <= 0:
+        raise ValueError("PG batch has 0 active response tokens.")
+
+    model.zero_grad(set_to_none=True)
+    total_pg_loss_val = 0.0
+    for idx, item in enumerate(active_items, start=1):
+        adv = float(item["advantage"])
+        nll_sum, _ = forward_response_nll_sum(model, item, device=device, chunk_size=chunk_size)
+        total_pg_loss_val += adv * float(nll_sum.detach().item())
+        weighted_loss = (adv / float(total_active_tokens)) * nll_sum
+        weighted_loss.backward()
+        if device.type == "cuda" and (idx % 16 == 0):
+            torch.cuda.empty_cache()
+
+    flat_grads: dict[str, torch.Tensor] = {}
+    for grp_name, param_list in groups.items():
+        if not param_list:
+            flat_grads[grp_name] = torch.empty(0, dtype=torch.float32)
+            continue
+        chunks: list[torch.Tensor] = []
+        for _, p in param_list:
+            if p.grad is None:
+                chunks.append(torch.zeros(p.numel(), dtype=torch.float32))
+            else:
+                chunks.append(p.grad.detach().to(device="cpu", dtype=torch.float32).reshape(-1))
+        flat_grads[grp_name] = torch.cat(chunks, dim=0)
+
+    model.zero_grad(set_to_none=True)
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+
+    stats = {
+        "active_tokens": int(total_active_tokens),
+        "active_rollouts": len(active_items),
+        "skipped_rollouts": len(items) - len(active_items),
+        "nonzero_adv_prompts": len(nonzero_prompts),
+        "mean_pg_loss": total_pg_loss_val / float(total_active_tokens),
+    }
+    return flat_grads, stats
+
+
+def _build_modules_payload(
+    grads: dict[tuple[str, str], dict[str, torch.Tensor]],
+    group_param_counts: dict[str, int],
+    raw_untruncated_token_counts: dict[str, int],
+    truncated_grad_token_counts: dict[str, int],
+    *,
+    domains: tuple[str, ...] = ("math", "comp"),
+    grad_mode: str = "nll",
+) -> dict[str, Any]:
+    modules_payload: dict[str, Any] = {}
+    for grp_name in MODULE_GROUPS:
+        self_cos = {
+            dom: cosine_similarity_cpu(grads[(dom, "A")][grp_name], grads[(dom, "B")][grp_name])
+            for dom in domains
+        }
+        cross_pairs = [
+            cosine_similarity_cpu(grads[("math", i)][grp_name], grads[("comp", j)][grp_name])
+            for i in ("A", "B")
+            for j in ("A", "B")
+        ]
+        cross_mean = sum(cross_pairs) / len(cross_pairs)
+        full_math = grads[("math", "A")][grp_name] + grads[("math", "B")][grp_name]
+        full_comp = grads[("comp", "A")][grp_name] + grads[("comp", "B")][grp_name]
+        cross_full = cosine_similarity_cpu(full_math, full_comp)
+        modules_payload[grp_name] = {
+            "grad_mode": grad_mode,
+            "num_params": group_param_counts[grp_name],
+            "self_cosine": self_cos,
+            "cross_cosine": {"math__comp": cross_mean},
+            "cross_cosine_pairs": cross_pairs,
+            "cross_cosine_full_2B": cross_full,
+            "token_counts": dict(raw_untruncated_token_counts),
+            "raw_untruncated_token_counts": dict(raw_untruncated_token_counts),
+            "truncated_grad_token_counts": dict(truncated_grad_token_counts),
+        }
+    return modules_payload
 
 
 def evaluate_mean_nll(
@@ -454,19 +606,29 @@ def run_grad_geometry(args: argparse.Namespace) -> dict[str, Any]:
     }
     print(f"[grad_geometry] Module group param counts: {group_param_counts}", flush=True)
 
+    prompt_bundles: dict[tuple[str, str], list[tuple[dict[str, Any], dict[str, Any]]]] = {}
     prepared: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    raw_tok_counts_nll_by_batch: dict[tuple[str, str], int] = {}
     for dom in domains:
         batch_a, batch_b = disjoint_batches[dom]
         for label, batch in (("A", batch_a), ("B", batch_b)):
-            prepared[(dom, label)] = [
-                prepare_sample_tensors(
-                    row,
-                    rollouts_by_sid[str(row["sample_id"])][args.rollout_idx],
-                    processor,
-                    max_response_tokens=args.max_response_tokens,
+            bundles = [(row, prepare_prompt_inputs(row, processor)) for row in batch]
+            prompt_bundles[(dom, label)] = bundles
+            batch_items = []
+            raw_sum = 0
+            for row, bundle in bundles:
+                r0 = rollouts_by_sid[str(row["sample_id"])][args.rollout_idx]
+                raw_sum += _raw_response_token_count(r0)
+                batch_items.append(
+                    attach_response_tensors(
+                        bundle,
+                        r0,
+                        processor.tokenizer,
+                        max_response_tokens=args.max_response_tokens,
+                    )
                 )
-                for row in batch
-            ]
+            prepared[(dom, label)] = batch_items
+            raw_tok_counts_nll_by_batch[(dom, label)] = raw_sum
 
     grads: dict[tuple[str, str], dict[str, torch.Tensor]] = {}
     tok_counts_by_batch: dict[tuple[str, str], int] = {}
@@ -485,39 +647,118 @@ def run_grad_geometry(args: argparse.Namespace) -> dict[str, Any]:
             tok_counts_by_batch[(dom, label)] = n_tok
             batch_losses[f"{dom}_{label}"] = loss_v
             print(
-                f"[grad_geometry] Completed {dom} batch {label}: "
-                f"prompts={len(items)}, tokens={n_tok}, mean_nll={loss_v:.5f}",
+                f"[grad_geometry][nll] Completed {dom} batch {label}: "
+                f"prompts={len(items)}, raw_tokens={raw_tok_counts_nll_by_batch[(dom, label)]}, "
+                f"grad_tokens={n_tok}, mean_nll={loss_v:.5f}",
                 flush=True,
             )
 
-    domain_token_counts = {
+    raw_untruncated_token_counts = {
+        dom: raw_tok_counts_nll_by_batch[(dom, "A")] + raw_tok_counts_nll_by_batch[(dom, "B")]
+        for dom in domains
+    }
+    truncated_grad_token_counts = {
         dom: tok_counts_by_batch[(dom, "A")] + tok_counts_by_batch[(dom, "B")]
         for dom in domains
     }
+    modules_payload = _build_modules_payload(
+        grads,
+        group_param_counts,
+        raw_untruncated_token_counts,
+        truncated_grad_token_counts,
+        domains=domains,
+        grad_mode="nll",
+    )
 
-    modules_payload: dict[str, Any] = {}
-    for grp_name in MODULE_GROUPS:
-        self_cos = {
-            dom: cosine_similarity_cpu(grads[(dom, "A")][grp_name], grads[(dom, "B")][grp_name])
-            for dom in domains
-        }
-        cross_pairs = [
-            cosine_similarity_cpu(grads[("math", i)][grp_name], grads[("comp", j)][grp_name])
-            for i in ("A", "B")
-            for j in ("A", "B")
-        ]
-        cross_mean = sum(cross_pairs) / len(cross_pairs)
-        full_math = grads[("math", "A")][grp_name] + grads[("math", "B")][grp_name]
-        full_comp = grads[("comp", "A")][grp_name] + grads[("comp", "B")][grp_name]
-        cross_full = cosine_similarity_cpu(full_math, full_comp)
-        modules_payload[grp_name] = {
-            "num_params": group_param_counts[grp_name],
-            "self_cosine": self_cos,
-            "cross_cosine": {"math__comp": cross_mean},
-            "cross_cosine_pairs": cross_pairs,
-            "cross_cosine_full_2B": cross_full,
-            "token_counts": domain_token_counts,
-        }
+    pg_grads: dict[tuple[str, str], dict[str, torch.Tensor]] = {}
+    pg_raw_tok_by_batch: dict[tuple[str, str], int] = {}
+    pg_active_raw_tok_by_batch: dict[tuple[str, str], int] = {}
+    pg_trunc_tok_by_batch: dict[tuple[str, str], int] = {}
+    pg_batch_stats: dict[str, dict[str, Any]] = {}
+    for dom in domains:
+        for label in ("A", "B"):
+            bundles = prompt_bundles[(dom, label)]
+            selected_records: list[dict[str, Any]] = []
+            for row, _ in bundles:
+                sid = str(row["sample_id"])
+                selected_records.extend(rollouts_by_sid[sid][: args.pg_n_rollouts])
+            adv_map = compute_group_advantages(selected_records)
+
+            pg_items: list[dict[str, Any]] = []
+            raw_all_sum = 0
+            raw_active_sum = 0
+            for row, bundle in bundles:
+                sid = str(row["sample_id"])
+                for r_rec in rollouts_by_sid[sid][: args.pg_n_rollouts]:
+                    ridx = int(r_rec["rollout_idx"])
+                    adv = float(adv_map.get((sid, ridx), 0.0))
+                    r_raw_len = _raw_response_token_count(r_rec)
+                    raw_all_sum += r_raw_len
+                    if abs(adv) < 1e-8:
+                        pg_items.append(
+                            {
+                                "sample_id": sid,
+                                "domain": dom,
+                                "rollout_idx": ridx,
+                                "resp_len": 0,
+                                "raw_resp_len": r_raw_len,
+                                "advantage": adv,
+                            }
+                        )
+                        continue
+                    raw_active_sum += r_raw_len
+                    pg_items.append(
+                        attach_response_tensors(
+                            bundle,
+                            r_rec,
+                            processor.tokenizer,
+                            max_response_tokens=args.max_response_tokens,
+                            advantage=adv,
+                        )
+                    )
+
+            g_pg, stats_pg = accumulate_pg_group_gradients(
+                model,
+                pg_items,
+                groups,
+                device=device,
+                chunk_size=args.chunk_size,
+                min_nonzero_adv_prompts=args.min_nonzero_adv_prompts,
+            )
+            pg_grads[(dom, label)] = g_pg
+            pg_raw_tok_by_batch[(dom, label)] = raw_all_sum
+            pg_active_raw_tok_by_batch[(dom, label)] = raw_active_sum
+            pg_trunc_tok_by_batch[(dom, label)] = int(stats_pg["active_tokens"])
+            pg_batch_stats[f"{dom}_{label}"] = {
+                **stats_pg,
+                "raw_untruncated_tokens": int(raw_all_sum),
+                "active_raw_untruncated_tokens": int(raw_active_sum),
+            }
+            print(
+                f"[grad_geometry][pg] Completed {dom} batch {label}: "
+                f"nonzero_prompts={stats_pg['nonzero_adv_prompts']}/{len(bundles)}, "
+                f"active_rollouts={stats_pg['active_rollouts']}, "
+                f"raw_tokens={raw_all_sum}, active_grad_tokens={stats_pg['active_tokens']}, "
+                f"mean_pg_loss={stats_pg['mean_pg_loss']:.5f}",
+                flush=True,
+            )
+
+    pg_raw_untruncated_token_counts = {
+        dom: pg_raw_tok_by_batch[(dom, "A")] + pg_raw_tok_by_batch[(dom, "B")]
+        for dom in domains
+    }
+    pg_truncated_grad_token_counts = {
+        dom: pg_trunc_tok_by_batch[(dom, "A")] + pg_trunc_tok_by_batch[(dom, "B")]
+        for dom in domains
+    }
+    modules_pg_payload = _build_modules_payload(
+        pg_grads,
+        group_param_counts,
+        pg_raw_untruncated_token_counts,
+        pg_truncated_grad_token_counts,
+        domains=domains,
+        grad_mode="pg",
+    )
 
     for _, p in model.named_parameters():
         p.requires_grad_(False)
@@ -547,15 +788,23 @@ def run_grad_geometry(args: argparse.Namespace) -> dict[str, Any]:
         "rollouts": str(args.rollouts.resolve()),
         "batch_size_per_domain": int(args.batch_size),
         "rollout_idx": int(args.rollout_idx),
+        "pg_n_rollouts": int(args.pg_n_rollouts),
+        "min_nonzero_adv_prompts": int(args.min_nonzero_adv_prompts),
         "max_response_tokens": args.max_response_tokens,
         "seed": int(args.seed),
         "batch_mean_nll": batch_losses,
+        "raw_untruncated_token_counts": raw_untruncated_token_counts,
+        "truncated_grad_token_counts": truncated_grad_token_counts,
+        "pg_raw_untruncated_token_counts": pg_raw_untruncated_token_counts,
+        "pg_truncated_grad_token_counts": pg_truncated_grad_token_counts,
+        "pg_batch_stats": pg_batch_stats,
         "sample_ids": {
             f"{dom}_{label}": [it["sample_id"] for it in prepared[(dom, label)]]
             for dom in domains
             for label in ("A", "B")
         },
         "modules": modules_payload,
+        "modules_pg": modules_pg_payload,
         "sharpness": sharpness_payload,
         "elapsed_seconds": round(elapsed, 2),
     }
@@ -576,6 +825,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--rollout-idx", type=int, default=0)
+    parser.add_argument("--pg-n-rollouts", type=int, default=8)
+    parser.add_argument("--min-nonzero-adv-prompts", type=int, default=8)
     parser.add_argument("--max-response-tokens", type=int, default=4096)
     parser.add_argument("--rhos", default="0.005,0.01,0.02")
     parser.add_argument("--sharpness-draws", type=int, default=8)

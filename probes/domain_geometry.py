@@ -10,9 +10,13 @@ from pathlib import Path
 from typing import Any
 
 
-def compute_normalized_alignment(grad_stats: dict[str, Any]) -> dict[str, Any]:
+def compute_normalized_alignment(
+    grad_stats: dict[str, Any],
+    *,
+    modules_key: str = "modules",
+) -> dict[str, Any]:
     modules_out = {}
-    for mod_name, mod_data in grad_stats.get("modules", {}).items():
+    for mod_name, mod_data in grad_stats.get(modules_key, {}).items():
         self_cos = mod_data.get("self_cosine", {})
         cross_cos = mod_data.get("cross_cosine", {})
         tok_counts = mod_data.get("token_counts", {})
@@ -34,10 +38,13 @@ def compute_normalized_alignment(grad_stats: dict[str, Any]) -> dict[str, Any]:
                 "normalized_alignment": (float(raw_val) / denom) if denom > 1e-8 else None,
             }
 
-        modules_out[mod_name] = {
+        entry: dict[str, Any] = {
             "token_share": token_share,
             "alignments": norm_cross,
         }
+        if "grad_mode" in mod_data:
+            entry["grad_mode"] = mod_data["grad_mode"]
+        modules_out[mod_name] = entry
     return modules_out
 
 
@@ -72,11 +79,13 @@ def main() -> int:
     report = {
         "probe": "D_domain_geometry",
         "checkpoint_id": payload.get("checkpoint_id", "unknown"),
-        "module_alignments": compute_normalized_alignment(payload),
+        "module_alignments": compute_normalized_alignment(payload, modules_key="modules"),
         "basin_sharpness": compute_sharpness_summary(payload["sharpness"])
         if "sharpness" in payload
         else None,
     }
+    if payload.get("modules_pg"):
+        report["module_alignments_pg"] = compute_normalized_alignment(payload, modules_key="modules_pg")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"[OK] Probe D written to {args.out}")
