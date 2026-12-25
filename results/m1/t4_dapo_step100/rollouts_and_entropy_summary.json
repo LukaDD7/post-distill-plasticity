@@ -1,0 +1,62 @@
+{
+  "checkpoint_id": "t4_dapo_step100",
+  "job_type": "rollout_and_entropy",
+  "n": 8,
+  "temperature": 1.0,
+  "top_p": 0.949999988079071,
+  "overall": {
+    "num_samples": 600,
+    "num_rollouts": 4800,
+    "accuracy": 0.8022916666666666,
+    "format_valid_rate": 0.9925,
+    "truncation_rate": 0.00625,
+    "mean_response_tokens": 1539.3654166666668,
+    "median_response_tokens": 906.0,
+    "all_zero_rate": 0.105,
+    "all_correct_rate": 0.6783333333333333,
+    "active_var_zone_rate": 0.21666666666666667,
+    "pass@1": 0.8022916666666666,
+    "pass@4": 0.8728809523809525,
+    "pass@8": 0.895
+  },
+  "by_domain": {
+    "comp": {
+      "num_samples": 280,
+      "num_rollouts": 2240,
+      "accuracy": 0.7794642857142857,
+      "format_valid_rate": 0.9946428571428572,
+      "truncation_rate": 0.004464285714285714,
+      "mean_response_tokens": 1178.654017857143,
+      "median_response_tokens": 498.5,
+      "all_zero_rate": 0.11785714285714285,
+      "all_correct_rate": 0.6535714285714286,
+      "active_var_zone_rate": 0.22857142857142856,
+      "pass@1": 0.7794642857142857,
+      "pass@4": 0.8568367346938776,
+      "pass@8": 0.8821428571428571
+    },
+    "math": {
+      "num_samples": 320,
+      "num_rollouts": 2560,
+      "accuracy": 0.822265625,
+      "format_valid_rate": 0.990625,
+      "truncation_rate": 0.0078125,
+      "mean_response_tokens": 1854.987890625,
+      "median_response_tokens": 1277.5,
+      "all_zero_rate": 0.09375,
+      "all_correct_rate": 0.7,
+      "active_var_zone_rate": 0.20625,
+      "pass@1": 0.822265625,
+      "pass@4": 0.8869196428571428,
+      "pass@8": 0.90625
+    }
+  },
+  "token_stats": {
+    "num_tokens": 7388954,
+    "mean_entropy": 0.20511754746183203,
+    "std_entropy": 0.3775374979375419,
+    "q50_entropy": 0.0005217756261117756,
+    "q80_entropy": 0.42188913822174123,
+    "mean_logprob": -0.2089554205198149
+  }
+}
