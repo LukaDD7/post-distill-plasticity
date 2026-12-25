@@ -4,7 +4,7 @@ runtime:
   python: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/envs/va-opd-qwen35-v090-cu132-r595-v1/bin/python"
   cuda_home: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/envs/cuda132-toolchain"
   image: "docker.sii.shaipower.online/inspire-studio/lzy-base:v0.2"
-  image_type: "SOURCE_PRIVATE"
+  image_type: "SOURCE_PUBLIC"
   workspace_id: "ws-9dcc0e1f-80a4-4af2-bc2f-0e352e7b17e6"
   workspace_name: "分布式训练空间"
   project_id: "project-4493c9f7-2fbf-459a-ad90-749a5a420b91"
@@ -16,7 +16,7 @@ profiles:
     gpu_type: H200
     cpu: 20
     mem_gi: 200
-    shm_gi: 128
+    shm_gi: 64
     compute_group_id: "lcg-07d14103-f377-4fce-9600-73f7e537d976"
     compute_group_name: "开发区-H200-3号机房-2-cuda13.2版本"
     spec_id: "79fe954a-be92-4772-ac0b-94ad8a79b7bb"
