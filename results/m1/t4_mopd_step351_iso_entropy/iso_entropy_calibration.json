@@ -1,0 +1,70 @@
+{
+  "job_type": "iso_entropy_calibration",
+  "target_checkpoint_id": "t4_mopd_step351",
+  "base_checkpoint_id": "qwen3_vl_8b_base",
+  "num_prompts": 64,
+  "n_rollouts": 2,
+  "t_low": 0.5,
+  "t_init": 1.0,
+  "t_high": 2.0,
+  "tol_nat": 0.01,
+  "elapsed_seconds": 2167.55,
+  "converged": true,
+  "search_direction": "downward",
+  "best_temperature": 0.814453125,
+  "best_entropy": 0.3589031860823193,
+  "target_entropy": 0.35886841126944724,
+  "delta": 3.477481287206263e-05,
+  "history": [
+    {
+      "temperature": 1.0,
+      "mean_entropy": 1.0027912801172023,
+      "delta": 0.6439228688477551
+    },
+    {
+      "temperature": 0.5,
+      "mean_entropy": 0.18181458662878078,
+      "delta": -0.17705382464066646
+    },
+    {
+      "temperature": 0.75,
+      "mean_entropy": 0.3107227879668268,
+      "delta": -0.048145623302620455
+    },
+    {
+      "temperature": 0.875,
+      "mean_entropy": 0.4032787317283307,
+      "delta": 0.044410320458883434
+    },
+    {
+      "temperature": 0.8125,
+      "mean_entropy": 0.3481325154858982,
+      "delta": -0.010735895783549054
+    },
+    {
+      "temperature": 0.84375,
+      "mean_entropy": 0.3834931107354674,
+      "delta": 0.02462469946602014
+    },
+    {
+      "temperature": 0.828125,
+      "mean_entropy": 0.3702411545420614,
+      "delta": 0.011372743272614172
+    },
+    {
+      "temperature": 0.8203125,
+      "mean_entropy": 0.37030354913433355,
+      "delta": 0.011435137864886313
+    },
+    {
+      "temperature": 0.81640625,
+      "mean_entropy": 0.37014139831319076,
+      "delta": 0.011272987043743521
+    },
+    {
+      "temperature": 0.814453125,
+      "mean_entropy": 0.3589031860823193,
+      "delta": 3.477481287206263e-05
+    }
+  ]
+}
