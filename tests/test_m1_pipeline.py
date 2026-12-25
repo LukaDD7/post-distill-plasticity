@@ -36,7 +36,9 @@ from mcp_jobs.job4_grad_geometry import (
     select_disjoint_domain_batches,
 )
 from mcp_jobs.merge_shards import merge_shard_files
+from probes.forking_covariance import analyze_token_stats, analyze_token_stats_parquet
 from probes.parse_val_jsonl_curve import build_val_jsonl_curve
+from probes.suffix_drift import analyze_step, analyze_step_parquet
 
 
 class DummyQwen3VLConfig:
@@ -620,6 +622,28 @@ def test_merge_shards_parquet_fast() -> None:
         out_t = tmp / "merged_t.parquet"
         res_t = merge_shard_files([p_t0, p_t1], out_t, kind="token_stats")
         assert res_t["num_rows"] == 80 and res_t["num_samples"] == 4
+
+        # Vectorized Probe B & Probe C parquet paths must match reference record-list analyzers.
+        b_ref = analyze_token_stats(ts0 + ts1)
+        b_fast = analyze_token_stats_parquet(out_t)
+        for k in (
+            "global_mean_entropy",
+            "local_q80_entropy",
+            "fork_token_fraction",
+            "fork_mean_entropy",
+            "non_fork_mean_entropy",
+            "mean_logprob",
+        ):
+            assert abs(b_ref[k] - b_fast[k]) < 1e-6, f"Probe B mismatch on {k}: {b_ref[k]} vs {b_fast[k]}"
+        assert abs(b_ref["tail_covariance"]["kappa_0.01"] - b_fast["tail_covariance"]["kappa_0.01"]) < 1e-5
+
+        c_ref = analyze_step(s0 + s1, ts0 + ts1)
+        c_fast = analyze_step_parquet(out_r, out_t, batch_size=17)
+        assert c_ref["num_rollouts"] == c_fast["num_rollouts"]
+        assert abs(c_ref["eos_format_survival"] - c_fast["eos_format_survival"]) < 1e-6
+        for grp, bins in c_ref["pos10_entropy"].items():
+            for bk, val in bins.items():
+                assert abs(val - c_fast["pos10_entropy"][grp][bk]) < 1e-6
 
         try:
             merge_shard_files([p_t0, p_t0], tmp / "bad.parquet", kind="token_stats")

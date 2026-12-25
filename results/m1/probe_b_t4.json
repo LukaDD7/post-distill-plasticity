@@ -1,0 +1,156 @@
+{
+  "probe": "B_forking_covariance",
+  "baseline": {
+    "path": "artifacts/m1/t4_mopd_step351/token_stats.parquet",
+    "num_tokens": 7358347,
+    "global_mean_entropy": 0.8726858613186732,
+    "local_q80_entropy": 1.1560163497924805,
+    "used_q80_threshold": 1.1560163497924805,
+    "fork_token_fraction": 0.2000003533402271,
+    "fork_mean_entropy": 3.3985130286703757,
+    "non_fork_mean_entropy": 0.24122767498584283,
+    "mean_logprob": -0.8020751362512979,
+    "top20_semantic_breakdown": {
+      "logical_fork": {
+        "count": 130688,
+        "share_of_top20": 0.08880239618610669,
+        "mean_entropy": 1.8984430201933604
+      },
+      "math_symbol": {
+        "count": 62952,
+        "share_of_top20": 0.042775835919960425,
+        "mean_entropy": 1.9775255675395542
+      },
+      "lexical_surface": {
+        "count": 1278032,
+        "share_of_top20": 0.8684217678939329,
+        "mean_entropy": 3.6218995729204035
+      }
+    },
+    "tail_covariance": {
+      "available": true,
+      "num_adv_tokens": 7358347,
+      "mean_cov": 0.19189363474713006,
+      "mean_abs_cov": 0.5481663408300852,
+      "kappa_0.01": 25.010096271289193,
+      "kappa_0.001": 45.152618342350145,
+      "kappa_0.0005": 50.70194176201703
+    }
+  },
+  "targets": {
+    "qwen3_vl_8b_base": {
+      "num_tokens": 8517001,
+      "global_mean_entropy": 0.3476098050279022,
+      "local_q80_entropy": 0.73792564868927,
+      "used_q80_threshold": 1.1560163497924805,
+      "fork_token_fraction": 0.09837641207274721,
+      "fork_mean_entropy": 1.5614148487217796,
+      "non_fork_mean_entropy": 0.21517118346419664,
+      "mean_logprob": -0.3057936798873788,
+      "top20_semantic_breakdown": {
+        "logical_fork": {
+          "count": 172573,
+          "share_of_top20": 0.10131084812090635,
+          "mean_entropy": 1.330884659756173
+        },
+        "math_symbol": {
+          "count": 87423,
+          "share_of_top20": 0.05132261869049038,
+          "mean_entropy": 1.0963614688571086
+        },
+        "lexical_surface": {
+          "count": 1443405,
+          "share_of_top20": 0.8473665331886032,
+          "mean_entropy": 1.2397765100800304
+        }
+      },
+      "tail_covariance": {
+        "available": true,
+        "num_adv_tokens": 8517001,
+        "mean_cov": 0.00021072910015706157,
+        "mean_abs_cov": 0.21454834168869863,
+        "kappa_0.01": 13.135850143768453,
+        "kappa_0.001": 30.76607752234173,
+        "kappa_0.0005": 36.252222689323574
+      },
+      "path": "artifacts/m1/qwen3_vl_8b_base/token_stats.parquet",
+      "R_fork_vs_baseline": 0.4594405952101537
+    },
+    "t4_dapo_step100": {
+      "num_tokens": 7388954,
+      "global_mean_entropy": 0.20511754746183206,
+      "local_q80_entropy": 0.4218885898590088,
+      "used_q80_threshold": 1.1560163497924805,
+      "fork_token_fraction": 0.036860291727354104,
+      "fork_mean_entropy": 1.471552172534881,
+      "non_fork_mean_entropy": 0.15664986480597334,
+      "mean_logprob": -0.2089554205198149,
+      "top20_semantic_breakdown": {
+        "logical_fork": {
+          "count": 119765,
+          "share_of_top20": 0.08104320499772634,
+          "mean_entropy": 0.9258046456748537
+        },
+        "math_symbol": {
+          "count": 118145,
+          "share_of_top20": 0.07994697494640653,
+          "mean_entropy": 0.7891764291075727
+        },
+        "lexical_surface": {
+          "count": 1239882,
+          "share_of_top20": 0.8390098200558671,
+          "mean_entropy": 0.8674218579851425
+        }
+      },
+      "tail_covariance": {
+        "available": true,
+        "num_adv_tokens": 7388954,
+        "mean_cov": -0.0022735101190963403,
+        "mean_abs_cov": 0.1120097989389104,
+        "kappa_0.01": 20.107271727020184,
+        "kappa_0.001": 78.47275660302238,
+        "kappa_0.0005": 116.06726248702076
+      },
+      "path": "artifacts/m1/t4_dapo_step100/token_stats.parquet",
+      "R_fork_vs_baseline": 0.4329988321717886
+    },
+    "t4_dapo_step300": {
+      "num_tokens": 34404923,
+      "global_mean_entropy": 0.01396550062114094,
+      "local_q80_entropy": 5.62375412758347e-15,
+      "used_q80_threshold": 1.1560163497924805,
+      "fork_token_fraction": 0.0031668433032098343,
+      "fork_mean_entropy": 3.2571377797221084,
+      "non_fork_mean_entropy": 0.003662253438572834,
+      "mean_logprob": -93.92175233388495,
+      "top20_semantic_breakdown": {
+        "logical_fork": {
+          "count": 16163,
+          "share_of_top20": 0.0023489362790541533,
+          "mean_entropy": 0.33726175685198656
+        },
+        "math_symbol": {
+          "count": 99518,
+          "share_of_top20": 0.014462750765260856,
+          "mean_entropy": 0.0906187498731291
+        },
+        "lexical_surface": {
+          "count": 6765306,
+          "share_of_top20": 0.983188312955685,
+          "mean_entropy": 0.06888271055305757
+        }
+      },
+      "tail_covariance": {
+        "available": true,
+        "num_adv_tokens": 34404923,
+        "mean_cov": 0.09053966967257389,
+        "mean_abs_cov": 9.583044196498076,
+        "kappa_0.01": 18.316470853036062,
+        "kappa_0.001": 38.9281181686025,
+        "kappa_0.0005": 44.8659912995592
+      },
+      "path": "artifacts/m1/t4_dapo_step300/token_stats.parquet",
+      "R_fork_vs_baseline": 0.958400851267715
+    }
+  }
+}

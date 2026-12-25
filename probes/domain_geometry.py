@@ -86,6 +86,8 @@ def main() -> int:
     }
     if payload.get("modules_pg"):
         report["module_alignments_pg"] = compute_normalized_alignment(payload, modules_key="modules_pg")
+    if payload.get("pg_skipped_reason"):
+        report["pg_skipped_reason"] = payload["pg_skipped_reason"]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"[OK] Probe D written to {args.out}")

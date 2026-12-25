@@ -675,6 +675,9 @@ def run_grad_geometry(args: argparse.Namespace) -> dict[str, Any]:
     pg_active_raw_tok_by_batch: dict[tuple[str, str], int] = {}
     pg_trunc_tok_by_batch: dict[tuple[str, str], int] = {}
     pg_batch_stats: dict[str, dict[str, Any]] = {}
+    pg_prepared_batches: dict[tuple[str, str], tuple[list[dict[str, Any]], int, int, int]] = {}
+    insufficient_pg_batches: list[str] = []
+
     for dom in domains:
         for label in ("A", "B"):
             bundles = prompt_bundles[(dom, label)]
@@ -687,6 +690,7 @@ def run_grad_geometry(args: argparse.Namespace) -> dict[str, Any]:
             pg_items: list[dict[str, Any]] = []
             raw_all_sum = 0
             raw_active_sum = 0
+            nonzero_sids: set[str] = set()
             for row, bundle in bundles:
                 sid = str(row["sample_id"])
                 for r_rec in rollouts_by_sid[sid][: args.pg_n_rollouts]:
@@ -706,6 +710,7 @@ def run_grad_geometry(args: argparse.Namespace) -> dict[str, Any]:
                             }
                         )
                         continue
+                    nonzero_sids.add(sid)
                     raw_active_sum += r_raw_len
                     pg_items.append(
                         attach_response_tensors(
@@ -716,49 +721,87 @@ def run_grad_geometry(args: argparse.Namespace) -> dict[str, Any]:
                             advantage=adv,
                         )
                     )
+            pg_prepared_batches[(dom, label)] = (pg_items, raw_all_sum, raw_active_sum, len(nonzero_sids))
+            if len(nonzero_sids) < int(args.min_nonzero_adv_prompts):
+                insufficient_pg_batches.append(
+                    f"{dom}_{label}={len(nonzero_sids)}/{len(bundles)}"
+                )
 
-            g_pg, stats_pg = accumulate_pg_group_gradients(
-                model,
-                pg_items,
-                groups,
-                device=device,
-                chunk_size=args.chunk_size,
-                min_nonzero_adv_prompts=args.min_nonzero_adv_prompts,
-            )
-            pg_grads[(dom, label)] = g_pg
-            pg_raw_tok_by_batch[(dom, label)] = raw_all_sum
-            pg_active_raw_tok_by_batch[(dom, label)] = raw_active_sum
-            pg_trunc_tok_by_batch[(dom, label)] = int(stats_pg["active_tokens"])
-            pg_batch_stats[f"{dom}_{label}"] = {
-                **stats_pg,
-                "raw_untruncated_tokens": int(raw_all_sum),
-                "active_raw_untruncated_tokens": int(raw_active_sum),
-            }
-            print(
-                f"[grad_geometry][pg] Completed {dom} batch {label}: "
-                f"nonzero_prompts={stats_pg['nonzero_adv_prompts']}/{len(bundles)}, "
-                f"active_rollouts={stats_pg['active_rollouts']}, "
-                f"raw_tokens={raw_all_sum}, active_grad_tokens={stats_pg['active_tokens']}, "
-                f"mean_pg_loss={stats_pg['mean_pg_loss']:.5f}",
-                flush=True,
-            )
+    pg_skipped_reason: str | None = None
+    if insufficient_pg_batches and args.allow_pg_skip_on_collapse:
+        pg_skipped_reason = (
+            f"Skipped RLVR PG alignment due to collapsed checkpoint (< {args.min_nonzero_adv_prompts} "
+            f"non-zero-advantage prompts): {', '.join(insufficient_pg_batches)}"
+        )
+        print(f"[grad_geometry][pg][WARN] {pg_skipped_reason}", flush=True)
+        for dom in domains:
+            for label in ("A", "B"):
+                pg_items, raw_all_sum, raw_active_sum, nz_cnt = pg_prepared_batches[(dom, label)]
+                pg_raw_tok_by_batch[(dom, label)] = raw_all_sum
+                pg_active_raw_tok_by_batch[(dom, label)] = raw_active_sum
+                pg_trunc_tok_by_batch[(dom, label)] = 0
+                pg_batch_stats[f"{dom}_{label}"] = {
+                    "skipped": True,
+                    "nonzero_adv_prompts": int(nz_cnt),
+                    "active_tokens": 0,
+                    "active_rollouts": sum(1 for it in pg_items if abs(float(it.get("advantage", 0.0))) >= 1e-8),
+                    "skipped_rollouts": sum(1 for it in pg_items if abs(float(it.get("advantage", 0.0))) < 1e-8),
+                    "raw_untruncated_tokens": int(raw_all_sum),
+                    "active_raw_untruncated_tokens": int(raw_active_sum),
+                }
+        pg_raw_untruncated_token_counts = {
+            dom: pg_raw_tok_by_batch[(dom, "A")] + pg_raw_tok_by_batch[(dom, "B")]
+            for dom in domains
+        }
+        pg_truncated_grad_token_counts = {dom: 0 for dom in domains}
+        modules_pg_payload = None
+    else:
+        for dom in domains:
+            for label in ("A", "B"):
+                bundles = prompt_bundles[(dom, label)]
+                pg_items, raw_all_sum, raw_active_sum, _ = pg_prepared_batches[(dom, label)]
+                g_pg, stats_pg = accumulate_pg_group_gradients(
+                    model,
+                    pg_items,
+                    groups,
+                    device=device,
+                    chunk_size=args.chunk_size,
+                    min_nonzero_adv_prompts=args.min_nonzero_adv_prompts,
+                )
+                pg_grads[(dom, label)] = g_pg
+                pg_raw_tok_by_batch[(dom, label)] = raw_all_sum
+                pg_active_raw_tok_by_batch[(dom, label)] = raw_active_sum
+                pg_trunc_tok_by_batch[(dom, label)] = int(stats_pg["active_tokens"])
+                pg_batch_stats[f"{dom}_{label}"] = {
+                    **stats_pg,
+                    "raw_untruncated_tokens": int(raw_all_sum),
+                    "active_raw_untruncated_tokens": int(raw_active_sum),
+                }
+                print(
+                    f"[grad_geometry][pg] Completed {dom} batch {label}: "
+                    f"nonzero_prompts={stats_pg['nonzero_adv_prompts']}/{len(bundles)}, "
+                    f"active_rollouts={stats_pg['active_rollouts']}, "
+                    f"raw_tokens={raw_all_sum}, active_grad_tokens={stats_pg['active_tokens']}, "
+                    f"mean_pg_loss={stats_pg['mean_pg_loss']:.5f}",
+                    flush=True,
+                )
 
-    pg_raw_untruncated_token_counts = {
-        dom: pg_raw_tok_by_batch[(dom, "A")] + pg_raw_tok_by_batch[(dom, "B")]
-        for dom in domains
-    }
-    pg_truncated_grad_token_counts = {
-        dom: pg_trunc_tok_by_batch[(dom, "A")] + pg_trunc_tok_by_batch[(dom, "B")]
-        for dom in domains
-    }
-    modules_pg_payload = _build_modules_payload(
-        pg_grads,
-        group_param_counts,
-        pg_raw_untruncated_token_counts,
-        pg_truncated_grad_token_counts,
-        domains=domains,
-        grad_mode="pg",
-    )
+        pg_raw_untruncated_token_counts = {
+            dom: pg_raw_tok_by_batch[(dom, "A")] + pg_raw_tok_by_batch[(dom, "B")]
+            for dom in domains
+        }
+        pg_truncated_grad_token_counts = {
+            dom: pg_trunc_tok_by_batch[(dom, "A")] + pg_trunc_tok_by_batch[(dom, "B")]
+            for dom in domains
+        }
+        modules_pg_payload = _build_modules_payload(
+            pg_grads,
+            group_param_counts,
+            pg_raw_untruncated_token_counts,
+            pg_truncated_grad_token_counts,
+            domains=domains,
+            grad_mode="pg",
+        )
 
     for _, p in model.named_parameters():
         p.requires_grad_(False)
@@ -805,6 +848,7 @@ def run_grad_geometry(args: argparse.Namespace) -> dict[str, Any]:
         },
         "modules": modules_payload,
         "modules_pg": modules_pg_payload,
+        "pg_skipped_reason": pg_skipped_reason,
         "sharpness": sharpness_payload,
         "elapsed_seconds": round(elapsed, 2),
     }
@@ -827,6 +871,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--rollout-idx", type=int, default=0)
     parser.add_argument("--pg-n-rollouts", type=int, default=8)
     parser.add_argument("--min-nonzero-adv-prompts", type=int, default=8)
+    parser.add_argument(
+        "--allow-pg-skip-on-collapse",
+        action="store_true",
+        default=os.environ.get("PDP_ALLOW_PG_SKIP_ON_COLLAPSE", "").strip().lower() in {"1", "true", "yes"},
+        help="If a terminally collapsed checkpoint has < min-nonzero-adv-prompts, skip modules_pg gracefully while keeping NLL and sharpness.",
+    )
     parser.add_argument("--max-response-tokens", type=int, default=4096)
     parser.add_argument("--rhos", default="0.005,0.01,0.02")
     parser.add_argument("--sharpness-draws", type=int, default=8)
