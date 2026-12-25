@@ -1,0 +1,57 @@
+{
+  "checkpoint_id": "t4_mopd_step351",
+  "job_type": "rollout_passk",
+  "n": 64,
+  "temperature": 1.0,
+  "top_p": 0.949999988079071,
+  "overall": {
+    "num_samples": 600,
+    "num_rollouts": 38400,
+    "accuracy": 0.7739583333333333,
+    "format_valid_rate": 0.9715625,
+    "truncation_rate": 0.011302083333333334,
+    "mean_response_tokens": 1532.9995052083334,
+    "median_response_tokens": 776.0,
+    "all_zero_rate": 0.07333333333333333,
+    "all_correct_rate": 0.53,
+    "active_var_zone_rate": 0.39666666666666667,
+    "pass@1": 0.7739583333333333,
+    "pass@8": 0.8875843365936344,
+    "pass@16": 0.9065822292893042,
+    "pass@64": 0.9266666666666666
+  },
+  "by_domain": {
+    "comp": {
+      "num_samples": 280,
+      "num_rollouts": 17920,
+      "accuracy": 0.755078125,
+      "format_valid_rate": 0.9837611607142858,
+      "truncation_rate": 0.007421875,
+      "mean_response_tokens": 1190.1945870535715,
+      "median_response_tokens": 419.0,
+      "all_zero_rate": 0.07857142857142857,
+      "all_correct_rate": 0.5392857142857143,
+      "active_var_zone_rate": 0.3821428571428571,
+      "pass@1": 0.755078125,
+      "pass@8": 0.8770776759394874,
+      "pass@16": 0.8970451973133825,
+      "pass@64": 0.9214285714285714
+    },
+    "math": {
+      "num_samples": 320,
+      "num_rollouts": 20480,
+      "accuracy": 0.790478515625,
+      "format_valid_rate": 0.960888671875,
+      "truncation_rate": 0.014697265625,
+      "mean_response_tokens": 1832.95380859375,
+      "median_response_tokens": 1117.0,
+      "all_zero_rate": 0.06875,
+      "all_correct_rate": 0.521875,
+      "active_var_zone_rate": 0.409375,
+      "pass@1": 0.790478515625,
+      "pass@8": 0.8967776646660133,
+      "pass@16": 0.914927132268236,
+      "pass@64": 0.93125
+    }
+  }
+}

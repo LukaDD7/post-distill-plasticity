@@ -138,11 +138,13 @@ run_sharded_job1() {
     done
 
     local failed=0
-    for pid in "${pids[@]}"; do
-        if ! wait "$pid"; then
-            failed=1
-        fi
-    done
+    if [[ ${#pids[@]} -gt 0 ]]; then
+        for pid in "${pids[@]}"; do
+            if ! wait "$pid"; then
+                failed=1
+            fi
+        done
+    fi
     if [[ "$failed" -ne 0 ]]; then
         echo "[M1][FAIL] One or more Job 1 shards failed; check $OUT_DIR/shards/rollouts_shard_*.log" >&2
         for ((i=0; i<NUM_GPUS; i++)); do
@@ -193,11 +195,13 @@ run_sharded_job2() {
     done
 
     local failed=0
-    for pid in "${pids[@]}"; do
-        if ! wait "$pid"; then
-            failed=1
-        fi
-    done
+    if [[ ${#pids[@]} -gt 0 ]]; then
+        for pid in "${pids[@]}"; do
+            if ! wait "$pid"; then
+                failed=1
+            fi
+        done
+    fi
     if [[ "$failed" -ne 0 ]]; then
         echo "[M1][FAIL] One or more Job 2 shards failed; check $OUT_DIR/shards/token_stats_shard_*.log" >&2
         for ((i=0; i<NUM_GPUS; i++)); do

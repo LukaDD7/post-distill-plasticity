@@ -41,6 +41,7 @@ from mcp_jobs.common import (
     load_prompt_dataset,
     load_t4_compute_score,
     resolve_checkpoint_path,
+    shutdown_vllm_and_exit,
 )
 
 
@@ -159,7 +160,7 @@ def write_rollouts(out_path: Path, records: list[dict[str, Any]]) -> None:
         raise ValueError(f"Unsupported output format: {out_path.suffix} (expected .parquet or .jsonl)")
 
 
-def run_rollout_passk(args: argparse.Namespace) -> dict[str, Any]:
+def run_rollout_passk(args: argparse.Namespace, *, exit_after_vllm: bool = False) -> dict[str, Any]:
     t0 = time.monotonic()
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
@@ -278,6 +279,8 @@ def run_rollout_passk(args: argparse.Namespace) -> dict[str, Any]:
     meta_path = args.out.with_name(args.out.stem + "_meta.json")
     atomic_write_json(meta_path, summary)
     print(json.dumps(summary, indent=2, ensure_ascii=False), flush=True)
+    if exit_after_vllm:
+        shutdown_vllm_and_exit(llm, grace_seconds=20.0, exit_process=True, exit_code=0)
     return summary
 
 
@@ -315,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     if not (0 <= args.shard_idx < args.num_shards):
         raise ValueError(f"Invalid shard-idx={args.shard_idx} for num-shards={args.num_shards}")
-    run_rollout_passk(args)
+    run_rollout_passk(args, exit_after_vllm=True)
     return 0
 
 

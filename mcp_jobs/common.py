@@ -3,13 +3,17 @@
 
 from __future__ import annotations
 
+import gc
 import hashlib
 import io
 import json
 import math
 import os
 import re
+import signal
 import sys
+import threading
+import time
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Callable
@@ -359,3 +363,119 @@ def validate_submit_manifest(
         if "enum" in spec and val not in spec["enum"]:
             errors.append(f"Field {key!r}={val!r} not in allowed enum {spec['enum']}")
     return errors
+
+
+def collect_descendant_pids(root_pid: int) -> list[int]:
+    """Return all live descendant PIDs of `root_pid` on Linux via /proc (children before parents)."""
+    children_map: dict[int, list[int]] = defaultdict(list)
+    proc_root = Path("/proc")
+    if proc_root.is_dir():
+        for entry in proc_root.iterdir():
+            if not entry.name.isdigit():
+                continue
+            pid = int(entry.name)
+            try:
+                stat_txt = (entry / "stat").read_text(encoding="utf-8", errors="replace")
+                rparen = stat_txt.rfind(")")
+                if rparen < 0:
+                    continue
+                fields = stat_txt[rparen + 2 :].split()
+                if len(fields) >= 2:
+                    ppid = int(fields[1])
+                    children_map[ppid].append(pid)
+            except OSError:
+                continue
+
+    ordered: list[int] = []
+    visited: set[int] = {root_pid}
+
+    def _dfs(curr: int) -> None:
+        for child in children_map.get(curr, []):
+            if child not in visited:
+                visited.add(child)
+                _dfs(child)
+                ordered.append(child)
+
+    _dfs(root_pid)
+    return ordered
+
+
+def terminate_descendants(root_pid: int, *, grace_seconds: float = 3.0) -> list[int]:
+    """Terminate any surviving descendant processes (SIGTERM then SIGKILL) to free GPU VRAM."""
+    pids = collect_descendant_pids(root_pid)
+    if not pids:
+        return []
+    for pid in pids:
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except OSError:
+            pass
+    deadline = time.monotonic() + max(0.0, float(grace_seconds))
+    while time.monotonic() < deadline:
+        alive = []
+        for pid in pids:
+            try:
+                os.kill(pid, 0)
+                alive.append(pid)
+            except OSError:
+                pass
+        if not alive:
+            return pids
+        time.sleep(0.2)
+    for pid in collect_descendant_pids(root_pid):
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except OSError:
+            pass
+    return pids
+
+
+def shutdown_vllm_and_exit(
+    llm: Any,
+    *,
+    grace_seconds: float = 20.0,
+    exit_process: bool = True,
+    exit_code: int = 0,
+) -> dict[str, Any]:
+    """Bounded vLLM teardown so stuck EngineCore/atexit hooks never hang after outputs are written."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    holder = [llm]
+    finished = threading.Event()
+
+    def _graceful() -> None:
+        try:
+            obj = holder[0]
+            holder[0] = None
+            if obj is not None:
+                engine = getattr(obj, "llm_engine", None)
+                core = getattr(engine, "engine_core", None)
+                if core is not None and hasattr(core, "shutdown"):
+                    try:
+                        core.shutdown()
+                    except Exception:
+                        pass
+                del obj
+            gc.collect()
+        finally:
+            finished.set()
+
+    worker = threading.Thread(target=_graceful, name="vllm-shutdown", daemon=True)
+    worker.start()
+    completed_gracefully = finished.wait(timeout=max(0.1, float(grace_seconds)))
+    killed_pids = terminate_descendants(os.getpid(), grace_seconds=3.0)
+    if not completed_gracefully:
+        print(
+            f"[WARN] vLLM teardown exceeded {grace_seconds}s; cleaned up descendants {killed_pids} "
+            "after atomic output write.",
+            file=sys.stderr,
+            flush=True,
+        )
+    sys.stdout.flush()
+    sys.stderr.flush()
+    if exit_process:
+        os._exit(int(exit_code))
+    return {
+        "completed_gracefully": bool(completed_gracefully),
+        "cleaned_descendant_pids": killed_pids,
+    }

@@ -1,0 +1,17 @@
+{
+  "kind": "rollouts",
+  "num_shards": 8,
+  "inputs": [
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_mopd_step351/shards/rollouts_shard_0.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_mopd_step351/shards/rollouts_shard_1.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_mopd_step351/shards/rollouts_shard_2.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_mopd_step351/shards/rollouts_shard_3.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_mopd_step351/shards/rollouts_shard_4.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_mopd_step351/shards/rollouts_shard_5.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_mopd_step351/shards/rollouts_shard_6.parquet",
+    "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_mopd_step351/shards/rollouts_shard_7.parquet"
+  ],
+  "out": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_mopd_step351/rollouts.parquet",
+  "num_rows": 38400,
+  "num_samples": 600
+}

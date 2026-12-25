@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from mcp_jobs.build_m1_manifests import build_m1_plan, check_m0_gate
-from mcp_jobs.common import compute_group_advantages, compute_sample_id
+from mcp_jobs.common import compute_group_advantages, compute_sample_id, shutdown_vllm_and_exit
 from mcp_jobs.job1_rollout_passk import write_rollouts
 from mcp_jobs.job1b_iso_entropy_calibrate import (
     binary_search_temperature,
@@ -530,6 +530,42 @@ def test_parse_val_jsonl_curve() -> None:
         assert len(cli_rep["trajectory"]) == 5
 
 
+def test_shutdown_vllm_and_exit_bounded() -> None:
+    import threading
+
+    class _FastCore:
+        def __init__(self) -> None:
+            self.called = False
+
+        def shutdown(self) -> None:
+            self.called = True
+
+    class _FastLLM:
+        def __init__(self) -> None:
+            self.llm_engine = type("Eng", (), {"engine_core": _FastCore()})()
+
+    fast_llm = _FastLLM()
+    res_fast = shutdown_vllm_and_exit(fast_llm, grace_seconds=2.0, exit_process=False)
+    assert res_fast["completed_gracefully"] is True
+    assert fast_llm.llm_engine.engine_core.called is True
+
+    release_evt = threading.Event()
+
+    class _HungCore:
+        def shutdown(self) -> None:
+            release_evt.wait(timeout=5.0)
+
+    class _HungLLM:
+        def __init__(self) -> None:
+            self.llm_engine = type("Eng", (), {"engine_core": _HungCore()})()
+
+    try:
+        res_hung = shutdown_vllm_and_exit(_HungLLM(), grace_seconds=0.2, exit_process=False)
+        assert res_hung["completed_gracefully"] is False
+    finally:
+        release_evt.set()
+
+
 def test_merge_shards_parquet_fast() -> None:
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
@@ -648,6 +684,9 @@ class TestM1Pipeline(unittest.TestCase):
     def test_parse_val_jsonl_curve(self) -> None:
         test_parse_val_jsonl_curve()
 
+    def test_shutdown_vllm_and_exit_bounded(self) -> None:
+        test_shutdown_vllm_and_exit_bounded()
+
     def test_merge_shards_parquet_fast(self) -> None:
         test_merge_shards_parquet_fast()
 
@@ -663,6 +702,7 @@ def main() -> int:
     test_iso_entropy_binary_search_and_scaled_entropy()
     test_iso_entropy_rollout_non_converged_gate_fails_fast()
     test_parse_val_jsonl_curve()
+    test_shutdown_vllm_and_exit_bounded()
     test_merge_shards_parquet_fast()
     test_m1_manifest_builder_and_m0_gate()
     print("[PASS] All M1 Phase-1 probe CPU unit & integration tests passed.")

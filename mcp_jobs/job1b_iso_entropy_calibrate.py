@@ -45,6 +45,7 @@ from mcp_jobs.common import (
     decode_pil_images,
     load_prompt_dataset,
     resolve_checkpoint_path,
+    shutdown_vllm_and_exit,
 )
 from mcp_jobs.job1_rollout_passk import format_vllm_inputs
 from mcp_jobs.job2_logprob_entropy import load_vlm_model
@@ -283,6 +284,7 @@ def _worker_vllm_rollout(
         for row, req in zip(rows, outputs)
     ]
     atomic_write_json(out_tokens_json, payload)
+    shutdown_vllm_and_exit(llm, grace_seconds=20.0, exit_process=True, exit_code=0)
 
 
 def _worker_torch_entropy(
