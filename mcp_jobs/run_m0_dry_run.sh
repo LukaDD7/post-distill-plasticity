@@ -57,11 +57,19 @@ export NCCL_NVLS_ENABLE=0
 export OMP_NUM_THREADS=1
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 
+ENV_BIN="$(dirname -- "$PYTHON_BIN")"
+export PATH="$ENV_BIN:$PATH"
+export FLASHINFER_WORKSPACE_BASE="${FLASHINFER_WORKSPACE_BASE:-$LAB_ROOT/.cache/flashinfer}"
+mkdir -p "$FLASHINFER_WORKSPACE_BASE"
+
 if [[ -d "$CUDA_HOME_DIR" ]]; then
     export CUDA_HOME="$CUDA_HOME_DIR"
-    export PATH="$CUDA_HOME/bin:$PATH"
+    export PATH="$ENV_BIN:$CUDA_HOME/bin:$PATH"
+    export LIBRARY_PATH="$CUDA_HOME/lib64:$CUDA_HOME/lib64/stubs:$CUDA_HOME/lib:$CUDA_HOME/targets/x86_64-linux/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
     export LD_LIBRARY_PATH="$CUDA_HOME/lib:$CUDA_HOME/lib64:$CUDA_HOME/targets/x86_64-linux/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 fi
+
+echo "[M0] Toolchain: ninja=$(command -v ninja || echo MISSING) nvcc=$(command -v nvcc || echo MISSING) flashinfer_cache=$FLASHINFER_WORKSPACE_BASE"
 
 cd "$REPO_ROOT"
 

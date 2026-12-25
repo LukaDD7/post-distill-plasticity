@@ -19,6 +19,12 @@ from typing import Any
 # Must be set before vLLM spawns EngineCore workers to avoid CUDA fork RuntimeError.
 os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
 
+# Ensure the active Python env bin dir (containing ninja for FlashInfer JIT) is on PATH.
+_ENV_BIN = str(Path(sys.executable).resolve().parent)
+_CUR_PATH = os.environ.get("PATH", "")
+if _ENV_BIN not in _CUR_PATH.split(os.pathsep):
+    os.environ["PATH"] = f"{_ENV_BIN}{os.pathsep}{_CUR_PATH}" if _CUR_PATH else _ENV_BIN
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
