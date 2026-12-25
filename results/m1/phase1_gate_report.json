@@ -1,0 +1,543 @@
+{
+  "report": "phase1_go_pivot_kill_gate",
+  "date_utc": "2026-12-25T19:15:00Z",
+  "verdict": "GO_NMI_WITH_MECHANISM1_REFINEMENT",
+  "kill_gate_triggered": false,
+  "go_gate_triggered": true,
+  "jobs_completed": "10/10",
+  "summary_verdict_reasons": [
+    "KILL gate NOT triggered: although probe_c_t4.json sets truncation_only_engineering_alarm=true (missing pruned steps 200/250; step300 degenerate loops hit 8192 cap leaving 12.7% short easy prompts with 98.4% EOS format survival), non-truncated degradation is decisive across Probe B, Probe C (val JSONL step 200), and Probe D.",
+    "GO criterion (Probe B) STRONGLY MET: at Step 100 (peak accuracy 80.23%, format 99.25%, truncation 0.63%), tail covariance concentration spikes sharply (kappa_0.001=78.47, kappa_0.0005=116.07; 2.29x MOPD / 3.20x Base), fork_token_fraction collapses 20.0%->3.69% (R_fork=0.433), and logical_fork mean entropy drops -51.2% (1.898->0.926 nat) 100 steps ahead of collapse.",
+    "GO criterion (Probe D) STRONGLY MET: filter-wise relative-norm basin sharpness steepens monotonically Base->MOPD->Step100->Step300 (rho=0.02 slope: 0.4262 -> 0.5099 -> 0.8424 -> 743.42; relative delta_L/L0 at rho=0.02 jumps 2.70x Base at Step 100), and RLVR PG math-vs-comp alignment turns negative in 3/4 modules at Step 100 (early_attn -0.0321, late_mlp -0.0124, lm_head -0.0015) with negative within-domain self-cosine (SNR collapse).",
+    "Probe C reconciliation: greedy val JSONL bridges pruned steps 200/250, showing collapse onset at Step 200 is non-truncated (truncation_rate=1.17%, eos_format_survival=63.24%, 4k_8k+_eos=1.49%) driven by degenerate BPE repetition loops (ToolStripMenuItem -> Camara). At Step 100, suffix |delta_H| (1.366 nat) is 6.95x prefix |delta_H| (0.197 nat).",
+    "Mechanism 1 refinement (Probe A): MOPD does NOT cause net Pass@64 support collapse on T4 (Base 91.33% -> MOPD 92.67% at T=1.0, 91.83% at iso-entropy T=0.8145; erosion 2.0-2.5% < gain 3.0-3.3%). Instead, MOPD contracts the active RL variance zone Z_var by -15.8 to -17.7 pp (39.33% -> 23.55% / 21.63%) while inflating long-tail suffix entropy (3.45-4.95 nat at 4k_8k+), proving global mean entropy (0.873 vs Base 0.348) is a confounded proxy."
+  ],
+  "probe_a": {
+    "iso_entropy_calibration": {
+      "converged": true,
+      "search_direction": "downward",
+      "best_temperature": 0.814453125,
+      "target_base_entropy": 0.35886841126944724,
+      "calibrated_mopd_entropy": 0.3589031860823193,
+      "delta_nat": 3.477481287206263e-05
+    },
+    "base": {
+      "num_samples": 600,
+      "mean_format_rate": 0.9266666666666666,
+      "active_var_zone_rate": 0.3933327354990568,
+      "all_zero_rate": 0.08666666666666667,
+      "all_correct_rate": 0.29,
+      "support_coverage_rate": 0.9133333333333333,
+      "pass@1": 0.6499479166666666,
+      "pass@8": 0.8381855019185688,
+      "pass@16": 0.8735893557990579,
+      "pass@64": 0.9133333333333333
+    },
+    "mopd_t1_0": {
+      "num_samples": 600,
+      "mean_format_rate": 0.9715625,
+      "active_var_zone_rate": 0.2354753120372638,
+      "all_zero_rate": 0.07333333333333333,
+      "all_correct_rate": 0.53,
+      "support_coverage_rate": 0.9266666666666666,
+      "pass@1": 0.7739583333333333,
+      "pass@8": 0.8875843365936344,
+      "pass@16": 0.9065822292893043,
+      "pass@64": 0.9266666666666666
+    },
+    "mopd_iso_t0_8145": {
+      "num_samples": 600,
+      "mean_format_rate": 0.9864583333333333,
+      "active_var_zone_rate": 0.21630110289903284,
+      "all_zero_rate": 0.08166666666666667,
+      "all_correct_rate": 0.5566666666666666,
+      "support_coverage_rate": 0.9183333333333333,
+      "pass@1": 0.7829166666666667,
+      "pass@8": 0.8842935379585513,
+      "pass@16": 0.9011202829509216,
+      "pass@64": 0.9183333333333333
+    },
+    "transitions_t1_0": {
+      "num_common_samples": 600,
+      "point_estimates": {
+        "src_ok_dst_ok": 0.8933333333333333,
+        "src_ok_dst_fail_erosion": 0.02,
+        "src_fail_dst_ok_gain": 0.03333333333333333,
+        "src_fail_dst_fail": 0.05333333333333334
+      },
+      "erosion_95ci": [
+        0.01,
+        0.03166666666666667
+      ],
+      "gain_95ci": [
+        0.02,
+        0.04833333333333333
+      ]
+    },
+    "transitions_iso": {
+      "num_common_samples": 600,
+      "point_estimates": {
+        "src_ok_dst_ok": 0.8883333333333333,
+        "src_ok_dst_fail_erosion": 0.025,
+        "src_fail_dst_ok_gain": 0.03,
+        "src_fail_dst_fail": 0.056666666666666664
+      },
+      "erosion_95ci": [
+        0.013333333333333334,
+        0.03833333333333333
+      ],
+      "gain_95ci": [
+        0.018333333333333333,
+        0.043333333333333335
+      ]
+    },
+    "gate_assessment": "NO_NET_PASS64_EROSION__STRONG_Z_VAR_CONTRACTION"
+  },
+  "probe_b": {
+    "baseline_t4_mopd_step351": {
+      "num_tokens": 7358347,
+      "global_mean_entropy": 0.8726858613186732,
+      "local_q80_entropy": 1.1560163497924805,
+      "fork_token_fraction": 0.2000003533402271,
+      "fork_mean_entropy": 3.3985130286703757,
+      "logical_fork_share_top20": 0.08880239618610669,
+      "logical_fork_mean_entropy": 1.8984430201933604,
+      "tail_covariance": {
+        "available": true,
+        "num_adv_tokens": 7358347,
+        "mean_cov": 0.19189363474713006,
+        "mean_abs_cov": 0.5481663408300852,
+        "kappa_0.01": 25.010096271289193,
+        "kappa_0.001": 45.152618342350145,
+        "kappa_0.0005": 50.70194176201703
+      }
+    },
+    "targets": {
+      "qwen3_vl_8b_base": {
+        "num_tokens": 8517001,
+        "global_mean_entropy": 0.3476098050279022,
+        "local_q80_entropy": 0.73792564868927,
+        "fork_token_fraction": 0.09837641207274721,
+        "fork_mean_entropy": 1.5614148487217796,
+        "R_fork_vs_baseline": 0.4594405952101537,
+        "logical_fork_share_top20": 0.10131084812090635,
+        "logical_fork_mean_entropy": 1.330884659756173,
+        "tail_covariance": {
+          "available": true,
+          "num_adv_tokens": 8517001,
+          "mean_cov": 0.00021072910015706157,
+          "mean_abs_cov": 0.21454834168869863,
+          "kappa_0.01": 13.135850143768453,
+          "kappa_0.001": 30.76607752234173,
+          "kappa_0.0005": 36.252222689323574
+        }
+      },
+      "t4_dapo_step100": {
+        "num_tokens": 7388954,
+        "global_mean_entropy": 0.20511754746183206,
+        "local_q80_entropy": 0.4218885898590088,
+        "fork_token_fraction": 0.036860291727354104,
+        "fork_mean_entropy": 1.471552172534881,
+        "R_fork_vs_baseline": 0.4329988321717886,
+        "logical_fork_share_top20": 0.08104320499772634,
+        "logical_fork_mean_entropy": 0.9258046456748537,
+        "tail_covariance": {
+          "available": true,
+          "num_adv_tokens": 7388954,
+          "mean_cov": -0.0022735101190963403,
+          "mean_abs_cov": 0.1120097989389104,
+          "kappa_0.01": 20.107271727020184,
+          "kappa_0.001": 78.47275660302238,
+          "kappa_0.0005": 116.06726248702076
+        }
+      },
+      "t4_dapo_step300": {
+        "num_tokens": 34404923,
+        "global_mean_entropy": 0.01396550062114094,
+        "local_q80_entropy": 5.62375412758347e-15,
+        "fork_token_fraction": 0.0031668433032098343,
+        "fork_mean_entropy": 3.2571377797221084,
+        "R_fork_vs_baseline": 0.958400851267715,
+        "logical_fork_share_top20": 0.0023489362790541533,
+        "logical_fork_mean_entropy": 0.33726175685198656,
+        "tail_covariance": {
+          "available": true,
+          "num_adv_tokens": 34404923,
+          "mean_cov": 0.09053966967257389,
+          "mean_abs_cov": 9.583044196498076,
+          "kappa_0.01": 18.316470853036062,
+          "kappa_0.001": 38.9281181686025,
+          "kappa_0.0005": 44.8659912995592
+        }
+      }
+    },
+    "gate_assessment": "STRONG_GO_LEADING_KAPPA_AND_FORK_COLLAPSE_AT_STEP100"
+  },
+  "probe_c": {
+    "stochastic_n8": {
+      "truncation_only_engineering_alarm": true,
+      "alarm_caveat": "Survivorship artifact from pruned steps 200/250 plus step300 degenerate repetition loops running to 8192-token ceiling (87.27% truncated; only 12.73% short easy prompts reach EOS with 98.36% format survival).",
+      "step100_prefix_abs_drift": 0.19665079213458456,
+      "step100_suffix_abs_drift": 1.365993263332231,
+      "step100_suffix_to_prefix_ratio": 6.9463,
+      "step0_abs_depth_4k_8k_eos": 3.4494068408020313,
+      "step100_abs_depth_4k_8k_eos": 0.10807376318143593,
+      "step300_truncation_rate": 0.8727083333333333,
+      "step300_eos_format_survival": 0.983633387888707
+    },
+    "greedy_val_jsonl_trajectory": [
+      {
+        "step": 0,
+        "num_samples": 600,
+        "accuracy": 0.7516666666666667,
+        "format_survival": 0.955,
+        "truncation_rate": 0.03833333333333333,
+        "missing_answer_close_rate": 0.03833333333333333,
+        "eos_format_survival": 0.9930675909878682,
+        "mean_tokens": 1594.48,
+        "share_4k_8k+": 0.10166666666666667,
+        "format_survival_4k_8k+": 0.6229508196721312
+      },
+      {
+        "step": 100,
+        "num_samples": 600,
+        "accuracy": 0.785,
+        "format_survival": 0.9883333333333333,
+        "truncation_rate": 0.0033333333333333335,
+        "missing_answer_close_rate": 0.006666666666666667,
+        "eos_format_survival": 0.9916387959866221,
+        "mean_tokens": 1498.8916666666667,
+        "share_4k_8k+": 0.08166666666666667,
+        "format_survival_4k_8k+": 0.8979591836734694
+      },
+      {
+        "step": 200,
+        "num_samples": 600,
+        "accuracy": 0.5383333333333333,
+        "format_survival": 0.625,
+        "truncation_rate": 0.011666666666666667,
+        "missing_answer_close_rate": 0.295,
+        "eos_format_survival": 0.6323777403035413,
+        "mean_tokens": 3216.3516666666665,
+        "share_4k_8k+": 0.3466666666666667,
+        "format_survival_4k_8k+": 0.014423076923076924
+      },
+      {
+        "step": 250,
+        "num_samples": 600,
+        "accuracy": 0.22166666666666668,
+        "format_survival": 0.255,
+        "truncation_rate": 0.0,
+        "missing_answer_close_rate": 0.735,
+        "eos_format_survival": 0.255,
+        "mean_tokens": 5537.905,
+        "share_4k_8k+": 0.7433333333333333,
+        "format_survival_4k_8k+": 0.0
+      },
+      {
+        "step": 300,
+        "num_samples": 600,
+        "accuracy": 0.10166666666666667,
+        "format_survival": 0.12166666666666667,
+        "truncation_rate": 0.0,
+        "missing_answer_close_rate": 0.875,
+        "eos_format_survival": 0.12166666666666667,
+        "mean_tokens": 5273.713333333333,
+        "share_4k_8k+": 0.8733333333333333,
+        "format_survival_4k_8k+": 0.0
+      }
+    ],
+    "forensic_collapse_signature": {
+      "step200_val_jsonl_eos_format_survival": 0.6323777403035413,
+      "step200_val_jsonl_4k_8k_eos_format_survival": 0.014925373134328358,
+      "step200_val_jsonl_truncation_rate": 0.011666666666666667,
+      "step300_token_stats_frac_ent_lt_1e_6": 0.975321,
+      "step300_token_stats_frac_lp_lt_neg50": 0.370297,
+      "step300_token_stats_mean_logprob": -93.92175233388495,
+      "collapse_mode": "Degenerate BPE repetition loop (ToolStripMenuItem at step 200 -> Camara at steps 250-300) starting after coherent reasoning prefix, causing extreme logit blow-up and near-zero entropy."
+    },
+    "gate_assessment": "NON_TRUNCATED_ONSET_AT_STEP200_WITH_SUFFIX_DRIFT_LEAD_AT_STEP100"
+  },
+  "probe_d": {
+    "qwen3_vl_8b_base": {
+      "base_loss": 0.2899579777567106,
+      "sharpness_slopes": {
+        "0.005": 0.105813,
+        "0.01": 0.241977,
+        "0.02": 0.426221
+      },
+      "mean_delta_loss": {
+        "0.005": 0.000529,
+        "0.01": 0.00242,
+        "0.02": 0.008524
+      },
+      "relative_delta_loss": {
+        "0.005": 0.001825,
+        "0.01": 0.008345,
+        "0.02": 0.029399
+      },
+      "raw_untruncated_token_counts": {
+        "math": 255096,
+        "comp": 167362
+      },
+      "nll_alignments": {
+        "vision_projector": {
+          "raw_cosine": 0.203689,
+          "self_cosine_math": 0.158814,
+          "self_cosine_comp": 0.215725,
+          "normalized_alignment": 1.100456
+        },
+        "early_attn": {
+          "raw_cosine": 0.37707,
+          "self_cosine_math": 0.207082,
+          "self_cosine_comp": 0.56188,
+          "normalized_alignment": 1.105424
+        },
+        "late_mlp": {
+          "raw_cosine": 0.500382,
+          "self_cosine_math": 0.547922,
+          "self_cosine_comp": 0.481229,
+          "normalized_alignment": 0.974465
+        },
+        "lm_head": {
+          "raw_cosine": 0.167609,
+          "self_cosine_math": 0.195092,
+          "self_cosine_comp": 0.16607,
+          "normalized_alignment": 0.931177
+        }
+      },
+      "pg_alignments": {
+        "vision_projector": {
+          "raw_cosine": 0.008838,
+          "self_cosine_math": 0.009825,
+          "self_cosine_comp": 0.045607,
+          "normalized_alignment": 0.417536
+        },
+        "early_attn": {
+          "raw_cosine": 0.028713,
+          "self_cosine_math": 0.022959,
+          "self_cosine_comp": 0.017028,
+          "normalized_alignment": 1.452158
+        },
+        "late_mlp": {
+          "raw_cosine": -0.016506,
+          "self_cosine_math": 0.029443,
+          "self_cosine_comp": 0.017048,
+          "normalized_alignment": -0.736749
+        },
+        "lm_head": {
+          "raw_cosine": -0.039186,
+          "self_cosine_math": 0.031688,
+          "self_cosine_comp": 0.026994,
+          "normalized_alignment": -1.339834
+        }
+      },
+      "pg_skipped_reason": null
+    },
+    "t4_mopd_step351": {
+      "base_loss": 0.4025002500771113,
+      "sharpness_slopes": {
+        "0.005": 0.149499,
+        "0.01": 0.292521,
+        "0.02": 0.50994
+      },
+      "mean_delta_loss": {
+        "0.005": 0.000747,
+        "0.01": 0.002925,
+        "0.02": 0.010199
+      },
+      "relative_delta_loss": {
+        "0.005": 0.001857,
+        "0.01": 0.007268,
+        "0.02": 0.025339
+      },
+      "raw_untruncated_token_counts": {
+        "math": 227705,
+        "comp": 164274
+      },
+      "nll_alignments": {
+        "vision_projector": {
+          "raw_cosine": 0.258153,
+          "self_cosine_math": 0.305843,
+          "self_cosine_comp": 0.299985,
+          "normalized_alignment": 0.852271
+        },
+        "early_attn": {
+          "raw_cosine": 0.40584,
+          "self_cosine_math": 0.536408,
+          "self_cosine_comp": 0.340268,
+          "normalized_alignment": 0.949941
+        },
+        "late_mlp": {
+          "raw_cosine": 0.623332,
+          "self_cosine_math": 0.658226,
+          "self_cosine_comp": 0.590593,
+          "normalized_alignment": 0.999742
+        },
+        "lm_head": {
+          "raw_cosine": 0.30805,
+          "self_cosine_math": 0.342655,
+          "self_cosine_comp": 0.313922,
+          "normalized_alignment": 0.939253
+        }
+      },
+      "pg_alignments": {
+        "vision_projector": {
+          "raw_cosine": -0.009906,
+          "self_cosine_math": 0.007483,
+          "self_cosine_comp": -0.011171,
+          "normalized_alignment": null
+        },
+        "early_attn": {
+          "raw_cosine": 0.005037,
+          "self_cosine_math": -0.008737,
+          "self_cosine_comp": 0.009686,
+          "normalized_alignment": null
+        },
+        "late_mlp": {
+          "raw_cosine": 0.081563,
+          "self_cosine_math": 0.103378,
+          "self_cosine_comp": 0.007523,
+          "normalized_alignment": 2.924644
+        },
+        "lm_head": {
+          "raw_cosine": 0.078725,
+          "self_cosine_math": 0.074861,
+          "self_cosine_comp": -0.009916,
+          "normalized_alignment": null
+        }
+      },
+      "pg_skipped_reason": null
+    },
+    "t4_dapo_step100": {
+      "base_loss": 0.21297008748726812,
+      "sharpness_slopes": {
+        "0.005": 0.153054,
+        "0.01": 0.282602,
+        "0.02": 0.842427
+      },
+      "mean_delta_loss": {
+        "0.005": 0.000765,
+        "0.01": 0.002826,
+        "0.02": 0.016849
+      },
+      "relative_delta_loss": {
+        "0.005": 0.003593,
+        "0.01": 0.01327,
+        "0.02": 0.079112
+      },
+      "raw_untruncated_token_counts": {
+        "math": 227769,
+        "comp": 166932
+      },
+      "nll_alignments": {
+        "vision_projector": {
+          "raw_cosine": 0.30609,
+          "self_cosine_math": 0.292618,
+          "self_cosine_comp": 0.333298,
+          "normalized_alignment": 0.980127
+        },
+        "early_attn": {
+          "raw_cosine": 0.017915,
+          "self_cosine_math": -0.057765,
+          "self_cosine_comp": 0.037498,
+          "normalized_alignment": null
+        },
+        "late_mlp": {
+          "raw_cosine": 0.350453,
+          "self_cosine_math": 0.476327,
+          "self_cosine_comp": 0.302223,
+          "normalized_alignment": 0.923662
+        },
+        "lm_head": {
+          "raw_cosine": 0.090601,
+          "self_cosine_math": 0.214893,
+          "self_cosine_comp": 0.109133,
+          "normalized_alignment": 0.591618
+        }
+      },
+      "pg_alignments": {
+        "vision_projector": {
+          "raw_cosine": 0.023782,
+          "self_cosine_math": -0.004554,
+          "self_cosine_comp": 0.031687,
+          "normalized_alignment": null
+        },
+        "early_attn": {
+          "raw_cosine": -0.032149,
+          "self_cosine_math": -0.047544,
+          "self_cosine_comp": -0.078251,
+          "normalized_alignment": null
+        },
+        "late_mlp": {
+          "raw_cosine": -0.01244,
+          "self_cosine_math": 0.036388,
+          "self_cosine_comp": -0.043828,
+          "normalized_alignment": null
+        },
+        "lm_head": {
+          "raw_cosine": -0.001546,
+          "self_cosine_math": 0.111567,
+          "self_cosine_comp": -0.016376,
+          "normalized_alignment": null
+        }
+      },
+      "pg_skipped_reason": null
+    },
+    "t4_dapo_step300": {
+      "base_loss": 88.53284212650422,
+      "sharpness_slopes": {
+        "0.005": 617.41537,
+        "0.01": 733.440411,
+        "0.02": 743.417284
+      },
+      "mean_delta_loss": {
+        "0.005": 3.087077,
+        "0.01": 7.334404,
+        "0.02": 14.868346
+      },
+      "relative_delta_loss": {
+        "0.005": 0.034869,
+        "0.01": 0.082844,
+        "0.02": 0.167942
+      },
+      "raw_untruncated_token_counts": {
+        "math": 1032414,
+        "comp": 774506
+      },
+      "nll_alignments": {
+        "vision_projector": {
+          "raw_cosine": -0.021334,
+          "self_cosine_math": 0.043211,
+          "self_cosine_comp": -0.005305,
+          "normalized_alignment": null
+        },
+        "early_attn": {
+          "raw_cosine": -0.032909,
+          "self_cosine_math": 0.211845,
+          "self_cosine_comp": -0.084675,
+          "normalized_alignment": null
+        },
+        "late_mlp": {
+          "raw_cosine": 0.993462,
+          "self_cosine_math": 0.997419,
+          "self_cosine_comp": 0.996286,
+          "normalized_alignment": 0.996599
+        },
+        "lm_head": {
+          "raw_cosine": 0.999724,
+          "self_cosine_math": 0.999882,
+          "self_cosine_comp": 0.999882,
+          "normalized_alignment": 0.999842
+        }
+      },
+      "pg_alignments": null,
+      "pg_skipped_reason": "Skipped RLVR PG alignment due to collapsed checkpoint (< 8 non-zero-advantage prompts): math_A=4/64, math_B=0/64, comp_B=4/64"
+    }
+  },
+  "recommended_next_phase_actions": [
+    "Proceed to Phase 1 Wave-2 replication (RS-SFT baseline, M3OPD-Reasoner Qwen3.5-9B, and non-Qwen multimodal backbone such as Gemma 4 / InternVL) to test whether kappa_alpha spike + basin sharpness + PG SNR collapse generalize across backbones and whether Pass@64 erosion emerges under harder/OOD regimes.",
+    "Refine Mechanism #1 in Research Protocol v0.2: distinguish Active Variance Zone (Z_var) depletion + long-tail suffix entropy inflation from hard Pass@64 support erasure.",
+    "In Phase 2 causal interventions on T4 DAPO: include overlong/repetition masking as an engineering control alongside (I1) MOPD stopping-step sweep, (I2) RS-SFT vs Reverse-KL vs JSD/Skew-KL handoff, (I3) top-0.05% tail-covariance masking/reweighting (kappa_0.0005 control), and (I4) basin-flattening pre-RL tempering / SAM-style regularization."
+  ]
+}

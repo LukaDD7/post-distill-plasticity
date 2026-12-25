@@ -1,0 +1,90 @@
+{
+  "probe": "D_domain_geometry",
+  "checkpoint_id": "t4_dapo_step300",
+  "module_alignments": {
+    "vision_projector": {
+      "token_share": {
+        "math": 0.5713667456223851,
+        "comp": 0.42863325437761496
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": -0.021333790974430614,
+          "self_cosine_d1": 0.04321111565611691,
+          "self_cosine_d2": -0.00530521943511421,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "nll"
+    },
+    "early_attn": {
+      "token_share": {
+        "math": 0.5713667456223851,
+        "comp": 0.42863325437761496
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": -0.03290901620713245,
+          "self_cosine_d1": 0.21184450299566668,
+          "self_cosine_d2": -0.08467465278686238,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "nll"
+    },
+    "late_mlp": {
+      "token_share": {
+        "math": 0.5713667456223851,
+        "comp": 0.42863325437761496
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.9934622215789735,
+          "self_cosine_d1": 0.9974186961477558,
+          "self_cosine_d2": 0.9962863424901305,
+          "normalized_alignment": 0.996599158414217
+        }
+      },
+      "grad_mode": "nll"
+    },
+    "lm_head": {
+      "token_share": {
+        "math": 0.5713667456223851,
+        "comp": 0.42863325437761496
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.9997236093082967,
+          "self_cosine_d1": 0.9998822104315355,
+          "self_cosine_d2": 0.9998817636759875,
+          "normalized_alignment": 0.9998416035617298
+        }
+      },
+      "grad_mode": "nll"
+    }
+  },
+  "basin_sharpness": {
+    "base_loss": 88.53284212650422,
+    "by_rho": [
+      {
+        "rho": 0.005,
+        "num_draws": 8,
+        "mean_delta_loss": 3.0870768508923287,
+        "sharpness_slope": 617.4153701784658
+      },
+      {
+        "rho": 0.01,
+        "num_draws": 8,
+        "mean_delta_loss": 7.334404112726837,
+        "sharpness_slope": 733.4404112726837
+      },
+      {
+        "rho": 0.02,
+        "num_draws": 8,
+        "mean_delta_loss": 14.868345687381911,
+        "sharpness_slope": 743.4172843690956
+      }
+    ]
+  },
+  "pg_skipped_reason": "Skipped RLVR PG alignment due to collapsed checkpoint (< 8 non-zero-advantage prompts): math_A=4/64, math_B=0/64, comp_B=4/64"
+}
