@@ -183,6 +183,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--submit-json", required=True, type=Path, help="Path to qz_submit_*.json")
     parser.add_argument("--description", default="post-distill-plasticity GPU probe job")
+    parser.add_argument("--project-id", default=None, help="Override preferred project_id")
     parser.add_argument("--priority", type=int, default=None, help="Override task_priority")
     parser.add_argument("--fallback-low-priority", action="store_true", default=True)
     parser.add_argument("--reserve-on-fail-ms", default="7200000")
@@ -203,7 +204,7 @@ def main() -> int:
         api.ensure_authenticated(probe=False)
 
         selected_proj, all_budgets = select_funded_project(
-            api, preferred_project_id=submit_cfg.get("project")
+            api, preferred_project_id=args.project_id or submit_cfg.get("project")
         )
         project_id = selected_proj["id"]
         workspace_id = str(submit_cfg["workspace"])
