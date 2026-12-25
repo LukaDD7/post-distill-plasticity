@@ -1,0 +1,29 @@
+# GPU resource profiles for MCP job submission from CPU agy instance
+
+profiles:
+  dry_run_1gpu:
+    gpus: 1
+    gpu_type: H200
+    timeout_minutes: 20
+    max_samples: 16
+    notes: "Mandatory pre-flight check before any full GPU job"
+
+  probe_rollout_8gpu:
+    gpus: 8
+    gpu_type: H200
+    timeout_minutes: 180
+    engine: vllm
+    notes: "Pass@64 rollouts and exact full-vocab entropy/logprob extraction"
+
+  probe_grad_8gpu:
+    gpus: 8
+    gpu_type: H200
+    timeout_minutes: 90
+    notes: "Cross-domain gradient cosine and basin sharpness probes"
+
+  rl_train_8gpu:
+    gpus: 8
+    gpu_type: H200
+    timeout_minutes: 720
+    framework: verl
+    notes: "Phase 2 causal interventions and Phase 3 post-MOPD RL training"

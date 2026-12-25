@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP GPU Job Submit Manifest",
+  "type": "object",
+  "required": [
+    "job_id",
+    "job_type",
+    "profile",
+    "checkpoint_id",
+    "input_dataset",
+    "output_dir",
+    "dry_run",
+    "seed"
+  ],
+  "properties": {
+    "job_id": { "type": "string", "minLength": 4 },
+    "job_type": {
+      "type": "string",
+      "enum": ["rollout_passk", "logprob_entropy", "grad_geometry", "rl_train"]
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["dry_run_1gpu", "probe_rollout_8gpu", "probe_grad_8gpu", "rl_train_8gpu"]
+    },
+    "checkpoint_id": { "type": "string", "minLength": 1 },
+    "input_dataset": { "type": "string", "minLength": 1 },
+    "output_dir": { "type": "string", "minLength": 1 },
+    "dry_run": { "type": "boolean" },
+    "seed": { "type": "integer" },
+    "expected_rollouts_per_prompt": { "type": "integer", "minimum": 1 }
+  },
+  "additionalProperties": true
+}

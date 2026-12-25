@@ -1,0 +1,40 @@
+# Registry of checkpoints evaluated in post-distill-plasticity
+# Replace local/cluster paths on the server before running M0 dry-run.
+
+checkpoints:
+  t4_mopd_step351:
+    family: qwen3-vl-8b
+    stage: mopd
+    step: 351
+    path: "/PATH/TO/T4_MOPD_STEP351"
+    notes: "ISO + MOPD baseline prior to DAPO RL"
+
+  t4_dapo_step100:
+    family: qwen3-vl-8b
+    stage: post_mopd_rl
+    algorithm: dapo
+    step: 100
+    path: "/PATH/TO/T4_DAPO_STEP100"
+    notes: "Peak validation checkpoint (78.28%, format 98.83%)"
+
+  t4_dapo_step200:
+    family: qwen3-vl-8b
+    stage: post_mopd_rl
+    algorithm: dapo
+    step: 200
+    path: "/PATH/TO/T4_DAPO_STEP200"
+    notes: "Collapse onset checkpoint (54.38%, format 62.50%)"
+
+  t4_dapo_step250:
+    family: qwen3-vl-8b
+    stage: post_mopd_rl
+    algorithm: dapo
+    step: 250
+    path: "/PATH/TO/T4_DAPO_STEP250"
+    notes: "Full collapse checkpoint (22.86%, format 25.50%)"
+
+  m3opd_reasoner_9b_mopd:
+    family: qwen3.5-9b
+    stage: mopd
+    path: "TBD_HF_OR_LOCAL_M3OPD_CHECKPOINT"
+    notes: "External open multimodal MOPD control (arXiv:2611.23034v2)"

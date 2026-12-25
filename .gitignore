@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Artifacts & heavy data
+artifacts/
+outputs/
+checkpoints/
+*.parquet
+*.jsonl
+*.pt
+*.bin
+*.safetensors
+*.log
+wandb/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
