@@ -1,0 +1,151 @@
+{
+  "probe": "D_domain_geometry",
+  "checkpoint_id": "t4_dapo_step100",
+  "module_alignments": {
+    "vision_projector": {
+      "token_share": {
+        "math": 0.5770671977015513,
+        "comp": 0.4229328022984487
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.30608964749489465,
+          "self_cosine_d1": 0.292617793505192,
+          "self_cosine_d2": 0.33329762104476085,
+          "normalized_alignment": 0.9801265839528939
+        }
+      },
+      "grad_mode": "nll"
+    },
+    "early_attn": {
+      "token_share": {
+        "math": 0.5770671977015513,
+        "comp": 0.4229328022984487
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.017915073399519463,
+          "self_cosine_d1": -0.05776510899704614,
+          "self_cosine_d2": 0.03749836005031012,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "nll"
+    },
+    "late_mlp": {
+      "token_share": {
+        "math": 0.5770671977015513,
+        "comp": 0.4229328022984487
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.35045291450709015,
+          "self_cosine_d1": 0.47632743064393585,
+          "self_cosine_d2": 0.30222315577762837,
+          "normalized_alignment": 0.923661861841409
+        }
+      },
+      "grad_mode": "nll"
+    },
+    "lm_head": {
+      "token_share": {
+        "math": 0.5770671977015513,
+        "comp": 0.4229328022984487
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.09060056918372927,
+          "self_cosine_d1": 0.21489253819229043,
+          "self_cosine_d2": 0.10913325093825664,
+          "normalized_alignment": 0.5916184537779623
+        }
+      },
+      "grad_mode": "nll"
+    }
+  },
+  "basin_sharpness": {
+    "base_loss": 0.21297008748726812,
+    "by_rho": [
+      {
+        "rho": 0.005,
+        "num_draws": 8,
+        "mean_delta_loss": 0.0007652676137075362,
+        "sharpness_slope": 0.15305352274150724
+      },
+      {
+        "rho": 0.01,
+        "num_draws": 8,
+        "mean_delta_loss": 0.002826018558616597,
+        "sharpness_slope": 0.2826018558616597
+      },
+      {
+        "rho": 0.02,
+        "num_draws": 8,
+        "mean_delta_loss": 0.01684854453210925,
+        "sharpness_slope": 0.8424272266054624
+      }
+    ]
+  },
+  "module_alignments_pg": {
+    "vision_projector": {
+      "token_share": {
+        "math": 0.5703073228755752,
+        "comp": 0.42969267712442477
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.023782181828161667,
+          "self_cosine_d1": -0.004553674947284483,
+          "self_cosine_d2": 0.03168733388208846,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "pg"
+    },
+    "early_attn": {
+      "token_share": {
+        "math": 0.5703073228755752,
+        "comp": 0.42969267712442477
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": -0.032148807493003334,
+          "self_cosine_d1": -0.047543758458081134,
+          "self_cosine_d2": -0.07825078312585534,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "pg"
+    },
+    "late_mlp": {
+      "token_share": {
+        "math": 0.5703073228755752,
+        "comp": 0.42969267712442477
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": -0.012440125317011445,
+          "self_cosine_d1": 0.036387522460518386,
+          "self_cosine_d2": -0.04382835363220906,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "pg"
+    },
+    "lm_head": {
+      "token_share": {
+        "math": 0.5703073228755752,
+        "comp": 0.42969267712442477
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": -0.0015458089119651012,
+          "self_cosine_d1": 0.11156705224061214,
+          "self_cosine_d2": -0.016376259691603494,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "pg"
+    }
+  }
+}
