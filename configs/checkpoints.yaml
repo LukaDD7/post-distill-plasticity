@@ -1,20 +1,35 @@
 # Registry of checkpoints evaluated in post-distill-plasticity
-# Replace local/cluster paths on the server before running M0 dry-run.
+# Grounded to local cluster paths on the H200 workspace.
+
+assets:
+  t4_data_dir: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/data"
+  hw_eval_src: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/HW-SFT-RL-Eval-t4-targeted-rl/src"
+  t4_validation_jsonl_dir: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/run-public-20261220-rolling/dapo/full/validation"
 
 checkpoints:
+  qwen3_vl_8b_base:
+    family: qwen3-vl-8b
+    stage: base
+    step: 0
+    path: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/models/Qwen3-VL-8B-Instruct"
+    status: verified
+    notes: "Base Qwen3-VL-8B-Instruct control for Probe A/D"
+
   t4_mopd_step351:
     family: qwen3-vl-8b
     stage: mopd
     step: 351
-    path: "/PATH/TO/T4_MOPD_STEP351"
-    notes: "ISO + MOPD baseline prior to DAPO RL"
+    path: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/inputs/T4_ckpt"
+    status: verified
+    notes: "ISO + MOPD baseline prior to DAPO RL (val 74.98%, format 95.50%)"
 
   t4_dapo_step100:
     family: qwen3-vl-8b
     stage: post_mopd_rl
     algorithm: dapo
     step: 100
-    path: "/PATH/TO/T4_DAPO_STEP100"
+    path: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/run-public-20261220-rolling/eval-early-step100/checkpoint"
+    status: verified
     notes: "Peak validation checkpoint (78.28%, format 98.83%)"
 
   t4_dapo_step200:
@@ -23,7 +38,8 @@ checkpoints:
     algorithm: dapo
     step: 200
     path: "/PATH/TO/T4_DAPO_STEP200"
-    notes: "Collapse onset checkpoint (54.38%, format 62.50%)"
+    status: pruned_by_rolling_ckpt
+    notes: "Collapse onset (val 54.38%, format 62.50%); weights pruned by rolling retention, greedy val jsonl exists at 200.jsonl"
 
   t4_dapo_step250:
     family: qwen3-vl-8b
@@ -31,10 +47,21 @@ checkpoints:
     algorithm: dapo
     step: 250
     path: "/PATH/TO/T4_DAPO_STEP250"
-    notes: "Full collapse checkpoint (22.86%, format 25.50%)"
+    status: pruned_by_rolling_ckpt
+    notes: "Full collapse (val 22.86%, format 25.50%); weights pruned by rolling retention, greedy val jsonl exists at 250.jsonl"
+
+  t4_dapo_step300:
+    family: qwen3-vl-8b
+    stage: post_mopd_rl
+    algorithm: dapo
+    step: 300
+    path: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/run-public-20261220-rolling/dapo/full/checkpoints/global_step_300/actor/huggingface_merged"
+    status: verified
+    notes: "Terminal collapsed checkpoint (val 10.80%, format 12.17%); merged HF weights retained on disk"
 
   m3opd_reasoner_9b_mopd:
     family: qwen3.5-9b
     stage: mopd
     path: "TBD_HF_OR_LOCAL_M3OPD_CHECKPOINT"
+    status: pending
     notes: "External open multimodal MOPD control (arXiv:2611.23034v2)"

@@ -1,9 +1,25 @@
 # GPU resource profiles for MCP job submission from CPU agy instance
 
+runtime:
+  python: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/envs/va-opd-qwen35-v090-cu132-r595-v1/bin/python"
+  cuda_home: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/envs/cuda132-toolchain"
+  image: "docker.sii.shaipower.online/inspire-studio/lzy-base:v0.2"
+  image_type: "SOURCE_PRIVATE"
+  workspace_id: "ws-9dcc0e1f-80a4-4af2-bc2f-0e352e7b17e6"
+  workspace_name: "分布式训练空间"
+  project_id: "project-4493c9f7-2fbf-459a-ad90-749a5a420b91"
+  project_name: "公共科研项目"
+
 profiles:
   dry_run_1gpu:
     gpus: 1
     gpu_type: H200
+    cpu: 20
+    mem_gi: 200
+    shm_gi: 128
+    compute_group_id: "lcg-07d14103-f377-4fce-9600-73f7e537d976"
+    compute_group_name: "开发区-H200-3号机房-2-cuda13.2版本"
+    spec_id: "79fe954a-be92-4772-ac0b-94ad8a79b7bb"
     timeout_minutes: 20
     max_samples: 16
     notes: "Mandatory pre-flight check before any full GPU job"
@@ -11,6 +27,12 @@ profiles:
   probe_rollout_8gpu:
     gpus: 8
     gpu_type: H200
+    cpu: 160
+    mem_gi: 1800
+    shm_gi: 1200
+    compute_group_id: "lcg-1ffc8293-d325-450c-8611-f897973e7246"
+    compute_group_name: "训练区-H200-3号机房-cuda13.2版本"
+    spec_id: "7166bd2e-6cbe-4bd9-be38-762d11003e7f"
     timeout_minutes: 180
     engine: vllm
     notes: "Pass@64 rollouts and exact full-vocab entropy/logprob extraction"
@@ -18,12 +40,24 @@ profiles:
   probe_grad_8gpu:
     gpus: 8
     gpu_type: H200
+    cpu: 160
+    mem_gi: 1800
+    shm_gi: 1200
+    compute_group_id: "lcg-1ffc8293-d325-450c-8611-f897973e7246"
+    compute_group_name: "训练区-H200-3号机房-cuda13.2版本"
+    spec_id: "7166bd2e-6cbe-4bd9-be38-762d11003e7f"
     timeout_minutes: 90
     notes: "Cross-domain gradient cosine and basin sharpness probes"
 
   rl_train_8gpu:
     gpus: 8
     gpu_type: H200
+    cpu: 160
+    mem_gi: 1800
+    shm_gi: 1200
+    compute_group_id: "lcg-1ffc8293-d325-450c-8611-f897973e7246"
+    compute_group_name: "训练区-H200-3号机房-cuda13.2版本"
+    spec_id: "7166bd2e-6cbe-4bd9-be38-762d11003e7f"
     timeout_minutes: 720
     framework: verl
     notes: "Phase 2 causal interventions and Phase 3 post-MOPD RL training"
