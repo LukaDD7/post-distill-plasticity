@@ -1,0 +1,13 @@
+{
+  "checkpoint_id": "t4_mopd_step351",
+  "job_type": "logprob_entropy",
+  "n": 8,
+  "token_stats": {
+    "num_tokens": 7358347,
+    "mean_entropy": 0.8726858613186728,
+    "std_entropy": 2.0335587876377557,
+    "q50_entropy": 0.1475352942943573,
+    "q80_entropy": 1.156016540527344,
+    "mean_logprob": -0.8020751362512979
+  }
+}

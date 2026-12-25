@@ -1,0 +1,82 @@
+{
+  "probe": "A_support_matrix",
+  "src_path": "artifacts/m1/qwen3_vl_8b_base/rollouts.parquet",
+  "dst_path": "artifacts/m1/t4_mopd_step351_iso_entropy/rollouts.parquet",
+  "src_summary": {
+    "num_samples": 600,
+    "mean_format_rate": 0.9266666666666666,
+    "active_var_zone_rate": 0.3933327354990568,
+    "all_zero_rate": 0.08666666666666667,
+    "all_correct_rate": 0.29,
+    "support_coverage_rate": 0.9133333333333333,
+    "pass@1": 0.6499479166666666,
+    "pass@8": 0.8381855019185688,
+    "pass@16": 0.8735893557990579,
+    "pass@64": 0.9133333333333333
+  },
+  "dst_summary": {
+    "num_samples": 600,
+    "mean_format_rate": 0.9864583333333333,
+    "active_var_zone_rate": 0.21630110289903284,
+    "all_zero_rate": 0.08166666666666667,
+    "all_correct_rate": 0.5566666666666666,
+    "support_coverage_rate": 0.9183333333333333,
+    "pass@1": 0.7829166666666667,
+    "pass@8": 0.8842935379585513,
+    "pass@16": 0.9011202829509216,
+    "pass@64": 0.9183333333333333
+  },
+  "src_by_domain": {
+    "comp": {
+      "num_samples": 280,
+      "active_var_zone_rate": 0.4292114737711156,
+      "pass@1": 0.6095424107142857,
+      "pass@8": 0.8149937172788305,
+      "pass@16": 0.853552556501555,
+      "pass@64": 0.8964285714285715
+    },
+    "math": {
+      "num_samples": 320,
+      "active_var_zone_rate": 0.3619388395110052,
+      "pass@1": 0.685302734375,
+      "pass@8": 0.8584783134783397,
+      "pass@16": 0.8911215551843726,
+      "pass@64": 0.928125
+    }
+  },
+  "dst_by_domain": {
+    "comp": {
+      "num_samples": 280,
+      "active_var_zone_rate": 0.21980230207463913,
+      "pass@1": 0.7593191964285714,
+      "pass@8": 0.8689854787728496,
+      "pass@16": 0.8869419842965744,
+      "pass@64": 0.9071428571428571
+    },
+    "math": {
+      "num_samples": 320,
+      "active_var_zone_rate": 0.21323755362037736,
+      "pass@1": 0.803564453125,
+      "pass@8": 0.8976880897460404,
+      "pass@16": 0.9135262942734752,
+      "pass@64": 0.928125
+    }
+  },
+  "transitions": {
+    "num_common_samples": 600,
+    "point_estimates": {
+      "src_ok_dst_ok": 0.8883333333333333,
+      "src_ok_dst_fail_erosion": 0.025,
+      "src_fail_dst_ok_gain": 0.03,
+      "src_fail_dst_fail": 0.056666666666666664
+    },
+    "erosion_95ci": [
+      0.013333333333333334,
+      0.03833333333333333
+    ],
+    "gain_95ci": [
+      0.018333333333333333,
+      0.043333333333333335
+    ]
+  }
+}
