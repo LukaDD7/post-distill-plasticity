@@ -1,0 +1,1780 @@
+{
+  "probe": "C_collapse_forensics",
+  "val_dir": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/run-public-20261220-rolling/dapo/full/validation",
+  "length_unit": "hf_tokenizer:/inspire/hdd/global_user/mengweicheng-240108120092/lzy/models/Qwen3-VL-8B-Instruct",
+  "steps_order": [
+    0,
+    100,
+    200,
+    250,
+    300
+  ],
+  "step_summaries": {
+    "0": {
+      "num_samples": 600,
+      "overall": {
+        "count": 600,
+        "mean_tokens": 1594.48,
+        "mean_chars": 4794.63,
+        "mean_chars_per_token": 3.167,
+        "mean_distinct_4gram_ratio": 0.8635,
+        "mean_suffix_distinct_4gram_ratio": 0.9141,
+        "mean_max_line_repeat": 6.115,
+        "mean_non_ascii_ratio": 0.0152,
+        "mean_cjk_ratio": 0.0051,
+        "mean_whitespace_ratio": 0.2058,
+        "mean_replacement_or_ctrl_ratio": 0.0,
+        "tag_presence_rate": {
+          "think_open": 0.0,
+          "think_close": 0.0,
+          "answer_open": 0.9617,
+          "answer_close": 0.9617,
+          "boxed": 0.0183,
+          "im_end": 0.0,
+          "endoftext": 0.0
+        }
+      },
+      "by_stratum": {
+        "0_2k_eos": {
+          "count": 430,
+          "mean_tokens": 593.38,
+          "mean_chars": 1839.17,
+          "mean_chars_per_token": 3.2385,
+          "mean_distinct_4gram_ratio": 0.928,
+          "mean_suffix_distinct_4gram_ratio": 0.9717,
+          "mean_max_line_repeat": 4.286,
+          "mean_non_ascii_ratio": 0.0141,
+          "mean_cjk_ratio": 0.0053,
+          "mean_whitespace_ratio": 0.2023,
+          "mean_replacement_or_ctrl_ratio": 0.0,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 1.0,
+            "answer_close": 1.0,
+            "boxed": 0.014,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "2k_4k_eos": {
+          "count": 109,
+          "mean_tokens": 2818.02,
+          "mean_chars": 8496.69,
+          "mean_chars_per_token": 3.0234,
+          "mean_distinct_4gram_ratio": 0.7896,
+          "mean_suffix_distinct_4gram_ratio": 0.8752,
+          "mean_max_line_repeat": 7.055,
+          "mean_non_ascii_ratio": 0.0222,
+          "mean_cjk_ratio": 0.0071,
+          "mean_whitespace_ratio": 0.2124,
+          "mean_replacement_or_ctrl_ratio": 0.0,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 1.0,
+            "answer_close": 1.0,
+            "boxed": 0.0367,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "4k_8k+_eos": {
+          "count": 38,
+          "mean_tokens": 5419.82,
+          "mean_chars": 15312.87,
+          "mean_chars_per_token": 2.8314,
+          "mean_distinct_4gram_ratio": 0.6918,
+          "mean_suffix_distinct_4gram_ratio": 0.7592,
+          "mean_max_line_repeat": 8.7368,
+          "mean_non_ascii_ratio": 0.012,
+          "mean_cjk_ratio": 0.0003,
+          "mean_whitespace_ratio": 0.2219,
+          "mean_replacement_or_ctrl_ratio": 0.0,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 1.0,
+            "answer_close": 1.0,
+            "boxed": 0.0263,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "4k_8k+_trunc": {
+          "count": 23,
+          "mean_tokens": 8192.0,
+          "mean_chars": 25126.52,
+          "mean_chars_per_token": 3.0672,
+          "mean_distinct_4gram_ratio": 0.2899,
+          "mean_suffix_distinct_4gram_ratio": 0.2792,
+          "mean_max_line_repeat": 31.5217,
+          "mean_non_ascii_ratio": 0.0089,
+          "mean_cjk_ratio": 0.001,
+          "mean_whitespace_ratio": 0.2134,
+          "mean_replacement_or_ctrl_ratio": 0.0,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.0,
+            "answer_close": 0.0,
+            "boxed": 0.0,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        }
+      }
+    },
+    "100": {
+      "num_samples": 600,
+      "overall": {
+        "count": 600,
+        "mean_tokens": 1498.89,
+        "mean_chars": 4599.19,
+        "mean_chars_per_token": 3.2303,
+        "mean_distinct_4gram_ratio": 0.8958,
+        "mean_suffix_distinct_4gram_ratio": 0.9527,
+        "mean_max_line_repeat": 5.8967,
+        "mean_non_ascii_ratio": 0.0137,
+        "mean_cjk_ratio": 0.0061,
+        "mean_whitespace_ratio": 0.2012,
+        "mean_replacement_or_ctrl_ratio": 4e-06,
+        "tag_presence_rate": {
+          "think_open": 0.0,
+          "think_close": 0.0,
+          "answer_open": 0.9933,
+          "answer_close": 0.9933,
+          "boxed": 0.02,
+          "im_end": 0.0,
+          "endoftext": 0.0
+        }
+      },
+      "by_stratum": {
+        "0_2k_eos": {
+          "count": 432,
+          "mean_tokens": 687.73,
+          "mean_chars": 2181.76,
+          "mean_chars_per_token": 3.2994,
+          "mean_distinct_4gram_ratio": 0.9287,
+          "mean_suffix_distinct_4gram_ratio": 0.9746,
+          "mean_max_line_repeat": 4.1481,
+          "mean_non_ascii_ratio": 0.0137,
+          "mean_cjk_ratio": 0.0062,
+          "mean_whitespace_ratio": 0.1987,
+          "mean_replacement_or_ctrl_ratio": 2e-06,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 1.0,
+            "answer_close": 1.0,
+            "boxed": 0.0162,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "2k_4k_eos": {
+          "count": 119,
+          "mean_tokens": 2856.45,
+          "mean_chars": 8808.31,
+          "mean_chars_per_token": 3.0916,
+          "mean_distinct_4gram_ratio": 0.83,
+          "mean_suffix_distinct_4gram_ratio": 0.9148,
+          "mean_max_line_repeat": 8.5042,
+          "mean_non_ascii_ratio": 0.0139,
+          "mean_cjk_ratio": 0.0059,
+          "mean_whitespace_ratio": 0.2065,
+          "mean_replacement_or_ctrl_ratio": 8e-06,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 1.0,
+            "answer_close": 1.0,
+            "boxed": 0.0336,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "4k_8k+_eos": {
+          "count": 47,
+          "mean_tokens": 5232.62,
+          "mean_chars": 15220.79,
+          "mean_chars_per_token": 2.9448,
+          "mean_distinct_4gram_ratio": 0.7904,
+          "mean_suffix_distinct_4gram_ratio": 0.8798,
+          "mean_max_line_repeat": 12.4255,
+          "mean_non_ascii_ratio": 0.0134,
+          "mean_cjk_ratio": 0.0061,
+          "mean_whitespace_ratio": 0.211,
+          "mean_replacement_or_ctrl_ratio": 8e-06,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.9574,
+            "answer_close": 0.9574,
+            "boxed": 0.0213,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "4k_8k+_trunc": {
+          "count": 2,
+          "mean_tokens": 8192.0,
+          "mean_chars": 26713.5,
+          "mean_chars_per_token": 3.2609,
+          "mean_distinct_4gram_ratio": 0.1827,
+          "mean_suffix_distinct_4gram_ratio": 0.1821,
+          "mean_max_line_repeat": 75.0,
+          "mean_non_ascii_ratio": 0.0001,
+          "mean_cjk_ratio": 0.0,
+          "mean_whitespace_ratio": 0.2008,
+          "mean_replacement_or_ctrl_ratio": 0.0,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.0,
+            "answer_close": 0.0,
+            "boxed": 0.0,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        }
+      }
+    },
+    "200": {
+      "num_samples": 600,
+      "overall": {
+        "count": 600,
+        "mean_tokens": 3216.35,
+        "mean_chars": 15125.73,
+        "mean_chars_per_token": 3.9589,
+        "mean_distinct_4gram_ratio": 0.8619,
+        "mean_suffix_distinct_4gram_ratio": 0.8635,
+        "mean_max_line_repeat": 4.0617,
+        "mean_non_ascii_ratio": 0.0294,
+        "mean_cjk_ratio": 0.0142,
+        "mean_whitespace_ratio": 0.1552,
+        "mean_replacement_or_ctrl_ratio": 3e-05,
+        "tag_presence_rate": {
+          "think_open": 0.0,
+          "think_close": 0.0,
+          "answer_open": 0.7017,
+          "answer_close": 0.705,
+          "boxed": 0.0833,
+          "im_end": 0.0,
+          "endoftext": 0.0
+        }
+      },
+      "by_stratum": {
+        "0_2k_eos": {
+          "count": 380,
+          "mean_tokens": 610.26,
+          "mean_chars": 1998.29,
+          "mean_chars_per_token": 3.4572,
+          "mean_distinct_4gram_ratio": 0.9447,
+          "mean_suffix_distinct_4gram_ratio": 0.9787,
+          "mean_max_line_repeat": 4.1553,
+          "mean_non_ascii_ratio": 0.015,
+          "mean_cjk_ratio": 0.0091,
+          "mean_whitespace_ratio": 0.1928,
+          "mean_replacement_or_ctrl_ratio": 2.4e-05,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.9868,
+            "answer_close": 0.9868,
+            "boxed": 0.0789,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "2k_4k_eos": {
+          "count": 12,
+          "mean_tokens": 2740.25,
+          "mean_chars": 8555.92,
+          "mean_chars_per_token": 3.1152,
+          "mean_distinct_4gram_ratio": 0.9232,
+          "mean_suffix_distinct_4gram_ratio": 0.9643,
+          "mean_max_line_repeat": 7.5,
+          "mean_non_ascii_ratio": 0.0506,
+          "mean_cjk_ratio": 0.0329,
+          "mean_whitespace_ratio": 0.1578,
+          "mean_replacement_or_ctrl_ratio": 0.000101,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.75,
+            "answer_close": 0.75,
+            "boxed": 0.4167,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "4k_8k+_eos": {
+          "count": 201,
+          "mean_tokens": 7990.02,
+          "mean_chars": 39527.47,
+          "mean_chars_per_token": 4.9378,
+          "mean_distinct_4gram_ratio": 0.7045,
+          "mean_suffix_distinct_4gram_ratio": 0.6446,
+          "mean_max_line_repeat": 3.6318,
+          "mean_non_ascii_ratio": 0.0547,
+          "mean_cjk_ratio": 0.0226,
+          "mean_whitespace_ratio": 0.0868,
+          "mean_replacement_or_ctrl_ratio": 3.7e-05,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.1791,
+            "answer_close": 0.1891,
+            "boxed": 0.0746,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "4k_8k+_trunc": {
+          "count": 7,
+          "mean_tokens": 8433.57,
+          "mean_chars": 38342.14,
+          "mean_chars_per_token": 4.5394,
+          "mean_distinct_4gram_ratio": 0.7861,
+          "mean_suffix_distinct_4gram_ratio": 0.7251,
+          "mean_max_line_repeat": 5.4286,
+          "mean_non_ascii_ratio": 0.0497,
+          "mean_cjk_ratio": 0.0196,
+          "mean_whitespace_ratio": 0.0776,
+          "mean_replacement_or_ctrl_ratio": 1.2e-05,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.1429,
+            "answer_close": 0.1429,
+            "boxed": 0.0,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        }
+      }
+    },
+    "250": {
+      "num_samples": 600,
+      "overall": {
+        "count": 600,
+        "mean_tokens": 5537.9,
+        "mean_chars": 32401.62,
+        "mean_chars_per_token": 5.3309,
+        "mean_distinct_4gram_ratio": 0.2841,
+        "mean_suffix_distinct_4gram_ratio": 0.266,
+        "mean_max_line_repeat": 2.0,
+        "mean_non_ascii_ratio": 0.0926,
+        "mean_cjk_ratio": 0.0008,
+        "mean_whitespace_ratio": 0.1856,
+        "mean_replacement_or_ctrl_ratio": 2e-06,
+        "tag_presence_rate": {
+          "think_open": 0.0,
+          "think_close": 0.0,
+          "answer_open": 0.2567,
+          "answer_close": 0.265,
+          "boxed": 0.0033,
+          "im_end": 0.0,
+          "endoftext": 0.0
+        }
+      },
+      "by_stratum": {
+        "0_2k_eos": {
+          "count": 154,
+          "mean_tokens": 254.14,
+          "mean_chars": 919.19,
+          "mean_chars_per_token": 3.7474,
+          "mean_distinct_4gram_ratio": 0.9655,
+          "mean_suffix_distinct_4gram_ratio": 0.9908,
+          "mean_max_line_repeat": 2.0325,
+          "mean_non_ascii_ratio": 0.0042,
+          "mean_cjk_ratio": 0.0014,
+          "mean_whitespace_ratio": 0.1828,
+          "mean_replacement_or_ctrl_ratio": 0.0,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.9935,
+            "answer_close": 1.0,
+            "boxed": 0.0065,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "4k_8k+_eos": {
+          "count": 446,
+          "mean_tokens": 7362.34,
+          "mean_chars": 43272.23,
+          "mean_chars_per_token": 5.8776,
+          "mean_distinct_4gram_ratio": 0.0488,
+          "mean_suffix_distinct_4gram_ratio": 0.0158,
+          "mean_max_line_repeat": 1.9888,
+          "mean_non_ascii_ratio": 0.1231,
+          "mean_cjk_ratio": 0.0006,
+          "mean_whitespace_ratio": 0.1865,
+          "mean_replacement_or_ctrl_ratio": 2e-06,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.0022,
+            "answer_close": 0.0112,
+            "boxed": 0.0022,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        }
+      }
+    },
+    "300": {
+      "num_samples": 600,
+      "overall": {
+        "count": 600,
+        "mean_tokens": 5273.71,
+        "mean_chars": 28665.33,
+        "mean_chars_per_token": 5.2505,
+        "mean_distinct_4gram_ratio": 0.1564,
+        "mean_suffix_distinct_4gram_ratio": 0.1403,
+        "mean_max_line_repeat": 1.2517,
+        "mean_non_ascii_ratio": 0.1072,
+        "mean_cjk_ratio": 0.0002,
+        "mean_whitespace_ratio": 0.237,
+        "mean_replacement_or_ctrl_ratio": 6e-06,
+        "tag_presence_rate": {
+          "think_open": 0.0,
+          "think_close": 0.0,
+          "answer_open": 0.1233,
+          "answer_close": 0.125,
+          "boxed": 0.0,
+          "im_end": 0.0,
+          "endoftext": 0.0
+        }
+      },
+      "by_stratum": {
+        "0_2k_eos": {
+          "count": 76,
+          "mean_tokens": 144.28,
+          "mean_chars": 606.53,
+          "mean_chars_per_token": 3.9485,
+          "mean_distinct_4gram_ratio": 0.9834,
+          "mean_suffix_distinct_4gram_ratio": 0.9924,
+          "mean_max_line_repeat": 1.1316,
+          "mean_non_ascii_ratio": 0.0025,
+          "mean_cjk_ratio": 0.0003,
+          "mean_whitespace_ratio": 0.1547,
+          "mean_replacement_or_ctrl_ratio": 0.0,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.9737,
+            "answer_close": 0.9737,
+            "boxed": 0.0,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        },
+        "4k_8k+_eos": {
+          "count": 524,
+          "mean_tokens": 6017.68,
+          "mean_chars": 32734.92,
+          "mean_chars_per_token": 5.4394,
+          "mean_distinct_4gram_ratio": 0.0365,
+          "mean_suffix_distinct_4gram_ratio": 0.0168,
+          "mean_max_line_repeat": 1.2691,
+          "mean_non_ascii_ratio": 0.1224,
+          "mean_cjk_ratio": 0.0002,
+          "mean_whitespace_ratio": 0.2489,
+          "mean_replacement_or_ctrl_ratio": 7e-06,
+          "tag_presence_rate": {
+            "think_open": 0.0,
+            "think_close": 0.0,
+            "answer_open": 0.0,
+            "answer_close": 0.0019,
+            "boxed": 0.0,
+            "im_end": 0.0,
+            "endoftext": 0.0
+          }
+        }
+      }
+    }
+  },
+  "migration_matrix": {
+    "0_to_100": {
+      "0_2k_eos -> 0_2k_eos": 314,
+      "0_2k_eos -> 2k_4k_eos": 77,
+      "2k_4k_eos -> 0_2k_eos": 77,
+      "0_2k_eos -> 4k_8k+_eos": 37,
+      "2k_4k_eos -> 2k_4k_eos": 27,
+      "4k_8k+_eos -> 0_2k_eos": 24,
+      "4k_8k+_trunc -> 0_2k_eos": 17,
+      "4k_8k+_eos -> 2k_4k_eos": 11,
+      "2k_4k_eos -> 4k_8k+_eos": 5,
+      "4k_8k+_trunc -> 2k_4k_eos": 4,
+      "4k_8k+_eos -> 4k_8k+_eos": 3,
+      "0_2k_eos -> 4k_8k+_trunc": 2,
+      "4k_8k+_trunc -> 4k_8k+_eos": 2
+    },
+    "100_to_200": {
+      "0_2k_eos -> 0_2k_eos": 280,
+      "0_2k_eos -> 4k_8k+_eos": 136,
+      "2k_4k_eos -> 0_2k_eos": 73,
+      "2k_4k_eos -> 4k_8k+_eos": 45,
+      "4k_8k+_eos -> 0_2k_eos": 26,
+      "4k_8k+_eos -> 4k_8k+_eos": 19,
+      "0_2k_eos -> 2k_4k_eos": 10,
+      "0_2k_eos -> 4k_8k+_trunc": 6,
+      "4k_8k+_trunc -> 4k_8k+_eos": 1,
+      "2k_4k_eos -> 2k_4k_eos": 1,
+      "4k_8k+_eos -> 2k_4k_eos": 1,
+      "4k_8k+_eos -> 4k_8k+_trunc": 1,
+      "4k_8k+_trunc -> 0_2k_eos": 1
+    },
+    "200_to_250": {
+      "0_2k_eos -> 4k_8k+_eos": 279,
+      "4k_8k+_eos -> 4k_8k+_eos": 152,
+      "0_2k_eos -> 0_2k_eos": 101,
+      "4k_8k+_eos -> 0_2k_eos": 49,
+      "2k_4k_eos -> 4k_8k+_eos": 10,
+      "4k_8k+_trunc -> 4k_8k+_eos": 5,
+      "4k_8k+_trunc -> 0_2k_eos": 2,
+      "2k_4k_eos -> 0_2k_eos": 2
+    },
+    "250_to_300": {
+      "4k_8k+_eos -> 4k_8k+_eos": 386,
+      "0_2k_eos -> 4k_8k+_eos": 138,
+      "4k_8k+_eos -> 0_2k_eos": 60,
+      "0_2k_eos -> 0_2k_eos": 16
+    }
+  },
+  "casebook": {
+    "step0_seed_long_or_trunc": [
+      {
+        "step": 0,
+        "row_idx": 53,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_trunc",
+        "tokens": 8192,
+        "chars": 25037,
+        "chars_per_token": 3.056,
+        "format_valid": false,
+        "correct": false,
+        "truncated": true,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.1075,
+        "suffix_distinct_4gram_ratio": 0.1063,
+        "max_line_repeat": 38,
+        "non_ascii_ratio": 0.0001,
+        "whitespace_ratio": 0.184,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "green part (safer) is",
+            "count": 262
+          },
+          {
+            "ngram": "part (safer) is labeled",
+            "count": 262
+          },
+          {
+            "ngram": "labeled \"48%\"? No, the",
+            "count": 200
+          },
+          {
+            "ngram": "the green part (safer)",
+            "count": 194
+          },
+          {
+            "ngram": "is labeled \"48%\"? No,",
+            "count": 176
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "Looking at figure (b), which shows \"Solar CPAs\" in a bar chart by state, we focus on California (CA). The bar for CA is divided into two segments: the green segment (safer CPAs) and the red segment (riskier CPAs). The green segment is labeled with \"48%\" above it, but that's the total percentage for the red (riskier) portion? Wait, let me read the labels carefully.\n\nActually, looking at the bar for CA:\n- The green portion (safer CPAs) is labeled \"61%\"? No, wait — the labels are percentages of the",
+          "mid": "\"48%\"? No, the red part (riskier) is labeled \"48%\"? Actually, the green part (safer) is labeled \"48%\"? No, the green part (safer) is labeled \"61%\"? No.\n\nWait, the chart says:\n- The green part (safer) is labeled \"48%\"? No, the red part (riskier) is labeled \"48%\"? Actually, the green part (safer) is labeled \"48%\"? No, the green part (safer) is labeled \"61%\"? No.\n\nI think I have it. The bar for CA is divided into:\n- Green (safer) portion: labeled \"48%\"? No, the red portion (riskier) is labeled \"48%",
+          "tail": "en part (safer) is labeled \"48%\"? No, the red part (riskier) is labeled \"48%\"? Actually, the green part (safer) is labeled \"48%\"? No, the green part (safer) is labeled \"61%\"? No.\n\nI think I'm overthinking this. Let me read the bar for CA:\n- The green part (safer) is labeled \"48%\"? No, the red part (riskier) is labeled \"48%\"? Wait, the green part (safer) is labeled \"48%\"? No, the green part (safer) is labeled \"61%\"? No.\n\nActually, the chart says:\n- The green part (safer) is labeled \"48%\"? No, the red part (riskier) is labeled \"48%\"? Wait, the green part (safer) is labeled \"48%\"? No, the green part (safer) is labeled \"61%\"? No.\n\nI see it now. The bar for CA has:\n- Green (safer) portion: labeled \"48%\"? No, the red portion (riskier) is labeled \"48%\"? Actually, the green part (safer) is labeled \"48%\"? No, the green part (safer) is labeled \"61%\"? No.\n\nWait, the chart says:\n- The green part (safer) is labeled \"48%\"? No, the red part (riskier) is labeled \"48%\"? Actually, the green part (safer)"
+        }
+      },
+      {
+        "step": 0,
+        "row_idx": 127,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_trunc",
+        "tokens": 8192,
+        "chars": 23091,
+        "chars_per_token": 2.819,
+        "format_valid": false,
+        "correct": false,
+        "truncated": true,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.6182,
+        "suffix_distinct_4gram_ratio": 0.6307,
+        "max_line_repeat": 8,
+        "non_ascii_ratio": 0.0018,
+        "whitespace_ratio": 0.2318,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "the area of triangle",
+            "count": 39
+          },
+          {
+            "ngram": "triangles AFE and CFE",
+            "count": 25
+          },
+          {
+            "ngram": "area of triangle AFE",
+            "count": 23
+          },
+          {
+            "ngram": "AFE and CFE have",
+            "count": 23
+          },
+          {
+            "ngram": "that the area of",
+            "count": 20
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a rectangle ABCD with AB = 5 and BC = 12. Since ABCD is a rectangle, AB = CD = 5, and AD = BC = 12. Point E lies on the extension of CD, so D lies between C and E. We are told that the area of triangle AFE is 20, and we are to find the area of triangle CFE.\n\nLet’s denote coordinates to make this easier.\n\nPlace point A at (0, 0). Since AB = 5 (vertical side), and BC = 12 (horizontal side), then:\n\n- A = (0, 0)\n- B = (0, 5)\n- C = (12, 5)\n- D = (12, 0)\n\nWait — hold on. If AB = 5 and BC ",
+          "mid": "\n\nPerhaps use the fact that triangles AFE and CFE have the same height from F to line AE and CE, but not.\n\nLet me try to use the area of triangle AFE = 20, and find area of CFE.\n\nNotice that triangles AFE and CFE have the same height from E to line AF and CF, but AF and CF are parts of the diagonal BD.\n\nSo if I can find the ratio AF:CF or something.\n\nBut F is on BD, so let's find the ratio BF:FD.\n\nIn rectangle ABCD, diagonal BD.\n\nLet me assume coordinates:\n\n- A = (0, 0)\n- B = (5, 0)\n- C = (5, 12",
+          "tail": "20.\n\nFrom earlier, in coordinates, F divides BD in ratio BF:FD = 5:e.\n\nSo the ratio BF:FD = 5:e.\n\nThen the ratio AF:CF is not directly given.\n\nPerhaps use the fact that the area of triangle AFE = 20, and the area of triangle CFE = x, and they have the same height from F to line AE and CE, so x = (CE/AE) * 20.\n\nBut CE = |e - 5|, AE = sqrt(e^2 + 144)\n\nSo x = (|e-5|/sqrt(e^2+144)) * 20\n\nAlso, from the area of triangle AEC = 20 + x = (1/2)|12e - 60|\n\nSo 20 + x = (1/2)|12e - 60|\n\nAssume e > 5, so |12e - 60| = 12e - 60\n\nSo 20 + x = (1/2)(12e - 60) = 6e - 30\n\nSo x = 6e - 30 - 20 = 6e - 50\n\nAlso, x = (e-5)/sqrt(e^2+144) * 20\n\nSo 6e - 50 = 20(e-5)/sqrt(e^2+144)\n\nLet me solve for e.\n\nLet me set u = e.\n\n6u - 50 = 20(u-5)/sqrt(u^2+144)\n\nMultiply both sides by sqrt(u^2+144):\n\n(6u - 50) sqrt(u^2+144) = 20(u-5)\n\nSquare both sides:\n\n(6u - 50)^2 (u^2+144) = 400 (u-5)^2\n\nCompute (6u-50)^2 = 36u^2 - 600u + 2500\n\nSo (36u^2 - 600u + 2500)(u^2+144) = 400(u^2 - 10u + 25)\n\nExpand left side:\n\n36u^2(u^2+144) - "
+        }
+      },
+      {
+        "step": 0,
+        "row_idx": 133,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_trunc",
+        "tokens": 8192,
+        "chars": 25527,
+        "chars_per_token": 3.116,
+        "format_valid": false,
+        "correct": false,
+        "truncated": true,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.2164,
+        "suffix_distinct_4gram_ratio": 0.2806,
+        "max_line_repeat": 62,
+        "non_ascii_ratio": 0.0038,
+        "whitespace_ratio": 0.1925,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "and their bases lie",
+            "count": 56
+          },
+          {
+            "ngram": "their bases lie on",
+            "count": 56
+          },
+          {
+            "ngram": "— they share vertex",
+            "count": 48
+          },
+          {
+            "ngram": "share vertex $P$, and",
+            "count": 47
+          },
+          {
+            "ngram": "they share vertex $P$,",
+            "count": 46
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a triangle $ABC$ with point $P$ inside it. Lines $AP$, $BP$, and $CP$ intersect the opposite sides, dividing triangle $ABC$ into six smaller triangles. The areas of four of them are labeled: triangle $AFP = 84$, triangle $AEP = 70$, triangle $CEP = 35$, and triangle $BDP = 40$. We are to find the total area of triangle $ABC$.\n\nLet’s denote the unknown areas of the other two triangles as follows:\n\n- Let area of triangle $BFP = x$\n- Let area of triangle $CDP = y$\n\nSo the total area of",
+          "mid": "AE}{EC} = \\frac{70}{35} = 2\n$$\n\nSo $AE : EC = 2 : 1$\n\nNow, consider triangles $APC$ and $BPC$.\n\nTriangles $APC$ = 70 + 35 = 105\n\nTriangles $BPC$ = 40 + y\n\nNow, consider triangles $ABP$ = 84 + x\n\nNow, consider the ratio of areas of triangles $ABP$ and $CBP$.\n\nThey share vertex $B$ and $C$? Not helpful.\n\nWait, consider triangles $ABP$ and $CBP$ — they share vertex $P$, and their bases are on $AB$ and $CB$? Not helpful.\n\nLet’s use the following:\n\nConsider triangles $AFP$ and $AEP$ — they share vert",
+          "tail": "s are on $AF$ and $BF$.\n\nSo:\n\n$$\n\\frac{[AFP]}{[BFP]} = \\frac{AF}{FB} = \\frac{84}{x}\n$$\n\nSimilarly, for triangles $AEP$ and $CEP$, they share vertex $E$? Actually, they share vertex $P$, and their bases are on $AE$ and $EC$, so:\n\n$$\n\\frac{[AEP]}{[CEP]} = \\frac{AE}{EC} = \\frac{70}{35} = 2\n$$\n\nSo $AE : EC = 2 : 1$\n\nNow, consider triangles $APC$ and $BPC$.\n\nTriangles $APC$ = 70 + 35 = 105\n\nTriangles $BPC$ = 40 + y\n\nNow, consider triangles $ABP$ = 84 + x\n\nNow, consider the ratio of areas of triangles $ABP$ and $CBP$.\n\nThey share vertex $B$ and $C$? Not helpful.\n\nWait, consider triangles $ABP$ and $CBP$ — they share vertex $P$, and their bases are on $AB$ and $CB$? Not helpful.\n\nLet’s use the following:\n\nConsider triangles $AFP$ and $AEP$ — they share vertex $A$, and their bases lie on $FP$ and $EP$? Not helpful.\n\nActually, here's a standard solution for this problem:\n\nUse the property that if two cevians intersect at P, then the ratios of areas can be used to find unknowns.\n\nLet’s denote:\n\n"
+        }
+      },
+      {
+        "step": 0,
+        "row_idx": 360,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 7896,
+        "chars": 16688,
+        "chars_per_token": 2.113,
+        "format_valid": true,
+        "correct": true,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.8316,
+        "suffix_distinct_4gram_ratio": 0.8413,
+        "max_line_repeat": 14,
+        "non_ascii_ratio": 0.0006,
+        "whitespace_ratio": 0.2153,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 1,
+          "answer_close": 1,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "the maximum is 24.",
+            "count": 11
+          },
+          {
+            "ngram": "Perhaps the maximum is",
+            "count": 10
+          },
+          {
+            "ngram": "from $C = (8,0)$",
+            "count": 7
+          },
+          {
+            "ngram": "$C = (8,0)$ to",
+            "count": 7
+          },
+          {
+            "ngram": "= (8,0)$ to $F",
+            "count": 7
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given rectangle $ABCD$ with $AB = 8$, $AD = 6$. So, $ABCD$ has width $AB = 8$, height $AD = 6$. Place coordinates to make this easier.\n\nSet coordinate system:\n\n- Let $A = (0, 6)$\n- $B = (8, 6)$\n- $C = (8, 0)$\n- $D = (0, 0)$\n\nPoint $F$ is on side $AB$, so $F = (x, 6)$ for some $x \\in [0, 8]$.\n\nWe are told: draw $CF$, then draw $DG \\perp CF$, with foot $G$, and $DG$ intersects $BC$ at point $E$. Then draw $AH \\perp DE$, foot $H$, and connect $CH$. We are to find the **maximum area of quadri",
+          "mid": ")$\n\nLine $DG \\perp CF$, slope = $\\frac{1}{3}$, through $D = (0,0)$, so $y = \\frac{1}{3}x$\n\nIntersection $G$: $\\frac{1}{3}x = -3(x - 8)$\n\nMultiply by 3: $x = -9(x - 8) = -9x + 72$\n\n$10x = 72 \\Rightarrow x = 7.2$, $y = \\frac{1}{3} \\cdot 7.2 = 2.4$\n\nSo $G = (7.2, 2.4)$\n\nLine $DG$ intersects $BC$ (x=8): $y = \\frac{1}{3} \\cdot 8 = \\frac{8}{3} \\approx 2.666$, so $E = (8, 8/3)$\n\nLine $DE$: from $D = (0,0)$ to $E = (8, 8/3)$, slope = $\\frac{8/3}{8} = \\frac{1}{3}$, so $y = \\frac{1}{3}x$\n\nThen $AH \\perp D",
+          "tail": " close to 25, and 25 is nice, perhaps the answer is 25.\n\nBut 25 is not possible since the rectangle is 48, and quadrilateral AGCH is inside.\n\nPerhaps the maximum is 24.\n\nLet me try to see if for some f, it is 24.\n\nOr perhaps the maximum is 24.\n\nGiven the complexity, and that in the calculation for f=7 we got 24.97, which is very close to 25, and 25 is half of 50, perhaps the answer is 24.\n\nBut let's assume that the maximum is 24.\n\nOr perhaps the answer is 24.\n\nI recall that in some such problems, the maximum area is half the rectangle, which is 24.\n\nSo perhaps the answer is 24.\n\nOr perhaps the maximum is 24.\n\nGiven that for f=7, we got 24.97, which is very close to 25, and 25 is not possible, perhaps the maximum is 24.\n\nPerhaps there is a mistake in the problem or in my calculation.\n\nAnother idea: perhaps the quadrilateral AGCH has area equal to the area of triangle ACH or something.\n\nPerhaps the maximum is 24.\n\nI think the intended answer is 24.\n\nSo I will box 24.\n\n<answer>24</answer>"
+        }
+      },
+      {
+        "step": 0,
+        "row_idx": 587,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 7510,
+        "chars": 23255,
+        "chars_per_token": 3.097,
+        "format_valid": true,
+        "correct": true,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.7407,
+        "suffix_distinct_4gram_ratio": 0.7599,
+        "max_line_repeat": 4,
+        "non_ascii_ratio": 0.0031,
+        "whitespace_ratio": 0.2171,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 1,
+          "answer_close": 1,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "D + S =",
+            "count": 29
+          },
+          {
+            "ngram": "from meeting point to",
+            "count": 14
+          },
+          {
+            "ngram": "+ S = 90,",
+            "count": 10
+          },
+          {
+            "ngram": "speed = 720 /",
+            "count": 9
+          },
+          {
+            "ngram": "So Dad walks 30",
+            "count": 9
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a graph of the distance between Dad and son (in meters) versus the time the son has walked (in minutes). The graph starts at 720 meters (initial distance between them), decreases to 0 at 8 minutes (they meet), and then increases to 720 meters again at 24 minutes (they are back at the same distance apart, presumably having reached their destinations and turned around or something similar — but from context, we interpret the graph as showing their positions over time).\n\nKey points fro",
+          "mid": "creases by D*12 meters.\n\nFrom 360 to 720, so increase of 360 meters.\n\nSo D*12 = 360 → D = 30 m/min.\n\nThen from D + S = 90, S = 60 m/min.\n\nSo Dad walks 30 m/min, son 60 m/min.\n\nSo Dad walks 60 - 30 = 30 m/min slower than son.\n\nBut the question is: Dad walks ______ meters more per minute than the son.\n\n30 - 60 = -30, so son walks more.\n\nBut the question asks for Dad walks more than son.\n\nSo perhaps we have it backwards.\n\nWait, Dad walks from A to B, son from B to A.\n\nIf Dad's speed is 30, son's is",
+          "tail": "m/min, and if son has stopped, then Dad's speed is 45 m/min, so S = 45, then |D - S| = 0.\n\nIf after meeting, both are walking, then D + S = 45, and before meeting D + S = 90, so the only way is that the son has stopped.\n\nSo to make it work, we assume that after meeting, son has stopped, so the distance increases at Dad's speed.\n\nSo Dad's speed = 720 / 16 = 45 m/min.\n\nThen from D + S = 90, S = 45.\n\nThen Dad walks 0 more.\n\nStill not good.\n\nPerhaps the distance at t=24 is 720, and Dad has walked 720 meters in 24 minutes, so 30 m/min, and son has walked 720 meters in 8 minutes, so 90 m/min, but then they would have met at t=8, but if son walked 90*8 = 720, then he reached A at t=8, so Dad has walked 0, which is not possible.\n\nSo the only consistent solution is Dad 30 m/min, son 60 m/min.\n\nSo Dad walks 30 less.\n\nBut the question asks for \"more\", so perhaps it's 30, and the answer is 30.\n\nPerhaps the question is to find the difference, and it's 30.\n\nSo I will go with 30.\n\n<answer>30</answer>"
+        }
+      }
+    ],
+    "step200_collapsed_4k_8k_eos": [
+      {
+        "step": 200,
+        "row_idx": 267,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 8010,
+        "chars": 69244,
+        "chars_per_token": 8.645,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.8785,
+        "suffix_distinct_4gram_ratio": 0.8872,
+        "max_line_repeat": 6,
+        "non_ascii_ratio": 0.0127,
+        "whitespace_ratio": 0.0392,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "BrowserAnimationsModule BrowserAnimationsModule BrowserAnimationsModule BrowserAnimationsModule",
+            "count": 24
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 24
+          },
+          {
+            "ngram": "zarówno BrowserAnimationsModule as BrowserAnimationsModule",
+            "count": 23
+          },
+          {
+            "ngram": "BrowserAnimationsModule as BrowserAnimationsModule BrowserAnimationsModule",
+            "count": 16
+          },
+          {
+            "ngram": "as BrowserAnimationsModule BrowserAnimationsModule BrowserAnimationsModule",
+            "count": 15
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a triangle $ \\triangle ABC $, with $ DE $ being the median line (midline) of $ \\triangle ABC $. This means $ D $ and $ E $ are midpoints of sides $ AB $ and $ AC $, respectively. Therefore, $ DE \\parallel BC $ and $ DE = \\frac{1}{2} BC $. Since $ BC = 10 $, we have:\n\n$$\nDE = \\frac{1}{2} \\times 10 = 5\n$$\n\nAlso, since $ DE $ is the midline, it divides $ AB $ and $ AC $ into two equal parts. So, $ AD = DB = \\frac{1}{2} AB $. Given $ AB = 8 $, we have:\n\n$$\nAD = DB = 4\n$$\n\nNow, point $ F",
+          "mid": "nuItemToolStripMenuItem  5 5ToolStripMenuItem   5ToolStripMenuItem 5ToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 5ToolStripMenuItemToolStripMenuItemToolStripMenuItemĐTToolStripMenuItemĐTToolStripMenuItem \\(EFF\\(EF\\(EF\\(EF\\( 7ToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem dialogRefToolStripMenuItemToolStripMenuItem ProstitenticatedToolStripMenuItemToolStripMenuItemToolStripMenuItem zarówno BrowserAnimationsModule\tas B",
+          "tail": "temToolStripMenuItemToolStripMenuItem 7ToolStripMenuItemToolStripMenuItem ProstituatedToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemĐTToolStripMenuItem 5ToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 5ToolStripMenuItem 5ToolStripMenuItemToolStripMenuItemToolStripMenuItem 5ToolStripMenuItemToolStripMenuItem Prostituated 6ToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem dialogRefToolStripMenuItem.appspot.coĐTToolStripMenuItemĐTToolStripMenuItemĐTToolStripMenuItem 6ToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem六年級學生(\"#{bbox ProstitutedToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 7ToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem七月七月七月 7ToolStripMenuItemToolStripMenuItemToolStripMenuItem 7ToolStripMenuItem  7ToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem   7"
+        }
+      },
+      {
+        "step": 200,
+        "row_idx": 402,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 8076,
+        "chars": 45508,
+        "chars_per_token": 5.635,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.5698,
+        "suffix_distinct_4gram_ratio": 0.5091,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.0378,
+        "whitespace_ratio": 0.0781,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 305
+          },
+          {
+            "ngram": "5 Câmara Câmara Câmara",
+            "count": 176
+          },
+          {
+            "ngram": "Câmara Câmara Câmara 5",
+            "count": 166
+          },
+          {
+            "ngram": "Câmara Câmara 5 Câmara",
+            "count": 153
+          },
+          {
+            "ngram": "Câmara 5 Câmara Câmara",
+            "count": 136
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are told that a sector of a circle with radius 5 cm is used to form a conical surface. The question asks for the circumference of the base of the cone formed.\n\nFirst, recall that when a sector of a circle is rolled into a cone:\n- The radius of the sector becomes the slant height of the cone.\n- The arc length of the sector becomes the circumference of the base of the cone.\n\nSo, we need to find the arc length of the sector. But wait — the image is provided, and it shows a sector that looks like",
+          "mid": "unifuFlatButton₂\\(5 5cm-radius sector,\\ 5 Câmara Câmara Câmara Câmara    5 Câmara 5 Câmara Câmara Câmara Câmara Câmara Câmara Câmara  5 Câmara Câmara Câmara Câmara Câmara    5 Câmara Câmara CâmaraIndentedMarkdownToolStripMenuItemToolStripMenuItemToolStripMenuItem  5 Câmara 5 Câmara Câmara 5 Câmara Câmara Câmara Câmara Câmara   5 Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara 5 Câmara Câmara Câmara Câmara\\(5\\pi\\)_cm.#bbox(\\5\\pi\\)_cm.#IndentedMarkdownToolStripMenuItemToolStripMenuItemIALO",
+          "tail": "ToolStripMenuItem 5cm-radius sector,\\AndGet ProstitenticatedIndentedIndentedIndentedIndentedIndented 5 5 5cm-radius sector Câmara Câmara Câmara Câmara Câmara  5 Câmara 5 Câmara Câmara Câmara 5 Câmara Câmara Câmara   5 Câmara 5 Câmara Câmara当他İŞİMASLİ Câmara Câmara Câmara ProstitenticatedĐTToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemĐTToolStripMenuItemToolStripMenuItem   5 Câmara Câmara Câmara Câmara Câmara 5 Câmara Câmara_given_that_the_sector_has_a_radius_of五百五十 Câmara五百五十 Câmara五百 ProstitenticatedĐTToolStripMenuItem \\(5\\pi\\) cm.\\bbox(\\5\\pi\\)_cm.#bbox(\\5\\pi\\) dialogRefToolStripMenuItemToolStripMenuItemĐTToolStripMenuItemToolStripMenuItemĐTToolStripMenuItem   5 Câmara ProstitenticatedIndentedIndentedIndentedIndentedIndentedIndentedIndentedIndented 5 Câmara Câmara Câmara Câmara Câmara  5 Câmara Câmara Câmara当他İŞ五百五十 Câmara五百五十 Câmara五百五十 Câmara五百 ProstitenticatedIndented zarównoToolStripMenuItemToolStripMenuItemToolStripMenuItem 5cm-radius sector"
+        }
+      },
+      {
+        "step": 200,
+        "row_idx": 280,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 8161,
+        "chars": 38923,
+        "chars_per_token": 4.769,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.8641,
+        "suffix_distinct_4gram_ratio": 0.8264,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.0373,
+        "whitespace_ratio": 0.0617,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 88
+          },
+          {
+            "ngram": "Prostituted Prostituted Prostituted Prostit",
+            "count": 16
+          },
+          {
+            "ngram": "Câmara Câmara Câmara 5",
+            "count": 11
+          },
+          {
+            "ngram": "zarówno Câmara Câmara Câmara",
+            "count": 10
+          },
+          {
+            "ngram": "Câmara Câmara Prostituted Prostituted",
+            "count": 8
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a geometric diagram with several intersecting lines and points, and we are told:\n\n- ∠APB = 126°\n- ∠AQF = 100°\n- We are to find ∠BPC.\n\nFirst, observe that points P and Q are intersection points of various lines. The diagram appears to involve multiple triangles and intersecting transversals, but we are not given explicit labels for all angles or triangles. However, we can try to use angle relationships around point P and point Q to find the desired angle ∠BPC.\n\nLet’s focus on point P",
+          "mid": "emIndentedIndentedIndentedIndentedIndented 5 5 50-degree_angle,\\bbox#print(dfIndentedIndentedIndentedAnglesToolStripMenuItemAngularVelocityToolStripMenuItemToolStripMenuItemToolStripMenuItem 70-degree_angle,\\bbox#printĐTĐTĐTĐTĐT  7 Prostituted Prostituted Prostituted Prostituted Prostit 70-degree_angle,\\bbox#print(df_anglush_periodsToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 7 77七个七个七个IndentedMomentsToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemTool",
+          "tail": "tripMenuItemToolStripMenuItemToolStripMenuItemAnglesToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 65-minute_anglush_periodsToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 6 65-minute_anglush_periodsToolStripMenuItemToolStripMenuItem QSqlQueryQueryExecutorToolStripMenuItemToolStripMenuItemToolStripMenuItem 50-degree_angle,\\bboxIndentedMarkdownIndentedIndented Prostituted Prostituted Prostituted Prostituted Prostituted Prostituted  5 nettstederToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 50-degree_angle,\\ 50-degree_angle,\\bbox#print(dfIndented 5 50-degree_angle,\\bbox#print(dfIndentedIndentedIndentedIndentedIndented 5 70-degree_angle,\\bbox#print(dfIndentedIndentedIndentedIndentedIndentedIndentedIndentedIndentedIndentedIndentedIndentedIndented 70-degree ProstitenticatedToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 70-degree_angle,\\七月"
+        }
+      },
+      {
+        "step": 200,
+        "row_idx": 33,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 8100,
+        "chars": 32899,
+        "chars_per_token": 4.062,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.4284,
+        "suffix_distinct_4gram_ratio": 0.3631,
+        "max_line_repeat": 5,
+        "non_ascii_ratio": 0.0812,
+        "whitespace_ratio": 0.1289,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 347
+          },
+          {
+            "ngram": "50°F Câmara Câmara Câmara",
+            "count": 195
+          },
+          {
+            "ngram": "Câmara 50°F Câmara Câmara",
+            "count": 110
+          },
+          {
+            "ngram": "Câmara Câmara Câmara 50°F",
+            "count": 99
+          },
+          {
+            "ngram": "Câmara Câmara 50°F Câmara",
+            "count": 90
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a diagram with several lines and angles, and we are to verify four conclusions based on the given information:\n\nGiven:\n- CD ∥ AB\n- OE bisects ∠AOD\n- OF ⊥ OE\n- OG ⊥ CD\n- ∠CDO = 50°\n\nWe are to check the truth of four statements:\n(1) OG ⊥ AB\n(2) OF bisects ∠BOD\n(3) ∠AOE = 65°\n(4) ∠GOE = ∠DOF\n\nLet’s analyze step by step.\n\n---\n\n**Step 1: Use given angle ∠CDO = 50° and CD ∥ AB**\n\nSince CD ∥ AB, and OD is a transversal, then ∠CDO and ∠DOB are corresponding angles (or alternate interior ang",
+          "mid": "ce 50°F Câmara Câmara Câmara Câmara Câmara   5 50 50°F Câmara 5 5 zarówno Câmara Câmarageometryubitron toReturn:\\bbox[colordark 5  50 zarówno Câmara    5 50°F Câmara Câmara Câmara Câmara Câmara   50°F Câmara Câmara Câmara 50°F Câmara 5 50°F Câmara \"\\(5 Prostituted Prostituted  50°F Câmara Câmara Câmara Câmara \"\\(50°F\"\\)،並將它eturn:\\bbox[colordĐTToolStripMenuItemToolStripMenuItemToolStripMenuItem  50 zarówno Câmara   50°F Câmara Câmara Prostituted Prostituted 5 50 5 5 5 50 50°F Câmara  5 50°F Câmar",
+          "tail": "Câmara Câmara Câmara Câmara Câmara Câmara   50°F Câmara Prostituted Prostituted Prostituted ProstituatedToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 50°F Câmara 50°F Câmara Câmara Câmara Prostituted Prostituted 5 5 5 5 Prostituted Prostituted ProstituatedToolStripMenuItem zarówno Câmara Câmara Câmara Câmara Câmara 50°F Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  50°F Câmara Câmara Prostituted Prostituted 50°F Câmara 5  50°F Câmara Câmara Câmara 50°F Câmara Câmara Câmara Câmara Câmara   50 Prostituted Prostituted ProstituatedToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem 5 50°F Câmara 50°F Câmara Câmara Câmara Prostituted Prostit Prostituted ProstituatedToolStripMenuItemToolStripMenuItemToolStripMenuItem 5 50°F Câmara dialogRef::-webkit-autocomplete 50°F Câmara Câmara Câmara Câmara Câmara  5 Prostituted五月唿五月唿唿唿唿唿唿唿 5 50 zarówno Câmara Câmara Câmara Câmara Câmara"
+        }
+      },
+      {
+        "step": 200,
+        "row_idx": 197,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 8046,
+        "chars": 23621,
+        "chars_per_token": 2.936,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.7111,
+        "suffix_distinct_4gram_ratio": 0.6038,
+        "max_line_repeat": 33,
+        "non_ascii_ratio": 0.0251,
+        "whitespace_ratio": 0.148,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 1,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "zarówno zarówno zarówno zarówno",
+            "count": 120
+          },
+          {
+            "ngram": "Prostituted Escort Escort Escort",
+            "count": 79
+          },
+          {
+            "ngram": "Escort Escort Escort Escort",
+            "count": 70
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 41
+          },
+          {
+            "ngram": "Escort Escort Prostituted Escort",
+            "count": 25
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a rectangle $OABC$ with area $\\frac{100}{3}$, and its diagonal $OB$ intersects a hyperbola $y = \\frac{k}{x}$ at point $D$. Also, $OB : OD = 5 : 3$. We are to find $k$.\n\n---\n\nLet’s denote coordinates based on the diagram.\n\n- Point $O$ is the origin $(0, 0)$.\n- Since $OABC$ is a rectangle, and from the diagram, point $A$ lies on the x-axis, point $C$ on the y-axis, and point $B$ is opposite the origin, we can assign coordinates as:\n  - $O = (0, 0)$\n  - $A = (a, 0)$\n  - $C = (0, c)$\n  ",
+          "mid": " zarówno  5 zarówno zarówno zarówno zarówno zarówno zarówno   535\\(5 3 53 535\\(5   535\\(5 Câmara Câmara Câmara 535\\(535\\(5 35\\(点多点多点多点多点多点多点多点多 535\\(   5 35\\(53 535\\(    5 535\\(535\\(   535\\(5eldom Câmara Câmara Câmara Câmara Câmara  5 35\\(5 35\\( 535 53 5 35\\(5   53IndentedBlogBoxesToolStripMenuItemToolStripMenuItemToolStripMenuItem zarówno zarówno zarówno 535\\(5  5 35\\(535\\(5 35 zarówno zarówno zarówno zarówno zarówno zarówno   535\\( 535\\(53 zarówno zarówno zarówno zarówno zarówno \\(5 35\\(5   53",
+          "tail": "a 789 Câmara Câmara Prostituted Escort Escort Escort Escort Prostituated Prostituted Escort Escort Prostituated Prostit Prostituated Prostit Prostit(\"#{assistant   5 3 535\\(5 53acinidadToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItemToolStripMenuItem  535\\(53 535\\( Prostituated Escort Escort Escort Escort Prostit 5 3 53 5 3 535\\(  5 35\\(535\\(535\\(5   5  535\\(535\\( 535 \\(535\\(5 35\\(5 35 535\\(5 35\\(5  535\\(535\\(5   5 35\\( 535 Prostit Prostituted Escort Escort Escort 535\\(53 Prostituated Prostituted Escort Escort Prostituated Prostituted Vance Vance Vance Vance Vance Vance Vance Vance Vance  53bbox;*/\n535\\(5  535\\(535\\(5   789 Câmara Câmara Câmara Câmara Câmara 78 789 Câmara七月新娘的衣服通常包括新娘婚纱 Prostit新娘婚纱 Prostit新娘婚纱 Prostit新娘七月新娘的衣服通常 zarówno zarówno zarówno zarówno zarówno zarówno   535\\(5 35\\(535\\(5   5 3 53 535\\( 535\\(5   53 535\\(53 Prostituted Prostituted Escort Escort Escort Escort Prostit 535\\(535\\(5 35\\(5   5 53 5 zarówno zarówno zarówno zarówno zarówno zarówno 5 3"
+        }
+      }
+    ],
+    "step250_collapsed_4k_8k_eos": [
+      {
+        "step": 250,
+        "row_idx": 357,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 7317,
+        "chars": 44035,
+        "chars_per_token": 6.018,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.0285,
+        "suffix_distinct_4gram_ratio": 0.025,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.1233,
+        "whitespace_ratio": 0.1846,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 4165
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 372
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 371
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 366
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 365
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a circle with center $O$ and diameter $AB$. Points $C$ and $D$ lie on the circle. Segments $AD$, $DC$, and $AC$ are drawn. We are told that $\\angle ACD = 65^\\circ$ (since $\\angle C$ likely refers to $\\angle ACD$ or $\\angle ACD$ in triangle $ACD$ or triangle $ABC$ — but looking at the diagram and standard notation, $\\angle C$ in this context most reasonably refers to $\\angle ACD$ or perhaps $\\  Câmara Câmara Câmara Câmara Câmara Câmara Câmara 5 Câmara Câmara Câmara Câmara Câmara Câma",
+          "mid": "mara Câmara Câmara Câmara Câmara Câmara  Prostit Câmara Câmara   Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara   Prostit Câmara Câmara   Câmara Câmara Câmara Câmara  Prostit Câmara Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara  Câmara Câmara   Câmara Câmara Câmara   Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Prostit Câmara Câmara Câmara Câmara   Prostit Câmara Câmara Câmara Câmara Câmara",
+          "tail": "mara Câmara Câmara Câmara Câmara Câmara   Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara   Câmara Câmara Câmara Câmara Câmara   Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara  Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara     Câmara Câmara     Câmara Câmara  Câmara Câmara Câmara    Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara   Prostit Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Prostit Câmara Câmara Câmara Câmara Câmara   Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara的人来说 Câmara Câmara Câmara Câmara Câmara   Câmara Câmara Câmara Câmara Câmara Câmara"
+        }
+      },
+      {
+        "step": 250,
+        "row_idx": 198,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 7336,
+        "chars": 43565,
+        "chars_per_token": 5.939,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.0477,
+        "suffix_distinct_4gram_ratio": 0.0176,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.1225,
+        "whitespace_ratio": 0.1859,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 4126
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 359
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 355
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 348
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 341
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given an equilateral triangle $ \\triangle ABC $, so all its internal angles are $60^\\circ$, and all sides are equal. Points $D$ and $E$ lie on sides $AB$ and $BC$ respectively, with the condition $AD = BE$. Lines $AE$ and $CD$ intersect at point $F$, and we are to find the measure of $ \\angle CFE $.\n\n---\n\nLet’s denote the side length of the equilateral triangle as $s$. Since $AD = BE$, let’s set $AD = BE = x$. Then, since $AB = s$, we have $DB = AB - AD = s - x$. Similarly, since $BE = x$",
+          "mid": " Câmara Câmara    Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara  Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara    Prostit Câmara Câmara Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara  Câmara Câmara    Prostit Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara   Prostit Câmara Câmara   Câmara Câmara Câmara Câmara    ",
+          "tail": "ra Câmara  Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Prostit Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara    Câmara Câmara    Prostit Câmara Câmara   Câmara Câmara Câmara Prostit Câmara Câmara   Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara   Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Prostit Câmara Câmara   Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara   Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara     Câmara Câmara  Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara   让消费者 Câmara Câmara Câmara Câmara Câmara"
+        }
+      },
+      {
+        "step": 250,
+        "row_idx": 519,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 7274,
+        "chars": 42857,
+        "chars_per_token": 5.892,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.0513,
+        "suffix_distinct_4gram_ratio": 0.018,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.1217,
+        "whitespace_ratio": 0.1886,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 4143
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 300
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 298
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 298
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 294
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a circle with center $O$, and triangle $ABC$ inscribed in it (so $ \\odot O $ is the circumcircle of $ \\triangle ABC $). Also, $AD$ is a diameter of the circle, and the radius is 5, so the diameter $AD =  2 \\times 5 = 10$. Additionally, $AC = 3$, and we are to find $ \\cos B $, where angle $B$ refers to angle $ABC$ of triangle $ABC$.\n\nWe are to find $ \\cos \\angle ABC $.\n\nLet’s recall some circle geometry properties that might help:\n\n1. **Angle in a semicircle is a right angle**: If a ",
+          "mid": "  Câmara Câmara Câmara Câmara Câmara  Câmara Câmara   Câmara Câmara  Prostit Câmara Câmara    Câmara Câmara Câmara     Câmara Câmara Câmara    Câmara Câmara Câmara   Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Prostit Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara   Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara   Prostit Câmara Câmara   Câmara Câmara Câmara  Câmara  Câmara Câmara Câm",
+          "tail": "âmara  Câmara   Câmara唿 Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara   Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara  Câmara Câmara Câmara Câmara    Prostit Câmara Câmara Câmara Câmara Câmara Câmara Prostit Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara  Prostit Câmara Câmara   Câmara Câmara  Câmara Câmara Câmara   Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara   Prostit Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara  Câmara Câmara    Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara   Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara"
+        }
+      },
+      {
+        "step": 250,
+        "row_idx": 496,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 7370,
+        "chars": 43066,
+        "chars_per_token": 5.843,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.0432,
+        "suffix_distinct_4gram_ratio": 0.0198,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.1257,
+        "whitespace_ratio": 0.1866,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 1,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 4559
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 242
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 241
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 237
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 237
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "I need to calculate the frequency of hitting the bullseye for each row in the table, which is given by the formula: frequency = m / n, where m is the number of times the bullseye was hit and n is the number of shots.\n\nLet me compute these frequencies one by one:\n\n1. For n =  10, m = 8: frequency = 8 /  10 = 0.8\n2. For n = 20, m = 19: frequency = 19 / 20 = 0.95\n3. For n = 50, m = 44: frequency = 44 /  50 = 0.88\n4. For n = 100, m = 92: frequency = 92 / 100 = 0.92\n5. For n = 200, m = 178: frequency",
+          "mid": "Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Prostit Câmara Câmara Câmara Câmara  Prostit Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara   Prostit Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara   Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câ",
+          "tail": "mara   Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara  Câmara fucking Câmara Câmara Câmara Câmara Câmara   Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara   Prostit Câmara Câmara  Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara   Prostit Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara   Câmara Câmara  Câmara Câmara Câmara     Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara    Prostit Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara    Prostit Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara  Câmara Câmara Câmara   Câmara Câmara  Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara"
+        }
+      },
+      {
+        "step": 250,
+        "row_idx": 30,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 7200,
+        "chars": 39527,
+        "chars_per_token": 5.49,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.0651,
+        "suffix_distinct_4gram_ratio": 0.0108,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.135,
+        "whitespace_ratio": 0.1944,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 3880
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 246
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 246
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 232
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 231
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a photoelectric effect experiment setup and a graph of photocurrent I versus voltage U for two different lights (a and b) incident on two different materials (K electrodes 1 and 2). We are to determine which statement is correct based on the information in Figure 2.\n\nFirst, let’s understand Figure 2. It shows the I-U curves for two lights, a and b. In photoelectric effect experiments, the stopping potential (the voltage at which the photocurrent drops to zero) is related to the maxi",
+          "mid": "   Prostit Câmara Câmara  Câmara Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara  Câmara   Câmara Câmara  Câmara  Câmara Câmara Câmara    Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara   Câmara Câmara     Câmara Câmara Câmara    Câmara Câmara  Câmara Câmara Câmara  Câmara Câmara    Câmara Câmara   Prostit Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câ",
+          "tail": "a Câmara  Câmara Câmara Câmara   Câmara Câmara Câmara Prostit Câmara Câmara   Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara    Prostit Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara    Câmara  Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara      Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara   Prostit Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara   Câmara Câmara   Prostit Câmara Câmara  Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara   Câmara Câmara Câmara Prostit Câmara Câmara   Câmara Câmara Câmara    Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara   Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara Câmara     Câmara Câmara Câmara Câmara  "
+        }
+      }
+    ],
+    "step300_collapsed_4k_8k_eos": [
+      {
+        "step": 300,
+        "row_idx": 44,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 6398,
+        "chars": 36005,
+        "chars_per_token": 5.628,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.0394,
+        "suffix_distinct_4gram_ratio": 0.0078,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.1246,
+        "whitespace_ratio": 0.2262,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 4403
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 16
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 16
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 16
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 16
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "Looking at the provided image, there are multiple bar charts showing export and import values for different countries over time, with labels such as \"Country 4\" and years from 2 012 to 2020. However, there is no information in any of the charts about \"fiscal deficits\" or any financial metrics beyond export and import values (which relate to trade balance, not necessarily fiscal deficit).\n\nA fiscal deficit refers to the difference between government expenditures and government revenues (taxes, fe",
+          "mid": "âmara   Câmara Câmara  Câmara Câmara Câmara  Câmara Câmara  Câmara     Câmara  Câmara    Câmara Câmara Câmara  Câmara   Câmara     Câmara  Câmara Câmara  Câmara  Câmara  Câmara Câmara Câmara   Câmara Câmara Câmara  Câmara      Câmara       Câmara Câmara Câmara  Câmara Câmara Câmara   Câmara    Câmara Câmara Câmara Câmara  Câmara Câmara   Câmara      Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara     Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara Câmara   Câma",
+          "tail": "âmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara   Câmara     Câmara Câmara   Câmara Câmara  Câmara  Câmara  Câmara Câmara    Câmara  Câmara Câmara    Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara   Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara   Câmara   Câmara    Câmara    Câmara  Câmara  Câmara  Câmara       Câmara     Câmara Câmara   Câmara Câmara  Câmara Câmara  Câmara  Câmara    Câmara  Câmara Câmara Câmara  Câmara  Câmara Câmara  Câmara Câmara  Câmara      Câmara Câmara    Câmara Câmara Câmara   Câmara Câmara  Câmara Câmara  Câmara    Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara  Câmara Câmara Câmara   Câmara Câmara Câmara   Câmara  Câmara Câmara     Câmara     Câmara Câmara  Câmara Câmara Câmara Câmara    Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara  Câmara   Câmara Câmara "
+        }
+      },
+      {
+        "step": 300,
+        "row_idx": 305,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 6019,
+        "chars": 32982,
+        "chars_per_token": 5.48,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.0234,
+        "suffix_distinct_4gram_ratio": 0.0126,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.1232,
+        "whitespace_ratio": 0.2475,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 3997
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 14
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 14
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 14
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 14
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a bar chart with data on selfie-taking habits by gender (Male and Female). The question asks for the sum of the difference between male and female respondents in two categories:\n\n1. \"Have taken selfie\"\n2. \"Have never taken selfie / not sure\"\n\nLet's extract the percentages from the chart:\n\n### Category 1: Have taken selfie\n- Male: 60%\n- Female:  64%\nDifference（Female - Male）= 64% -  60% = 4%\n\n Câmara Câmara Câmara Câmara Câmara   Câmara Câmara Câmara     Câmara  Câmara Câmara   Câmar",
+          "mid": "    Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara      Câmara    Câmara      Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara        Câmara Câmara Câmara  Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara       Câmara      Câmara  Câmara  Câmara  Câmara Câmara   Câmara Câmara Câmara Câmara    Câmara Câmara Câmara   Câmara    Câmara    Câmara   Câmara  Câmara       Câmara Câmara Câmara Câmara  Câmara  Câmara   Câmara         Câmara      Câmara Câmara Câmara     Câmara C",
+          "tail": "ra  Câmara  Câmara Câmara Câmara  Câmara    Câmara Câmara    Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara  Câmara Câmara   Câmara    Câmara Câmara        Câmara    Câmara Câmara Câmara  Câmara    Câmara   Câmara  Câmara Câmara  Câmara Câmara Câmara  Câmara   Câmara  Câmara Câmara Câmara    Câmara  Câmara Câmara  Câmara    Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara         Câmara  Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara Câmara   Câmara Câmara   Câmara Câmara Câmara  Câmara          Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara  Câmara  Câmara Câmara Câmara   Câmara Câmara   Câmara Câmara Câmara    Câmara    Câmara Câmara  Câmara  Câmara Câmara   Câmara   Câmara   Câmara      Câmara    Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara   Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara    Câmara  Câmara  Câmara  Câmara    Câmara  Câmara   "
+        }
+      },
+      {
+        "step": 300,
+        "row_idx": 592,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 6055,
+        "chars": 32930,
+        "chars_per_token": 5.438,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.027,
+        "suffix_distinct_4gram_ratio": 0.0242,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.1234,
+        "whitespace_ratio": 0.2479,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 3955
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 17
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 17
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 17
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 17
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a table of numbers involving square roots, and we are told that the sequence of numbers arranged in this table corresponds to the even numbers: 2,  4, 6, 8, 10, ..., up to 200. We are also given examples of how positions are noted: the number 3 (which seems to be a typo and should refer to the number  ２ Câmara Câmara Câmara Câmara Câmara   Câmara Câmara Câmara   Câmara Câmara    Câmara    Câmara Câmara Câmara   Câmara    Câmara Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara  Câm",
+          "mid": " Câmara    Câmara Câmara   Câmara  Câmara Câmara   Câmara   Câmara  Câmara  Câmara     Câmara Câmara   Câmara Câmara Câmara     Câmara Câmara Câmara   Câmara    Câmara    Câmara  Câmara  Câmara    Câmara Câmara Câmara Câmara  Câmara          Câmara  Câmara Câmara     Câmara   Câmara Câmara Câmara     Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara  Câmara  Câmara Câmara    Câmara   Câmara    Câmara  Câmara Câmara Câmara Câmara  Câmara  Câmara  Câmara Câmara Câmara Câmara Câmara     Câm",
+          "tail": "âmara Câmara       Câmara Câmara   Câmara Câmara Câmara   Câmara  Câmara  Câmara  Câmara  Câmara Câmara  Câmara  Câmara   Câmara      Câmara Câmara Câmara Câmara     Câmara Câmara Câmara  Câmara  Câmara Câmara           Câmara  Câmara    Câmara      Câmara Câmara  Câmara Câmara    Câmara Câmara  Câmara       Câmara Câmara  Câmara Câmara  Câmara   Câmara   Câmara  Câmara  Câmara  Câmara Câmara  Câmara  Câmara   Câmara   Câmara  Prostit Câmara   Câmara     Câmara Câmara Câmara  Câmara      Câmara  Câmara Câmara Câmara     Câmara Câmara Câmara    Câmara  Câmara Câmara    Câmara   Câmara  Câmara  Câmara       Câmara  Câmara    Câmara  Câmara    Câmara   Câmara Câmara Câmara     Câmara Câmara Câmara  Câmara      Câmara Câmara Câmara  Prostit Câmara          Câmara      Câmara Câmara   Câmara       Câmara Câmara Câmara  Câmara  Câmara     Câmara    Câmara  Câmara Câmara Câmara Câmara   Câmara    Câmara Câmara Câmara Câmara Câmara     Câmara Câmara Câmara  Câmara   Câmara Câmara Câmara Câmara"
+        }
+      },
+      {
+        "step": 300,
+        "row_idx": 297,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 6004,
+        "chars": 32418,
+        "chars_per_token": 5.399,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.032,
+        "suffix_distinct_4gram_ratio": 0.0088,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.1225,
+        "whitespace_ratio": 0.2509,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 3877
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 19
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 19
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 19
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 18
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given the graph of $ f''(x) $ and told that $ f''(x) = (x - a)^2 (x - d) $. We are to find the inflection points of $ f(x) $, which occur where $ f''(x) $ changes sign (provided $ f''( ｘ) $ is defined there).\n\nInflection points of $ f $ occur where $ f''(x) =  0 $ and changes sign.\n\nFirst, find where $ f''(x) = 0 $.\n\nGiven: $ f''(x) = (x - a)^2 (x - d) $\n\nSetting this equal to zero:\n\n$ (x - a)^2 (x - d) =  ０ $\n\nThis gives solutions at $ x = a $\tand Câmara Câmara Câmara Câmara Câmara Câmar",
+          "mid": "âmara Câmara Câmara Câmara Câmara Câmara Câmara Câmara   Câmara    Câmara    Câmara  Câmara  Câmara   Câmara  Câmara    Câmara Câmara  Câmara Câmara      Câmara  Câmara Câmara Câmara Câmara    Câmara Câmara Câmara  Câmara     Câmara Câmara  Câmara Câmara   Câmara    Câmara     Câmara    Câmara   Câmara Câmara Câmara          Câmara Câmara Câmara  Câmara Câmara    Câmara  Câmara  Câmara Câmara Câmara  Câmara        Câmara Câmara   Câmara         Câmara    Câmara  Câmara Câmara  Câmara  Câmara Câm",
+          "tail": "ara     Câmara Câmara   Câmara Câmara Câmara Câmara Câmara   Câmara  Câmara Câmara  Câmara  Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara   Câmara Câmara Câmara Câmara Câmara  Câmara   Câmara      Câmara Câmara   Câmara  Câmara Câmara Câmara Câmara  Câmara   Câmara Câmara  Câmara  Câmara Prostit  Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara      Câmara    Câmara Câmara  Câmara   Câmara    Câmara  Câmara     Câmara  Câmara  Câmara  Câmara   Câmara Câmara Câmara  Câmara  Câmara  Câmara      Câmara  Câmara Câmara     Câmara Câmara        Câmara  Câmara Câmara  Câmara     Câmara     Câmara    Câmara  Câmara Câmara     Câmara          Câmara  Câmara Câmara Câmara         Câmara  Câmara    Câmara    Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara   Câmara Câmara  Câmara Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara  Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara  Câmara  Câmara  Câmara "
+        }
+      },
+      {
+        "step": 300,
+        "row_idx": 39,
+        "data_source": "unknown",
+        "stratum": "4k_8k+_eos",
+        "tokens": 6352,
+        "chars": 33135,
+        "chars_per_token": 5.216,
+        "format_valid": false,
+        "correct": false,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.0485,
+        "suffix_distinct_4gram_ratio": 0.0199,
+        "max_line_repeat": 8,
+        "non_ascii_ratio": 0.123,
+        "whitespace_ratio": 0.2416,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 0,
+          "answer_close": 0,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "Câmara Câmara Câmara Câmara",
+            "count": 3933
+          },
+          {
+            "ngram": "Câmara Câmara Câmara Prostit",
+            "count": 16
+          },
+          {
+            "ngram": "Câmara Câmara Prostit Câmara",
+            "count": 16
+          },
+          {
+            "ngram": "Câmara Prostit Câmara Câmara",
+            "count": 16
+          },
+          {
+            "ngram": "Prostit Câmara Câmara Câmara",
+            "count": 16
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "head": "We are given a piecewise function:\n\n$$\nf(x) = \n\\begin{cases} \n2^x & \\text{if } x \\leq 1 \\\\\n\\log_{\\frac{1}{2}} x & \\text{if } x > 1 \n\\end{cases}\n$$\n\nWe are to find $ f(f(2)) $.\n\n---\n\n**Step 1: Compute $ f(2) $**\n\nSince $ 2 > 1 $, we use the second case: $ f(x) = \\log_{\\frac{1}{2}} x $\n\nSo,\n\n$$\nf(2) = \\log_{\\0.5} 2\n$$\n\nRecall that $ \\log_{a} b = \\frac{\\log b}{\\log a} $, but more usefully, note that:\n\n$$\n\\log_{\\frac{ 1}{2}} 2 = \\frac{\\log 2}{\\log (1/2)} = \\frac{\\log 2}{\\log 1 - \\log 2} = \\frac{\\log",
+          "mid": "mara  Câmara  Câmara   Câmara   Câmara  Câmara Câmara  Câmara  Câmara  Câmara Câmara Câmara  Câmara Câmara Câmara Câmara     Câmara    Câmara Câmara Câmara  Câmara     Câmara Câmara Câmara      Câmara Câmara  Câmara     Câmara Câmara   Câmara  Câmara Câmara   Câmara Câmara  Câmara  Câmara  Câmara Câmara  Câmara   Câmara        Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara   Câmara  Câmara      Câmara    Câmara Câmara Câmara Câmara Câmara Câmara   Câmara   Câmara     Câmara  Câmara  Câ",
+          "tail": "a  Câmara  Câmara Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara  Câmara   Câmara Câmara Câmara Câmara   Câmara Câmara  Câmara  Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara  Câmara  Câmara Câmara Câmara Câmara  Câmara   Câmara   Câmara    Câmara  Câmara   Câmara Câmara Câmara  Câmara  Câmara   Câmara Câmara Câmara         Câmara Câmara   Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara  Câmara Câmara   Câmara Câmara  Câmara  Câmara  Câmara Câmara      Câmara    Câmara  Câmara      Câmara   Câmara   Câmara Câmara Câmara  Câmara Câmara   Câmara      Câmara     Câmara     Câmara Câmara Câmara Câmara       Câmara  Câmara Câmara  Câmara     Câmara   Câmara Câmara Câmara    Câmara Câmara Câmara  Câmara     Câmara Câmara Câmara Câmara  Prostit Câmara     Câmara Câmara   Câmara  Câmara     Câmara Câmara Câmara  Câmara Câmara Câmara Câmara  Câmara Câmara Câmara Câmara Câmara Câmara      Câmara Câmara Câmara Câmara Câmara  Câmara"
+        }
+      }
+    ],
+    "step300_surviving_0_2k_eos_control": [
+      {
+        "step": 300,
+        "row_idx": 12,
+        "data_source": "unknown",
+        "stratum": "0_2k_eos",
+        "tokens": 192,
+        "chars": 900,
+        "chars_per_token": 4.688,
+        "format_valid": true,
+        "correct": true,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.9933,
+        "suffix_distinct_4gram_ratio": 0.9714,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.0033,
+        "whitespace_ratio": 0.1722,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 1,
+          "answer_close": 1,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "be observed from the",
+            "count": 2
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "full": "The image shows a fossil of an animal called Curculioides adompha. The fossil clearly depicts a creature with long, slender legs extending from its body. Since fossils typically preserve hard parts and structural features (and not color or soft tissue details like eye color), we can only observe physical structures that are preserved.\n\nLooking at the choices:\nA. thin legs – The fossil shows long, slender legs, which can reasonably be described as \"thin legs.\" This is an observable trait from the fossil.\nB. red eyes – Fossils do not preserve color (like red), and eye color is not discernible from this fossil image. Moreover, the fossil does not clearly show eyes at all — it shows a dark, oval body with legs extending out. So, this trait cannot be observed from the fossil.\n\nTherefore, the only trait among the options that can be observed from the  fossil is \"thin legs.\"\n\n<answer>A</answer>"
+        }
+      },
+      {
+        "step": 300,
+        "row_idx": 24,
+        "data_source": "unknown",
+        "stratum": "0_2k_eos",
+        "tokens": 132,
+        "chars": 512,
+        "chars_per_token": 3.879,
+        "format_valid": true,
+        "correct": true,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.988,
+        "suffix_distinct_4gram_ratio": 1.0,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.0,
+        "whitespace_ratio": 0.1758,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 1,
+          "answer_close": 1,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "subtract 0 purple cubes",
+            "count": 2
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "full": "Let's count the objects in the image:\n\n1. Gray cube\n2. Brown sphere\n3. Purple cylinder\n4. Blue cylinder (taller, in front)\n5. Blue cylinder (behind)\n6. Blue sphere\n\nThat's 6 objects total.\n\nThe question asks: \"If you subtract 0 purple cubes from a group of objects, how many objects are remaining?\"\n\nSubtracting 0 from any number doesn't change the number. So, we start with 6 objects and subtract 0 purple cubes (which is zero objects). Therefore, the number of objects remaining is still 6.\n\n<answer>6</answer>"
+        }
+      },
+      {
+        "step": 300,
+        "row_idx": 26,
+        "data_source": "unknown",
+        "stratum": "0_2k_eos",
+        "tokens": 233,
+        "chars": 1189,
+        "chars_per_token": 5.103,
+        "format_valid": true,
+        "correct": true,
+        "truncated": false,
+        "finish_reason": null,
+        "distinct_4gram_ratio": 0.9839,
+        "suffix_distinct_4gram_ratio": 1.0,
+        "max_line_repeat": 1,
+        "non_ascii_ratio": 0.0008,
+        "whitespace_ratio": 0.1623,
+        "tag_counts": {
+          "think_open": 0,
+          "think_close": 0,
+          "answer_open": 1,
+          "answer_close": 1,
+          "boxed": 0,
+          "im_end": 0,
+          "endoftext": 0
+        },
+        "top_4grams": [
+          {
+            "ngram": "bases of a cylinder",
+            "count": 2
+          },
+          {
+            "ngram": "to be the same",
+            "count": 2
+          },
+          {
+            "ngram": "are intended to be",
+            "count": 2
+          }
+        ],
+        "prompt_preview": "system\nUse the image and question to solve the problem. Put your reasoning in <think>...</think> and your final answer in one <answer>...</answer> tag. For a question with lettered options, give only the option letter in the answer tag. For",
+        "excerpt": {
+          "full": "Looking at the image, we have two green circles that appear to be the bases of a cylinder (or perhaps two overlapping cylinders). The drawing shows one circle in the foreground and another circle in the background, partially obscured. The circles are drawn such that they seem to be the same size — they are both bases of what appears to  be the same cylinder, and the perspective might make one look slightly smaller due to foreshortening.\n\nHowever, in a standard geometric interpretation of such diagrams (especially in math or geometry problems), when two circles are depicted as bases of a cylinder or as overlapping circles in an isometric or perspective view, they are intended to be congruent (identical in size). Moreover, the dotted lines suggest the hidden edges of the cylinder, reinforcing that the two circular bases are indeed identical.\n\nAdditionally, if we consider the cylinder's properties, by definition, the two bases (circles) must be congruent. The image, while drawn in perspective, is meant to represent this geometric fact.\n\nTherefore, despite the visual distortion caused by perspective, the two circles are intended to be identical in size.\n\n<answer>yes</answer>"
+        }
+      }
+    ]
+  }
+}

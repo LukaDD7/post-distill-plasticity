@@ -18,12 +18,15 @@
 
 Bidirectional calibration (`t_low=0.5, t_init=1.0, t_high=2.0`) converged **downward** at $T^* = 0.814453125$ (`best_H = 0.358903` vs `Base target_H = 0.358868`, $\Delta = +3.48 \times 10^{-5}$ nat) because MOPD at $T=1.0$ had higher global mean entropy (`0.8727` nat on full 600 prompts) than Base (`0.3476` nat) due to high-entropy long-tail suffixes (`4k_8k+`).
 
-| Checkpoint | Temp | Pass@1 | Pass@8 | Pass@64 | All-Zero | All-Correct | Active $\mathcal{Z}_{\text{var}}$ | Format Rate | Erosion vs Base (95% CI) | Gain vs Base (95% CI) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `qwen3_vl_8b_base` | 1.0000 | 64.99% | 83.82% | 91.33% | 8.67% | 29.00% | 39.33% | 92.67% | — | — |
-| `t4_mopd_step351` | 1.0000 | 77.40% | 88.76% | 92.67% | 7.33% | 53.00% | 23.55% | 97.16% | 2.00% `[1.00%, 3.17%]` | 3.33% `[2.00%, 4.83%]` |
-| `t4_mopd_step351_iso` | 0.8145 | 78.29% | 88.43% | 91.83% | 8.17% | 55.67% | 21.63% | 98.65% | 2.50% `[1.33%, 3.83%]` | 3.00% `[1.83%, 4.33%]` |
+| Checkpoint | Temp | Pass@1 | Pass@8 | Pass@64 | All-Zero | All-Correct | Nonzero-Var ($0 < p_i < 1$) | Active $\mathcal{Z}_{\text{var}}$ ($n=8$) | Format Rate | Erosion vs Base (95% CI) | Gain vs Base (95% CI) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `qwen3_vl_8b_base` | 1.0000 | 64.99% | 83.82% | 91.33% | 8.67% | 29.00% | 62.33% | 39.33% | 92.67% | — | — |
+| `t4_mopd_step351` | 1.0000 | 77.40% | 88.76% | 92.67% | 7.33% | 53.00% | 39.67% | 23.55% | 97.16% | 2.00% `[1.00%, 3.17%]` | 3.33% `[2.00%, 4.83%]` |
+| `t4_mopd_step351_iso` | 0.8145 | 78.29% | 88.43% | 91.83% | 8.17% | 55.67% | 36.17% | 21.63% | 98.65% | 2.50% `[1.33%, 3.83%]` | 3.00% `[1.83%, 4.33%]` |
 
+- **Metric Naming Disambiguation**:
+  - `nonzero_var_rate` (fraction of prompts with $0 < \hat{p}_i < 1$ over $n=64$ rollouts, reported as `active_var_zone_rate` in `rollouts_summary.json` / `rollouts_and_entropy_summary.json`): Base **62.33%** → MOPD **39.67%** (iso **36.17%**).
+  - `active_var_zone_rate` (strict expected $n=8$ RL group nonzero-variance probability $\mathbb{E}[1 - \hat{p}_i^8 - (1-\hat{p}_i)^8]$, reported in `probe_a_base_vs_mopd.json`): Base **39.33%** → MOPD **23.55%** (iso **21.63%**).
 - **Takeaway**: Update Mechanism 1 from "hard `Pass@64` erasure" to **Active Gradient Zone ($\mathcal{Z}_{\text{var}}$) depletion** (all-correct jumps `29.0% -> 53.0-55.7%`, cutting nonzero-advantage prompts nearly in half) paired with **long-tail suffix entropy inflation**.
 
 ---

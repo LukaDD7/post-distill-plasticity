@@ -13,6 +13,20 @@
     "Mechanism 1 refinement (Probe A): MOPD does NOT cause net Pass@64 support collapse on T4 (Base 91.33% -> MOPD 92.67% at T=1.0, 91.83% at iso-entropy T=0.8145; erosion 2.0-2.5% < gain 3.0-3.3%). Instead, MOPD contracts the active RL variance zone Z_var by -15.8 to -17.7 pp (39.33% -> 23.55% / 21.63%) while inflating long-tail suffix entropy (3.45-4.95 nat at 4k_8k+), proving global mean entropy (0.873 vs Base 0.348) is a confounded proxy."
   ],
   "probe_a": {
+    "metric_disambiguation": {
+      "nonzero_var_rate": {
+        "definition": "Fraction of prompts with 0 < p_hat < 1 over n=64 rollouts (exported as active_var_zone_rate in rollouts_summary.json / rollouts_and_entropy_summary.json).",
+        "base": 0.6233333333333333,
+        "mopd_t1_0": 0.39666666666666667,
+        "mopd_iso_t0_8145": 0.3616666666666667
+      },
+      "active_var_zone_rate": {
+        "definition": "Strict expected n=8 RL group nonzero-variance probability E[1 - p_hat^8 - (1 - p_hat)^8] (exported in probe_a_base_vs_mopd.json).",
+        "base": 0.3933327354990568,
+        "mopd_t1_0": 0.2354753120372638,
+        "mopd_iso_t0_8145": 0.21630110289903284
+      }
+    },
     "iso_entropy_calibration": {
       "converged": true,
       "search_direction": "downward",

@@ -1,0 +1,4688 @@
+{
+  "audit": "step300_logprob_vs_entropy_sanity",
+  "rollouts_path": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_dapo_step300/rollouts.parquet",
+  "token_stats_path": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/post-distill-plasticity/artifacts/m1/t4_dapo_step300/token_stats.parquet",
+  "overall": {
+    "num_rollouts": 4800,
+    "num_tokens": 34404923,
+    "mean_logprob": -93.92175233388495,
+    "mean_entropy": 0.013965500621135003,
+    "frac_logprob_lt_neg10": 0.37236089730530714,
+    "frac_logprob_lt_neg50": 0.3702970356887588,
+    "frac_entropy_lt_1e6": 0.9753210318186151,
+    "frac_both_ent_lt_1e6_and_lp_lt_neg50": 0.36591772055411953
+  },
+  "by_stratum": {
+    "0_2k_eos": {
+      "num_rollouts": 611,
+      "num_tokens": 88635,
+      "mean_response_tokens": 145.07,
+      "format_survival": 0.983633,
+      "accuracy": 0.847791,
+      "mean_logprob": -0.32218372598681316,
+      "mean_entropy": 0.1403055343401928,
+      "frac_logprob_lt_neg10": 0.003057482935634907,
+      "frac_logprob_lt_neg50": 0.0011507869351836183,
+      "frac_entropy_lt_1e6": 0.36871439047780225,
+      "frac_both_ent_lt_1e6_and_lp_lt_neg50": 0.0010605291363456873,
+      "prefix_pos_lt_256": {
+        "num_tokens": 83891,
+        "mean_logprob": -0.30833245531013875,
+        "mean_entropy": 0.1380210694474571,
+        "frac_logprob_lt_neg50": 0.0010966611436268492,
+        "frac_entropy_lt_1e6": 0.3737826465294251
+      },
+      "suffix_pos_ge_1024": {
+        "num_tokens": 0,
+        "mean_logprob": null,
+        "mean_entropy": null,
+        "frac_logprob_lt_neg50": null,
+        "frac_entropy_lt_1e6": null
+      }
+    },
+    "4k_8k+_trunc": {
+      "num_rollouts": 4189,
+      "num_tokens": 34316288,
+      "mean_response_tokens": 8192.0,
+      "format_survival": 0.0,
+      "accuracy": 0.0,
+      "mean_logprob": -94.16350918601188,
+      "mean_entropy": 0.013639178937137926,
+      "frac_logprob_lt_neg10": 0.3733147652799743,
+      "frac_logprob_lt_neg50": 0.37125049772283064,
+      "frac_entropy_lt_1e6": 0.976887826562127,
+      "frac_both_ent_lt_1e6_and_lp_lt_neg50": 0.36686010444952555,
+      "prefix_pos_lt_256": {
+        "num_tokens": 1072384,
+        "mean_logprob": -22.879400046374652,
+        "mean_entropy": 0.1050416257331637,
+        "frac_logprob_lt_neg50": 0.09927787061351158,
+        "frac_entropy_lt_1e6": 0.5788793939484363
+      },
+      "suffix_pos_ge_1024": {
+        "num_tokens": 30026752,
+        "mean_logprob": -97.89617204163255,
+        "mean_entropy": 0.010184792101252255,
+        "frac_logprob_lt_neg50": 0.3848891148799577,
+        "frac_entropy_lt_1e6": 0.9912819075469768
+      }
+    }
+  },
+  "sanity_verdict": {
+    "all_rollouts_token_count_mismatches": 0,
+    "all_inspected_pos_contiguous": true,
+    "all_inspected_prefix_text_aligned": true,
+    "no_off_by_one_or_template_mismatch": true,
+    "healthy_0_2k_eos_mean_logprob": -0.32218372598681316,
+    "healthy_0_2k_eos_frac_logprob_lt_neg50": 0.0011507869351836183,
+    "healthy_0_2k_eos_frac_entropy_lt_1e6": 0.36871439047780225,
+    "collapsed_4k_8k_trunc_mean_logprob": -94.16350918601188,
+    "collapsed_4k_8k_trunc_frac_logprob_lt_neg50": 0.37125049772283064,
+    "collapsed_4k_8k_trunc_frac_entropy_lt_1e6": 0.976887826562127,
+    "collapsed_to_healthy_mean_logprob_ratio": 292.27,
+    "collapsed_to_healthy_frac_lp_lt_neg50_ratio": 322.61,
+    "anomaly_isolated_to_degenerate_bpe_loop": true,
+    "explanation": "Healthy 0_2k_eos rollouts in the exact same parquet exhibit normal teacher-forced logprobs and zero off-by-one/template shift. Extreme logprob < -50 alongside H < 1e-6 occurs in collapsed 4k_8k+_trunc rollouts where vLLM sampled tokens diverge from teacher-forced bfloat16/float32 argmax under extreme logit scale / basin sharpness (slope=743.4)."
+  },
+  "inspected_collapsed_4k_8k_trunc": [
+    {
+      "sample_id": "006c786e39ee552c",
+      "rollout_idx": 0,
+      "domain": "math",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -94.3609,
+      "min_logprob": -264.0,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.011585,
+      "frac_logprob_lt_neg50": 0.371582,
+      "frac_entropy_lt_1e6": 0.981812,
+      "prefix_256_mean_logprob": -25.3446,
+      "prefix_256_mean_entropy": 0.058766,
+      "tail_512_mean_logprob": -98.5703,
+      "tail_512_mean_entropy": 0.0,
+      "first_neg50_pos": 111,
+      "first_neg50_token": " ",
+      "top_neg50_tokens": [
+        {
+          "token_text": " Câmara",
+          "count": 1553
+        },
+        {
+          "token_text": " ",
+          "count": 1470
+        },
+        {
+          "token_text": " Prostit",
+          "count": 4
+        },
+        {
+          "token_text": "edList",
+          "count": 2
+        },
+        {
+          "token_text": "肩负",
+          "count": 2
+        },
+        {
+          "token_text": "nyder",
+          "count": 1
+        },
+        {
+          "token_text": "fluence",
+          "count": 1
+        },
+        {
+          "token_text": " ElementType",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "We",
+          "logprob": -0.0,
+          "entropy": 0.000169
+        },
+        {
+          "pos": 1,
+          "text": " are",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 2,
+          "text": " told",
+          "logprob": -0.6932,
+          "entropy": 0.693914
+        },
+        {
+          "pos": 3,
+          "text": " that",
+          "logprob": 0.0,
+          "entropy": 4e-06
+        },
+        {
+          "pos": 4,
+          "text": " ",
+          "logprob": -0.0147,
+          "entropy": 0.078908
+        },
+        {
+          "pos": 5,
+          "text": "1",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 6,
+          "text": "0",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 7,
+          "text": "0",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8,
+          "text": "0",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 9,
+          "text": " grains",
+          "logprob": -0.0,
+          "entropy": 0.000317
+        },
+        {
+          "pos": 10,
+          "text": " of",
+          "logprob": -0.0,
+          "entropy": 3.3e-05
+        },
+        {
+          "pos": 11,
+          "text": " rice",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 12,
+          "text": " are",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 13,
+          "text": " randomly",
+          "logprob": -0.0298,
+          "entropy": 0.132347
+        },
+        {
+          "pos": 14,
+          "text": " thrown",
+          "logprob": 0.0,
+          "entropy": 2.2e-05
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 106,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 107,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 108,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 109,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 110,
+          "text": " Câmara",
+          "logprob": -0.0,
+          "entropy": 7.9e-05
+        },
+        {
+          "pos": 111,
+          "text": " ",
+          "logprob": -232.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 112,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 113,
+          "text": " Câmara",
+          "logprob": -238.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 114,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 115,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 116,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 117,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 118,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 119,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 120,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8178,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " ",
+          "logprob": -260.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " ",
+          "logprob": -251.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " ",
+          "logprob": -256.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " Câmara",
+          "logprob": -258.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "1a55a5aacf4da6f1",
+      "rollout_idx": 4,
+      "domain": "math",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -95.941,
+      "min_logprob": -263.5,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.012073,
+      "frac_logprob_lt_neg50": 0.378662,
+      "frac_entropy_lt_1e6": 0.9729,
+      "prefix_256_mean_logprob": -11.174,
+      "prefix_256_mean_entropy": 0.088586,
+      "tail_512_mean_logprob": -99.7178,
+      "tail_512_mean_entropy": 0.003844,
+      "first_neg50_pos": 214,
+      "first_neg50_token": " Câmara",
+      "top_neg50_tokens": [
+        {
+          "token_text": " Câmara",
+          "count": 1583
+        },
+        {
+          "token_text": " ",
+          "count": 1504
+        },
+        {
+          "token_text": " Prostit",
+          "count": 5
+        },
+        {
+          "token_text": "//\r\n\r\n",
+          "count": 1
+        },
+        {
+          "token_text": " đu",
+          "count": 1
+        },
+        {
+          "token_text": ".\"\r\n",
+          "count": 1
+        },
+        {
+          "token_text": " Bearings",
+          "count": 1
+        },
+        {
+          "token_text": "！！\n\n",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "We",
+          "logprob": -0.0001,
+          "entropy": 0.000658
+        },
+        {
+          "pos": 1,
+          "text": " are",
+          "logprob": 0.0,
+          "entropy": 2e-06
+        },
+        {
+          "pos": 2,
+          "text": " given",
+          "logprob": -0.0,
+          "entropy": 0.000318
+        },
+        {
+          "pos": 3,
+          "text": " a",
+          "logprob": -0.0,
+          "entropy": 4.1e-05
+        },
+        {
+          "pos": 4,
+          "text": " piece",
+          "logprob": 0.0,
+          "entropy": 8e-06
+        },
+        {
+          "pos": 5,
+          "text": "wise",
+          "logprob": 0.0,
+          "entropy": 2.3e-05
+        },
+        {
+          "pos": 6,
+          "text": " function",
+          "logprob": -0.0032,
+          "entropy": 0.021437
+        },
+        {
+          "pos": 7,
+          "text": ":\n\n",
+          "logprob": -0.164,
+          "entropy": 0.443208
+        },
+        {
+          "pos": 8,
+          "text": "$$",
+          "logprob": -0.0004,
+          "entropy": 0.003918
+        },
+        {
+          "pos": 9,
+          "text": "\n",
+          "logprob": -0.0,
+          "entropy": 4.1e-05
+        },
+        {
+          "pos": 10,
+          "text": "f",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 11,
+          "text": "(x",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 12,
+          "text": ")",
+          "logprob": 0.0,
+          "entropy": 5e-06
+        },
+        {
+          "pos": 13,
+          "text": " =",
+          "logprob": -0.0052,
+          "entropy": 0.03264
+        },
+        {
+          "pos": 14,
+          "text": " \n",
+          "logprob": 0.0,
+          "entropy": 1.5e-05
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 209,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 210,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 211,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 212,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 213,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 214,
+          "text": " Câmara",
+          "logprob": -233.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 215,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 216,
+          "text": " ",
+          "logprob": -194.5,
+          "entropy": 2.5e-05
+        },
+        {
+          "pos": 217,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 218,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 219,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 220,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 221,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 3e-06
+        },
+        {
+          "pos": 222,
+          "text": " ",
+          "logprob": -241.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 223,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " ",
+          "logprob": -231.0,
+          "entropy": 3e-06
+        },
+        {
+          "pos": 8178,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " ",
+          "logprob": -251.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " Câmara",
+          "logprob": -254.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " ",
+          "logprob": -258.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " ",
+          "logprob": -259.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " Câmara",
+          "logprob": -255.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " Câmara",
+          "logprob": -260.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " ",
+          "logprob": -258.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "368d435da04a11a9",
+      "rollout_idx": 0,
+      "domain": "math",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -93.1527,
+      "min_logprob": -264.0,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.012204,
+      "frac_logprob_lt_neg50": 0.367798,
+      "frac_entropy_lt_1e6": 0.974731,
+      "prefix_256_mean_logprob": -3.2843,
+      "prefix_256_mean_entropy": 0.094435,
+      "tail_512_mean_logprob": -102.5587,
+      "tail_512_mean_entropy": 0.015049,
+      "first_neg50_pos": 224,
+      "first_neg50_token": " ",
+      "top_neg50_tokens": [
+        {
+          "token_text": " Câmara",
+          "count": 1694
+        },
+        {
+          "token_text": " ",
+          "count": 1294
+        },
+        {
+          "token_text": " Prostit",
+          "count": 4
+        },
+        {
+          "token_text": "edList",
+          "count": 3
+        },
+        {
+          "token_text": " Seks",
+          "count": 1
+        },
+        {
+          "token_text": "花钱",
+          "count": 1
+        },
+        {
+          "token_text": " Jobs",
+          "count": 1
+        },
+        {
+          "token_text": "Inset",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "We",
+          "logprob": -0.0,
+          "entropy": 5.4e-05
+        },
+        {
+          "pos": 1,
+          "text": " are",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 2,
+          "text": " given",
+          "logprob": -0.127,
+          "entropy": 0.365902
+        },
+        {
+          "pos": 3,
+          "text": " a",
+          "logprob": -0.0015,
+          "entropy": 0.011386
+        },
+        {
+          "pos": 4,
+          "text": " rectangle",
+          "logprob": 0.0,
+          "entropy": 7e-06
+        },
+        {
+          "pos": 5,
+          "text": " $",
+          "logprob": -0.0041,
+          "entropy": 0.026468
+        },
+        {
+          "pos": 6,
+          "text": "AB",
+          "logprob": -0.0,
+          "entropy": 3.4e-05
+        },
+        {
+          "pos": 7,
+          "text": "CD",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8,
+          "text": "$",
+          "logprob": -0.0003,
+          "entropy": 0.002414
+        },
+        {
+          "pos": 9,
+          "text": " with",
+          "logprob": -0.0003,
+          "entropy": 0.003019
+        },
+        {
+          "pos": 10,
+          "text": " $",
+          "logprob": -0.0003,
+          "entropy": 0.002425
+        },
+        {
+          "pos": 11,
+          "text": "AB",
+          "logprob": 0.0,
+          "entropy": 9e-06
+        },
+        {
+          "pos": 12,
+          "text": " =",
+          "logprob": 0.0,
+          "entropy": 2.3e-05
+        },
+        {
+          "pos": 13,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 14,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 219,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 220,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 221,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 222,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 223,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 224,
+          "text": " ",
+          "logprob": -78.2408,
+          "entropy": 6.401135
+        },
+        {
+          "pos": 225,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 226,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 1.9e-05
+        },
+        {
+          "pos": 227,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 228,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 229,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 230,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 231,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 232,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 233,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " ",
+          "logprob": -258.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8178,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " Câmara",
+          "logprob": -259.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " Câmara",
+          "logprob": -260.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " Câmara",
+          "logprob": -256.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " ",
+          "logprob": -248.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " Câmara",
+          "logprob": -249.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " Câmara",
+          "logprob": -259.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " ",
+          "logprob": -249.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " Câmara",
+          "logprob": -254.5,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "5249675d4f9b9488",
+      "rollout_idx": 5,
+      "domain": "math",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -95.3854,
+      "min_logprob": -264.5,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.015206,
+      "frac_logprob_lt_neg50": 0.376221,
+      "frac_entropy_lt_1e6": 0.979492,
+      "prefix_256_mean_logprob": -35.9854,
+      "prefix_256_mean_entropy": 0.164259,
+      "tail_512_mean_logprob": -109.2744,
+      "tail_512_mean_entropy": 0.014372,
+      "first_neg50_pos": 123,
+      "first_neg50_token": " ",
+      "top_neg50_tokens": [
+        {
+          "token_text": " Câmara",
+          "count": 1679
+        },
+        {
+          "token_text": " ",
+          "count": 1379
+        },
+        {
+          "token_text": " Prostit",
+          "count": 7
+        },
+        {
+          "token_text": "ĐT",
+          "count": 3
+        },
+        {
+          "token_text": "4",
+          "count": 2
+        },
+        {
+          "token_text": "5",
+          "count": 1
+        },
+        {
+          "token_text": "拧",
+          "count": 1
+        },
+        {
+          "token_text": "edList",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "Looking",
+          "logprob": -0.105,
+          "entropy": 0.343459
+        },
+        {
+          "pos": 1,
+          "text": " at",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 2,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 3,
+          "text": " image",
+          "logprob": 0.0,
+          "entropy": 6e-06
+        },
+        {
+          "pos": 4,
+          "text": ",",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 5,
+          "text": " the",
+          "logprob": -0.0002,
+          "entropy": 0.001957
+        },
+        {
+          "pos": 6,
+          "text": " circle",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 7,
+          "text": " is",
+          "logprob": -0.0,
+          "entropy": 0.0001
+        },
+        {
+          "pos": 8,
+          "text": " divided",
+          "logprob": 0.0,
+          "entropy": 1.1e-05
+        },
+        {
+          "pos": 9,
+          "text": " into",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 10,
+          "text": " several",
+          "logprob": -0.0384,
+          "entropy": 0.162552
+        },
+        {
+          "pos": 11,
+          "text": " sections",
+          "logprob": -0.0856,
+          "entropy": 0.380728
+        },
+        {
+          "pos": 12,
+          "text": ".",
+          "logprob": -0.2519,
+          "entropy": 0.530314
+        },
+        {
+          "pos": 13,
+          "text": " Let",
+          "logprob": -0.0262,
+          "entropy": 0.157385
+        },
+        {
+          "pos": 14,
+          "text": " me",
+          "logprob": -2.5789,
+          "entropy": 0.26858
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 118,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 119,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 120,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 121,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 122,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 123,
+          "text": " ",
+          "logprob": -205.25,
+          "entropy": 2e-06
+        },
+        {
+          "pos": 124,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 125,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 126,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 127,
+          "text": " Câmara",
+          "logprob": -234.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 128,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 129,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 130,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 131,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 132,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8178,
+          "text": " Câmara",
+          "logprob": -259.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " Câmara",
+          "logprob": -256.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " ",
+          "logprob": -256.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " ",
+          "logprob": -259.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "6d277c97432961a1",
+      "rollout_idx": 3,
+      "domain": "math",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -94.771,
+      "min_logprob": -264.5,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.012231,
+      "frac_logprob_lt_neg50": 0.372559,
+      "frac_entropy_lt_1e6": 0.989136,
+      "prefix_256_mean_logprob": -57.7788,
+      "prefix_256_mean_entropy": 0.032178,
+      "tail_512_mean_logprob": -89.5865,
+      "tail_512_mean_entropy": 0.027946,
+      "first_neg50_pos": 40,
+      "first_neg50_token": " ",
+      "top_neg50_tokens": [
+        {
+          "token_text": " Câmara",
+          "count": 1670
+        },
+        {
+          "token_text": " ",
+          "count": 1364
+        },
+        {
+          "token_text": " Prostit",
+          "count": 8
+        },
+        {
+          "token_text": "ARIABLE",
+          "count": 1
+        },
+        {
+          "token_text": " Usuarios",
+          "count": 1
+        },
+        {
+          "token_text": "\"\n\n\n\n",
+          "count": 1
+        },
+        {
+          "token_text": "肩负",
+          "count": 1
+        },
+        {
+          "token_text": "ège",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "We",
+          "logprob": -0.0,
+          "entropy": 0.000205
+        },
+        {
+          "pos": 1,
+          "text": " are",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 2,
+          "text": " given",
+          "logprob": -0.0001,
+          "entropy": 0.000626
+        },
+        {
+          "pos": 3,
+          "text": " two",
+          "logprob": -0.0008,
+          "entropy": 0.007114
+        },
+        {
+          "pos": 4,
+          "text": " functions",
+          "logprob": 0.0,
+          "entropy": 2e-06
+        },
+        {
+          "pos": 5,
+          "text": ":\n",
+          "logprob": -0.1474,
+          "entropy": 0.457101
+        },
+        {
+          "pos": 6,
+          "text": "-",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 7,
+          "text": " Par",
+          "logprob": -0.9741,
+          "entropy": 0.66294
+        },
+        {
+          "pos": 8,
+          "text": "ab",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 9,
+          "text": "ola",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 10,
+          "text": ":",
+          "logprob": -0.0001,
+          "entropy": 0.000626
+        },
+        {
+          "pos": 11,
+          "text": " $",
+          "logprob": -0.0,
+          "entropy": 0.000225
+        },
+        {
+          "pos": 12,
+          "text": " y",
+          "logprob": -0.0002,
+          "entropy": 0.001547
+        },
+        {
+          "pos": 13,
+          "text": "_",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 14,
+          "text": "1",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 35,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 36,
+          "text": "5",
+          "logprob": -6.2668,
+          "entropy": 3.316187
+        },
+        {
+          "pos": 37,
+          "text": " Câmara",
+          "logprob": -0.0,
+          "entropy": 0.00051
+        },
+        {
+          "pos": 38,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 39,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 40,
+          "text": " ",
+          "logprob": -208.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 41,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 42,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 43,
+          "text": " ",
+          "logprob": -201.25,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 44,
+          "text": " ",
+          "logprob": -186.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 45,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 46,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 8e-06
+        },
+        {
+          "pos": 47,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 48,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 49,
+          "text": " ",
+          "logprob": -231.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8178,
+          "text": " ",
+          "logprob": -257.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " Câmara",
+          "logprob": -247.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " ",
+          "logprob": -256.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " ",
+          "logprob": -260.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "88feaa3fd9255ebf",
+      "rollout_idx": 5,
+      "domain": "math",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -94.2701,
+      "min_logprob": -264.0,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.013549,
+      "frac_logprob_lt_neg50": 0.370972,
+      "frac_entropy_lt_1e6": 0.981323,
+      "prefix_256_mean_logprob": -38.399,
+      "prefix_256_mean_entropy": 0.107852,
+      "tail_512_mean_logprob": -88.1674,
+      "tail_512_mean_entropy": 0.000671,
+      "first_neg50_pos": 99,
+      "first_neg50_token": " ",
+      "top_neg50_tokens": [
+        {
+          "token_text": " ",
+          "count": 1515
+        },
+        {
+          "token_text": " Câmara",
+          "count": 1508
+        },
+        {
+          "token_text": "edList",
+          "count": 3
+        },
+        {
+          "token_text": "_reduction",
+          "count": 2
+        },
+        {
+          "token_text": "6",
+          "count": 1
+        },
+        {
+          "token_text": "让消费者",
+          "count": 1
+        },
+        {
+          "token_text": " HeaderComponent",
+          "count": 1
+        },
+        {
+          "token_text": " Usuarios",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "Looking",
+          "logprob": -0.2019,
+          "entropy": 0.479451
+        },
+        {
+          "pos": 1,
+          "text": " at",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 2,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 3,
+          "text": " graph",
+          "logprob": -0.0,
+          "entropy": 0.000151
+        },
+        {
+          "pos": 4,
+          "text": ",",
+          "logprob": -0.0003,
+          "entropy": 0.002607
+        },
+        {
+          "pos": 5,
+          "text": " we",
+          "logprob": -2.4223,
+          "entropy": 0.548169
+        },
+        {
+          "pos": 6,
+          "text": " need",
+          "logprob": -0.2131,
+          "entropy": 0.874176
+        },
+        {
+          "pos": 7,
+          "text": " to",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8,
+          "text": " determine",
+          "logprob": -0.0013,
+          "entropy": 0.011757
+        },
+        {
+          "pos": 9,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 10,
+          "text": " functional",
+          "logprob": -0.0,
+          "entropy": 0.000269
+        },
+        {
+          "pos": 11,
+          "text": " relationship",
+          "logprob": 0.0,
+          "entropy": 2e-06
+        },
+        {
+          "pos": 12,
+          "text": " between",
+          "logprob": -0.0002,
+          "entropy": 0.001982
+        },
+        {
+          "pos": 13,
+          "text": " water",
+          "logprob": -0.3133,
+          "entropy": 0.582205
+        },
+        {
+          "pos": 14,
+          "text": " level",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 94,
+          "text": " Câmara",
+          "logprob": -4.869,
+          "entropy": 2.974585
+        },
+        {
+          "pos": 95,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 96,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 97,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 98,
+          "text": " Câmara",
+          "logprob": -0.0,
+          "entropy": 0.000231
+        },
+        {
+          "pos": 99,
+          "text": " ",
+          "logprob": -219.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 100,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 101,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 102,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 103,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 104,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 105,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 106,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 107,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 108,
+          "text": " ",
+          "logprob": -218.0,
+          "entropy": 6e-06
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " Câmara",
+          "logprob": -260.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8178,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " Câmara",
+          "logprob": -262.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " Câmara",
+          "logprob": -261.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " Câmara",
+          "logprob": -257.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " ",
+          "logprob": -257.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " ",
+          "logprob": -260.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "a7a1b21ee2623338",
+      "rollout_idx": 6,
+      "domain": "math",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -94.1621,
+      "min_logprob": -264.0,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.011555,
+      "frac_logprob_lt_neg50": 0.371338,
+      "frac_entropy_lt_1e6": 0.978271,
+      "prefix_256_mean_logprob": -24.118,
+      "prefix_256_mean_entropy": 0.057666,
+      "tail_512_mean_logprob": -98.7979,
+      "tail_512_mean_entropy": 0.0,
+      "first_neg50_pos": 163,
+      "first_neg50_token": " ",
+      "top_neg50_tokens": [
+        {
+          "token_text": " Câmara",
+          "count": 1749
+        },
+        {
+          "token_text": " ",
+          "count": 1274
+        },
+        {
+          "token_text": " Prostit",
+          "count": 6
+        },
+        {
+          "token_text": "#End",
+          "count": 1
+        },
+        {
+          "token_text": " Minds",
+          "count": 1
+        },
+        {
+          "token_text": "_goals",
+          "count": 1
+        },
+        {
+          "token_text": "６",
+          "count": 1
+        },
+        {
+          "token_text": ".\",\r\n",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "We",
+          "logprob": 0.0,
+          "entropy": 1.2e-05
+        },
+        {
+          "pos": 1,
+          "text": " are",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 2,
+          "text": " given",
+          "logprob": -0.4741,
+          "entropy": 0.662847
+        },
+        {
+          "pos": 3,
+          "text": " that",
+          "logprob": -1.4924,
+          "entropy": 1.027041
+        },
+        {
+          "pos": 4,
+          "text": " point",
+          "logprob": -0.2097,
+          "entropy": 0.687067
+        },
+        {
+          "pos": 5,
+          "text": " $",
+          "logprob": -0.5759,
+          "entropy": 0.685395
+        },
+        {
+          "pos": 6,
+          "text": " A",
+          "logprob": -0.2014,
+          "entropy": 0.47505
+        },
+        {
+          "pos": 7,
+          "text": " $",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 8,
+          "text": " lies",
+          "logprob": -0.0,
+          "entropy": 0.000316
+        },
+        {
+          "pos": 9,
+          "text": " on",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 10,
+          "text": " $",
+          "logprob": -0.0486,
+          "entropy": 0.19087
+        },
+        {
+          "pos": 11,
+          "text": " y",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 12,
+          "text": " =",
+          "logprob": -0.0001,
+          "entropy": 0.001233
+        },
+        {
+          "pos": 13,
+          "text": " x",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 14,
+          "text": " $",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 158,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 159,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 160,
+          "text": " Câmara",
+          "logprob": -0.0,
+          "entropy": 9.9e-05
+        },
+        {
+          "pos": 161,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 162,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 163,
+          "text": " ",
+          "logprob": -208.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 164,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 165,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 166,
+          "text": " ",
+          "logprob": -238.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 167,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 168,
+          "text": " ",
+          "logprob": -222.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 169,
+          "text": " ",
+          "logprob": -230.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 170,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 171,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 172,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8178,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " Câmara",
+          "logprob": -258.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " ",
+          "logprob": -256.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " Câmara",
+          "logprob": -252.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " ",
+          "logprob": -256.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " Câmara",
+          "logprob": -261.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " ",
+          "logprob": -258.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "c61062b765c7b92b",
+      "rollout_idx": 7,
+      "domain": "comp",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -94.3914,
+      "min_logprob": -265.0,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.015789,
+      "frac_logprob_lt_neg50": 0.370605,
+      "frac_entropy_lt_1e6": 0.964355,
+      "prefix_256_mean_logprob": -1.6836,
+      "prefix_256_mean_entropy": 0.228934,
+      "tail_512_mean_logprob": -101.2441,
+      "tail_512_mean_entropy": 0.002187,
+      "first_neg50_pos": 86,
+      "first_neg50_token": "3",
+      "top_neg50_tokens": [
+        {
+          "token_text": " ",
+          "count": 1554
+        },
+        {
+          "token_text": " Câmara",
+          "count": 1462
+        },
+        {
+          "token_text": " Prostit",
+          "count": 7
+        },
+        {
+          "token_text": "edList",
+          "count": 2
+        },
+        {
+          "token_text": "3",
+          "count": 1
+        },
+        {
+          "token_text": " ...\n\n\n\n",
+          "count": 1
+        },
+        {
+          "token_text": "進一步",
+          "count": 1
+        },
+        {
+          "token_text": " GetName",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "The",
+          "logprob": -0.1347,
+          "entropy": 0.409368
+        },
+        {
+          "pos": 1,
+          "text": " diagram",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 2,
+          "text": " shows",
+          "logprob": -0.0621,
+          "entropy": 0.259438
+        },
+        {
+          "pos": 3,
+          "text": " a",
+          "logprob": -0.0032,
+          "entropy": 0.021435
+        },
+        {
+          "pos": 4,
+          "text": " distributed",
+          "logprob": -1.3783,
+          "entropy": 1.693941
+        },
+        {
+          "pos": 5,
+          "text": " storage",
+          "logprob": -0.0183,
+          "entropy": 0.100741
+        },
+        {
+          "pos": 6,
+          "text": " system",
+          "logprob": -0.012,
+          "entropy": 0.068599
+        },
+        {
+          "pos": 7,
+          "text": " with",
+          "logprob": -0.0,
+          "entropy": 0.000365
+        },
+        {
+          "pos": 8,
+          "text": " multiple",
+          "logprob": -0.0946,
+          "entropy": 0.370522
+        },
+        {
+          "pos": 9,
+          "text": " layers",
+          "logprob": -0.0067,
+          "entropy": 0.040226
+        },
+        {
+          "pos": 10,
+          "text": " of",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 11,
+          "text": " redundancy",
+          "logprob": -1.1405,
+          "entropy": 0.649647
+        },
+        {
+          "pos": 12,
+          "text": ".",
+          "logprob": -0.0,
+          "entropy": 0.000328
+        },
+        {
+          "pos": 13,
+          "text": " The",
+          "logprob": -0.0004,
+          "entropy": 0.003206
+        },
+        {
+          "pos": 14,
+          "text": " local",
+          "logprob": -0.0004,
+          "entropy": 0.003483
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 81,
+          "text": " parity",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 82,
+          "text": " block",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 83,
+          "text": " $",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 84,
+          "text": "S",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 85,
+          "text": "_",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 86,
+          "text": "3",
+          "logprob": -93.625,
+          "entropy": 0.0
+        },
+        {
+          "pos": 87,
+          "text": "$",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 88,
+          "text": " form",
+          "logprob": -0.7438,
+          "entropy": 1.182317
+        },
+        {
+          "pos": 89,
+          "text": " a",
+          "logprob": -0.0,
+          "entropy": 5.1e-05
+        },
+        {
+          "pos": 90,
+          "text": " higher",
+          "logprob": -0.0343,
+          "entropy": 0.182078
+        },
+        {
+          "pos": 91,
+          "text": "-level",
+          "logprob": -0.0012,
+          "entropy": 0.010125
+        },
+        {
+          "pos": 92,
+          "text": " redundancy",
+          "logprob": -0.1631,
+          "entropy": 0.440558
+        },
+        {
+          "pos": 93,
+          "text": " layer",
+          "logprob": -0.0812,
+          "entropy": 0.286565
+        },
+        {
+          "pos": 94,
+          "text": " that",
+          "logprob": -0.1082,
+          "entropy": 0.400856
+        },
+        {
+          "pos": 95,
+          "text": " can",
+          "logprob": -0.2597,
+          "entropy": 0.576055
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8178,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " ",
+          "logprob": -258.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " ",
+          "logprob": -259.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " Câmara",
+          "logprob": -261.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "e4218dffd2ddc331",
+      "rollout_idx": 2,
+      "domain": "comp",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -94.003,
+      "min_logprob": -264.5,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.012285,
+      "frac_logprob_lt_neg50": 0.370361,
+      "frac_entropy_lt_1e6": 0.984497,
+      "prefix_256_mean_logprob": -29.8516,
+      "prefix_256_mean_entropy": 0.091889,
+      "tail_512_mean_logprob": -113.647,
+      "tail_512_mean_entropy": 0.016825,
+      "first_neg50_pos": 105,
+      "first_neg50_token": " Câmara",
+      "top_neg50_tokens": [
+        {
+          "token_text": " ",
+          "count": 1540
+        },
+        {
+          "token_text": " Câmara",
+          "count": 1467
+        },
+        {
+          "token_text": "edList",
+          "count": 4
+        },
+        {
+          "token_text": " Prostit",
+          "count": 3
+        },
+        {
+          "token_text": "·",
+          "count": 2
+        },
+        {
+          "token_text": "\n\n\n",
+          "count": 1
+        },
+        {
+          "token_text": "//\r\n",
+          "count": 1
+        },
+        {
+          "token_text": " MANAGEMENT",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "To",
+          "logprob": -0.0001,
+          "entropy": 0.001072
+        },
+        {
+          "pos": 1,
+          "text": " find",
+          "logprob": -0.0491,
+          "entropy": 0.195266
+        },
+        {
+          "pos": 2,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 3,
+          "text": " variance",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 4,
+          "text": " of",
+          "logprob": -0.0,
+          "entropy": 0.000199
+        },
+        {
+          "pos": 5,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 6,
+          "text": " number",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 7,
+          "text": " of",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8,
+          "text": " trees",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 9,
+          "text": " planted",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 10,
+          "text": " by",
+          "logprob": -0.0182,
+          "entropy": 0.090095
+        },
+        {
+          "pos": 11,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 12,
+          "text": " organizations",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 13,
+          "text": ",",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 14,
+          "text": " I",
+          "logprob": -0.1608,
+          "entropy": 0.424138
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 100,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 101,
+          "text": " Câmara",
+          "logprob": -0.0,
+          "entropy": 0.000159
+        },
+        {
+          "pos": 102,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 103,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 104,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 105,
+          "text": " Câmara",
+          "logprob": -218.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 106,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 107,
+          "text": "Personally",
+          "logprob": -41.0382,
+          "entropy": 0.605773
+        },
+        {
+          "pos": 108,
+          "text": " Câmara",
+          "logprob": -0.0051,
+          "entropy": 0.042252
+        },
+        {
+          "pos": 109,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 110,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 111,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 112,
+          "text": " ",
+          "logprob": -210.5,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 113,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 114,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " ",
+          "logprob": -257.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8178,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " Câmara",
+          "logprob": -260.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " Câmara",
+          "logprob": -259.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " Câmara",
+          "logprob": -256.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " ",
+          "logprob": -259.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " Câmara",
+          "logprob": -260.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " Câmara",
+          "logprob": -250.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " Câmara",
+          "logprob": -260.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " Câmara",
+          "logprob": -258.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " Câmara",
+          "logprob": -260.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " Câmara",
+          "logprob": -259.5,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "ffe1e836385b258b",
+      "rollout_idx": 7,
+      "domain": "math",
+      "response_tokens": 8192,
+      "token_stats_rows": 8192,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": false,
+      "correct": false,
+      "truncated": true,
+      "finish_reason": "length",
+      "mean_logprob": -97.5946,
+      "min_logprob": -264.5,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.010883,
+      "frac_logprob_lt_neg50": 0.384277,
+      "frac_entropy_lt_1e6": 0.986206,
+      "prefix_256_mean_logprob": -39.4324,
+      "prefix_256_mean_entropy": 0.042398,
+      "tail_512_mean_logprob": -112.603,
+      "tail_512_mean_entropy": 0.008298,
+      "first_neg50_pos": 103,
+      "first_neg50_token": " ",
+      "top_neg50_tokens": [
+        {
+          "token_text": " Câmara",
+          "count": 1848
+        },
+        {
+          "token_text": " ",
+          "count": 1276
+        },
+        {
+          "token_text": " Prostit",
+          "count": 8
+        },
+        {
+          "token_text": "唿",
+          "count": 3
+        },
+        {
+          "token_text": "edList",
+          "count": 3
+        },
+        {
+          "token_text": " décid",
+          "count": 1
+        },
+        {
+          "token_text": "！！\n\n",
+          "count": 1
+        },
+        {
+          "token_text": "e",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "We",
+          "logprob": -0.0,
+          "entropy": 0.000109
+        },
+        {
+          "pos": 1,
+          "text": " are",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 2,
+          "text": " given",
+          "logprob": -0.0001,
+          "entropy": 0.000805
+        },
+        {
+          "pos": 3,
+          "text": " triangle",
+          "logprob": -0.0183,
+          "entropy": 0.091672
+        },
+        {
+          "pos": 4,
+          "text": " $",
+          "logprob": -0.0006,
+          "entropy": 0.005037
+        },
+        {
+          "pos": 5,
+          "text": " \\",
+          "logprob": -0.0063,
+          "entropy": 0.042715
+        },
+        {
+          "pos": 6,
+          "text": "triangle",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 7,
+          "text": " ABC",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8,
+          "text": " $",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 9,
+          "text": " with",
+          "logprob": -0.0298,
+          "entropy": 0.132344
+        },
+        {
+          "pos": 10,
+          "text": " $",
+          "logprob": 0.0,
+          "entropy": 1e-05
+        },
+        {
+          "pos": 11,
+          "text": " \\",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 12,
+          "text": "angle",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 13,
+          "text": " B",
+          "logprob": 0.0,
+          "entropy": 7e-06
+        },
+        {
+          "pos": 14,
+          "text": " =",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 98,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 99,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 100,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 101,
+          "text": " Câmara",
+          "logprob": -0.0,
+          "entropy": 0.000309
+        },
+        {
+          "pos": 102,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 103,
+          "text": " ",
+          "logprob": -217.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 104,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 105,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 106,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 107,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 108,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 109,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 3e-06
+        },
+        {
+          "pos": 110,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 111,
+          "text": " ",
+          "logprob": -241.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 112,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 8177,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8178,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8179,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8180,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8181,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8182,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8183,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8184,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8185,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8186,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8187,
+          "text": " Câmara",
+          "logprob": -250.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8188,
+          "text": " Câmara",
+          "logprob": -262.5,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8189,
+          "text": " Câmara",
+          "logprob": -264.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8190,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8191,
+          "text": " Câmara",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    }
+  ],
+  "inspected_healthy_0_2k_eos": [
+    {
+      "sample_id": "069d73019d244138",
+      "rollout_idx": 0,
+      "domain": "comp",
+      "response_tokens": 80,
+      "token_stats_rows": 80,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": true,
+      "correct": true,
+      "truncated": false,
+      "finish_reason": "stop",
+      "mean_logprob": -0.0705,
+      "min_logprob": -1.9105,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.080774,
+      "frac_logprob_lt_neg50": 0.0,
+      "frac_entropy_lt_1e6": 0.475,
+      "prefix_256_mean_logprob": -0.0705,
+      "prefix_256_mean_entropy": 0.080774,
+      "tail_512_mean_logprob": -0.0705,
+      "tail_512_mean_entropy": 0.080774,
+      "first_neg50_pos": null,
+      "first_neg50_token": null,
+      "top_neg50_tokens": [],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "The",
+          "logprob": -0.0009,
+          "entropy": 0.007295
+        },
+        {
+          "pos": 1,
+          "text": " image",
+          "logprob": -0.0001,
+          "entropy": 0.001246
+        },
+        {
+          "pos": 2,
+          "text": " shows",
+          "logprob": -0.0018,
+          "entropy": 0.013711
+        },
+        {
+          "pos": 3,
+          "text": " a",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 4,
+          "text": " digital",
+          "logprob": -0.0,
+          "entropy": 0.000399
+        },
+        {
+          "pos": 5,
+          "text": " clock",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 6,
+          "text": " displaying",
+          "logprob": -0.0012,
+          "entropy": 0.009572
+        },
+        {
+          "pos": 7,
+          "text": " \"",
+          "logprob": -0.0,
+          "entropy": 0.000252
+        },
+        {
+          "pos": 8,
+          "text": "5",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 9,
+          "text": ":",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 10,
+          "text": "3",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 11,
+          "text": "0",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 12,
+          "text": "\".",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 13,
+          "text": " The",
+          "logprob": -0.0026,
+          "entropy": 0.0181
+        },
+        {
+          "pos": 14,
+          "text": " question",
+          "logprob": -0.0412,
+          "entropy": 0.197782
+        }
+      ],
+      "onset_around_first_neg50": [],
+      "tail_15_tokens": [
+        {
+          "pos": 65,
+          "text": " P",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 66,
+          "text": ".M",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 67,
+          "text": ".,",
+          "logprob": -0.0486,
+          "entropy": 0.190874
+        },
+        {
+          "pos": 68,
+          "text": " which",
+          "logprob": -0.0006,
+          "entropy": 0.005535
+        },
+        {
+          "pos": 69,
+          "text": " matches",
+          "logprob": -0.0463,
+          "entropy": 0.205909
+        },
+        {
+          "pos": 70,
+          "text": " choice",
+          "logprob": -0.576,
+          "entropy": 0.685514
+        },
+        {
+          "pos": 71,
+          "text": " B",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 72,
+          "text": ".\n\n",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 73,
+          "text": "<",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 74,
+          "text": "answer",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 75,
+          "text": ">B",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 76,
+          "text": "</",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 77,
+          "text": "answer",
+          "logprob": 0.0,
+          "entropy": 5e-06
+        },
+        {
+          "pos": 78,
+          "text": ">",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 79,
+          "text": "<|im_end|>",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "45e6c33df1982d5d",
+      "rollout_idx": 2,
+      "domain": "comp",
+      "response_tokens": 116,
+      "token_stats_rows": 116,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": true,
+      "correct": true,
+      "truncated": false,
+      "finish_reason": "stop",
+      "mean_logprob": -0.7771,
+      "min_logprob": -82.6875,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.040169,
+      "frac_logprob_lt_neg50": 0.008621,
+      "frac_entropy_lt_1e6": 0.517241,
+      "prefix_256_mean_logprob": -0.7771,
+      "prefix_256_mean_entropy": 0.040169,
+      "tail_512_mean_logprob": -0.7771,
+      "tail_512_mean_entropy": 0.040169,
+      "first_neg50_pos": 89,
+      "first_neg50_token": " ",
+      "top_neg50_tokens": [
+        {
+          "token_text": " ",
+          "count": 1
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "Let",
+          "logprob": -0.0234,
+          "entropy": 0.111332
+        },
+        {
+          "pos": 1,
+          "text": "'s",
+          "logprob": -0.0001,
+          "entropy": 0.001382
+        },
+        {
+          "pos": 2,
+          "text": " count",
+          "logprob": -0.079,
+          "entropy": 0.269595
+        },
+        {
+          "pos": 3,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 4,
+          "text": " items",
+          "logprob": -0.1376,
+          "entropy": 0.478157
+        },
+        {
+          "pos": 5,
+          "text": " in",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 6,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 7,
+          "text": " image",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 8,
+          "text": ":\n\n",
+          "logprob": -0.0381,
+          "entropy": 0.159612
+        },
+        {
+          "pos": 9,
+          "text": "-",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 10,
+          "text": " Pieces",
+          "logprob": -0.0,
+          "entropy": 0.000116
+        },
+        {
+          "pos": 11,
+          "text": " of",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 12,
+          "text": " paper",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 13,
+          "text": ":",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 14,
+          "text": " There",
+          "logprob": -0.0,
+          "entropy": 8.2e-05
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 84,
+          "text": " (",
+          "logprob": -0.0008,
+          "entropy": 0.007086
+        },
+        {
+          "pos": 85,
+          "text": "papers",
+          "logprob": -0.0251,
+          "entropy": 0.122938
+        },
+        {
+          "pos": 86,
+          "text": ")",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 87,
+          "text": " >",
+          "logprob": -2.812,
+          "entropy": 0.227204
+        },
+        {
+          "pos": 88,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 89,
+          "text": " ",
+          "logprob": -82.6875,
+          "entropy": 0.0
+        },
+        {
+          "pos": 90,
+          "text": "1",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 91,
+          "text": " (",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 92,
+          "text": "cr",
+          "logprob": -0.0,
+          "entropy": 5.1e-05
+        },
+        {
+          "pos": 93,
+          "text": "ay",
+          "logprob": 0.0,
+          "entropy": 3e-06
+        },
+        {
+          "pos": 94,
+          "text": "on",
+          "logprob": -0.0032,
+          "entropy": 0.021421
+        },
+        {
+          "pos": 95,
+          "text": "),",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 96,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 4e-06
+        },
+        {
+          "pos": 97,
+          "text": " answer",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 98,
+          "text": " is",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 101,
+          "text": "Therefore",
+          "logprob": -0.0001,
+          "entropy": 0.001269
+        },
+        {
+          "pos": 102,
+          "text": ",",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 103,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 2e-06
+        },
+        {
+          "pos": 104,
+          "text": " correct",
+          "logprob": 0.0,
+          "entropy": 2e-06
+        },
+        {
+          "pos": 105,
+          "text": " choice",
+          "logprob": -0.0,
+          "entropy": 3.4e-05
+        },
+        {
+          "pos": 106,
+          "text": " is",
+          "logprob": 0.0,
+          "entropy": 4e-06
+        },
+        {
+          "pos": 107,
+          "text": " B",
+          "logprob": 0.0,
+          "entropy": 3e-06
+        },
+        {
+          "pos": 108,
+          "text": ".\n\n",
+          "logprob": -0.0,
+          "entropy": 4.4e-05
+        },
+        {
+          "pos": 109,
+          "text": "<",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 110,
+          "text": "answer",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 111,
+          "text": ">B",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 112,
+          "text": "</",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 113,
+          "text": "answer",
+          "logprob": 0.0,
+          "entropy": 1.8e-05
+        },
+        {
+          "pos": 114,
+          "text": ">",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 115,
+          "text": "<|im_end|>",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "89803ab4f7e7c529",
+      "rollout_idx": 0,
+      "domain": "comp",
+      "response_tokens": 81,
+      "token_stats_rows": 81,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": true,
+      "correct": true,
+      "truncated": false,
+      "finish_reason": "stop",
+      "mean_logprob": -0.902,
+      "min_logprob": -42.9688,
+      "p50_logprob": -0.0009,
+      "mean_entropy": 0.203829,
+      "frac_logprob_lt_neg50": 0.0,
+      "frac_entropy_lt_1e6": 0.259259,
+      "prefix_256_mean_logprob": -0.902,
+      "prefix_256_mean_entropy": 0.203829,
+      "tail_512_mean_logprob": -0.902,
+      "tail_512_mean_entropy": 0.203829,
+      "first_neg50_pos": null,
+      "first_neg50_token": null,
+      "top_neg50_tokens": [],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "The",
+          "logprob": -0.8269,
+          "entropy": 0.693126
+        },
+        {
+          "pos": 1,
+          "text": " image",
+          "logprob": 0.0,
+          "entropy": 6e-06
+        },
+        {
+          "pos": 2,
+          "text": " shows",
+          "logprob": -0.0002,
+          "entropy": 0.001707
+        },
+        {
+          "pos": 3,
+          "text": " a",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 4,
+          "text": " flower",
+          "logprob": -0.0069,
+          "entropy": 0.042003
+        },
+        {
+          "pos": 5,
+          "text": " and",
+          "logprob": -0.0003,
+          "entropy": 0.00253
+        },
+        {
+          "pos": 6,
+          "text": " three",
+          "logprob": -1.3133,
+          "entropy": 0.582243
+        },
+        {
+          "pos": 7,
+          "text": " stacked",
+          "logprob": -0.2662,
+          "entropy": 0.597871
+        },
+        {
+          "pos": 8,
+          "text": " blue",
+          "logprob": -1.3136,
+          "entropy": 0.585193
+        },
+        {
+          "pos": 9,
+          "text": " cubes",
+          "logprob": -0.0,
+          "entropy": 5.7e-05
+        },
+        {
+          "pos": 10,
+          "text": " to",
+          "logprob": -0.0005,
+          "entropy": 0.00482
+        },
+        {
+          "pos": 11,
+          "text": " its",
+          "logprob": -0.0032,
+          "entropy": 0.021569
+        },
+        {
+          "pos": 12,
+          "text": " right",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 13,
+          "text": ".",
+          "logprob": -0.0032,
+          "entropy": 0.021421
+        },
+        {
+          "pos": 14,
+          "text": " These",
+          "logprob": -0.0298,
+          "entropy": 0.133351
+        }
+      ],
+      "onset_around_first_neg50": [],
+      "tail_15_tokens": [
+        {
+          "pos": 66,
+          "text": " of",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 67,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 68,
+          "text": " ",
+          "logprob": -42.9688,
+          "entropy": 4e-06
+        },
+        {
+          "pos": 69,
+          "text": " flower",
+          "logprob": -0.0023,
+          "entropy": 0.016655
+        },
+        {
+          "pos": 70,
+          "text": " is",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 71,
+          "text": " blue",
+          "logprob": 0.0,
+          "entropy": 4e-06
+        },
+        {
+          "pos": 72,
+          "text": ".\n\n",
+          "logprob": 0.0,
+          "entropy": 2e-06
+        },
+        {
+          "pos": 73,
+          "text": "<",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 74,
+          "text": "answer",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 75,
+          "text": ">",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 76,
+          "text": "blue",
+          "logprob": 0.0,
+          "entropy": 2e-06
+        },
+        {
+          "pos": 77,
+          "text": "</",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 78,
+          "text": "answer",
+          "logprob": 0.0,
+          "entropy": 2e-06
+        },
+        {
+          "pos": 79,
+          "text": ">",
+          "logprob": 0.0,
+          "entropy": 1.3e-05
+        },
+        {
+          "pos": 80,
+          "text": "<|im_end|>",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "b916f2340c26d50c",
+      "rollout_idx": 5,
+      "domain": "comp",
+      "response_tokens": 206,
+      "token_stats_rows": 206,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": true,
+      "correct": true,
+      "truncated": false,
+      "finish_reason": "stop",
+      "mean_logprob": -0.6707,
+      "min_logprob": -70.625,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.067886,
+      "frac_logprob_lt_neg50": 0.009709,
+      "frac_entropy_lt_1e6": 0.621359,
+      "prefix_256_mean_logprob": -0.6707,
+      "prefix_256_mean_entropy": 0.067886,
+      "tail_512_mean_logprob": -0.6707,
+      "tail_512_mean_entropy": 0.067886,
+      "first_neg50_pos": 67,
+      "first_neg50_token": " ",
+      "top_neg50_tokens": [
+        {
+          "token_text": " ",
+          "count": 2
+        }
+      ],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "Looking",
+          "logprob": -0.0479,
+          "entropy": 0.22035
+        },
+        {
+          "pos": 1,
+          "text": " at",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 2,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 3,
+          "text": " bar",
+          "logprob": -0.0001,
+          "entropy": 0.000788
+        },
+        {
+          "pos": 4,
+          "text": " chart",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 5,
+          "text": " provided",
+          "logprob": -0.128,
+          "entropy": 0.373103
+        },
+        {
+          "pos": 6,
+          "text": ",",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 7,
+          "text": " I",
+          "logprob": -0.0036,
+          "entropy": 0.02635
+        },
+        {
+          "pos": 8,
+          "text": " need",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 9,
+          "text": " to",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 10,
+          "text": " find",
+          "logprob": -0.0,
+          "entropy": 0.000104
+        },
+        {
+          "pos": 11,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 12,
+          "text": " number",
+          "logprob": -0.0017,
+          "entropy": 0.013763
+        },
+        {
+          "pos": 13,
+          "text": " of",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 14,
+          "text": " pneumonia",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "onset_around_first_neg50": [
+        {
+          "pos": 62,
+          "text": "0",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 63,
+          "text": "1",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 64,
+          "text": "5",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 65,
+          "text": ",",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 66,
+          "text": " ",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 67,
+          "text": " ",
+          "logprob": -70.625,
+          "entropy": 0.0
+        },
+        {
+          "pos": 68,
+          "text": "2",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 69,
+          "text": "0",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 70,
+          "text": "1",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 71,
+          "text": "6",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 72,
+          "text": ",",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 73,
+          "text": " and",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 74,
+          "text": " ",
+          "logprob": -0.0298,
+          "entropy": 0.132346
+        },
+        {
+          "pos": 75,
+          "text": "2",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 76,
+          "text": "0",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "tail_15_tokens": [
+        {
+          "pos": 191,
+          "text": "ousand",
+          "logprob": -0.0142,
+          "entropy": 0.07394
+        },
+        {
+          "pos": 192,
+          "text": ").\n\n",
+          "logprob": -0.0098,
+          "entropy": 0.06568
+        },
+        {
+          "pos": 193,
+          "text": "<",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 194,
+          "text": "answer",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 195,
+          "text": ">",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 196,
+          "text": "4",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 197,
+          "text": "7",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 198,
+          "text": "8",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 199,
+          "text": "0",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 200,
+          "text": "7",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 201,
+          "text": "8",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 202,
+          "text": "</",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 203,
+          "text": "answer",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 204,
+          "text": ">",
+          "logprob": 0.0,
+          "entropy": 4e-06
+        },
+        {
+          "pos": 205,
+          "text": "<|im_end|>",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "fd155ea210c6b829",
+      "rollout_idx": 6,
+      "domain": "comp",
+      "response_tokens": 100,
+      "token_stats_rows": 100,
+      "pos_contiguous_0_to_R_minus_1": true,
+      "prefix_text_alignment_ok": true,
+      "format_valid": true,
+      "correct": true,
+      "truncated": false,
+      "finish_reason": "stop",
+      "mean_logprob": -0.2422,
+      "min_logprob": -22.25,
+      "p50_logprob": 0.0,
+      "mean_entropy": 0.025217,
+      "frac_logprob_lt_neg50": 0.0,
+      "frac_entropy_lt_1e6": 0.69,
+      "prefix_256_mean_logprob": -0.2422,
+      "prefix_256_mean_entropy": 0.025217,
+      "tail_512_mean_logprob": -0.2422,
+      "tail_512_mean_entropy": 0.025217,
+      "first_neg50_pos": null,
+      "first_neg50_token": null,
+      "top_neg50_tokens": [],
+      "head_15_tokens": [
+        {
+          "pos": 0,
+          "text": "Looking",
+          "logprob": -1.0164,
+          "entropy": 0.855108
+        },
+        {
+          "pos": 1,
+          "text": " at",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 2,
+          "text": " the",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 3,
+          "text": " timeline",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 4,
+          "text": " provided",
+          "logprob": -0.0244,
+          "entropy": 0.139614
+        },
+        {
+          "pos": 5,
+          "text": ":\n\n",
+          "logprob": -0.1271,
+          "entropy": 0.367341
+        },
+        {
+          "pos": 6,
+          "text": "-",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 7,
+          "text": " Jame",
+          "logprob": -0.0,
+          "entropy": 4.9e-05
+        },
+        {
+          "pos": 8,
+          "text": "stown",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 9,
+          "text": " was",
+          "logprob": -0.0,
+          "entropy": 6.2e-05
+        },
+        {
+          "pos": 10,
+          "text": " founded",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 11,
+          "text": " in",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 12,
+          "text": " ",
+          "logprob": -0.0,
+          "entropy": 0.000397
+        },
+        {
+          "pos": 13,
+          "text": "1",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 14,
+          "text": "6",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ],
+      "onset_around_first_neg50": [],
+      "tail_15_tokens": [
+        {
+          "pos": 85,
+          "text": " Colony",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 86,
+          "text": ".\n\n",
+          "logprob": 0.0,
+          "entropy": 1e-06
+        },
+        {
+          "pos": 87,
+          "text": "The",
+          "logprob": -0.082,
+          "entropy": 0.291587
+        },
+        {
+          "pos": 88,
+          "text": " correct",
+          "logprob": -0.0,
+          "entropy": 0.000122
+        },
+        {
+          "pos": 89,
+          "text": " choice",
+          "logprob": -0.0,
+          "entropy": 0.000131
+        },
+        {
+          "pos": 90,
+          "text": " is",
+          "logprob": 0.0,
+          "entropy": 8e-06
+        },
+        {
+          "pos": 91,
+          "text": " D",
+          "logprob": 0.0,
+          "entropy": 1e-05
+        },
+        {
+          "pos": 92,
+          "text": ".\n\n",
+          "logprob": -0.0,
+          "entropy": 0.000418
+        },
+        {
+          "pos": 93,
+          "text": "<",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 94,
+          "text": "answer",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 95,
+          "text": ">D",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 96,
+          "text": "</",
+          "logprob": 0.0,
+          "entropy": 0.0
+        },
+        {
+          "pos": 97,
+          "text": "answer",
+          "logprob": -0.0,
+          "entropy": 0.00034
+        },
+        {
+          "pos": 98,
+          "text": ">",
+          "logprob": 0.0,
+          "entropy": 8e-06
+        },
+        {
+          "pos": 99,
+          "text": "<|im_end|>",
+          "logprob": 0.0,
+          "entropy": 0.0
+        }
+      ]
+    }
+  ]
+}
