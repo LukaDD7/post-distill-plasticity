@@ -15,8 +15,10 @@ PYTHON_BIN="${PDP_PYTHON:-$LAB_ROOT/envs/va-opd-qwen35-v090-cu132-r595-v1/bin/py
 CUDA_HOME_DIR="${CUDA_HOME:-$LAB_ROOT/envs/cuda132-toolchain}"
 MODE="rollout_and_entropy"
 CHECKPOINT_ID="t4_mopd_step351"
+CHECKPOINT_PATH=""
 BASE_CHECKPOINT_ID="qwen3_vl_8b_base"
 BASE_MEAN_ENTROPY=""
+ALLOW_PG_SKIP_ON_COLLAPSE=0
 DATASET_PATH="/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/data"
 OUT_DIR="$REPO_ROOT/artifacts/m1/$CHECKPOINT_ID"
 ROLLOUTS_IN=""
@@ -36,8 +38,10 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --mode) MODE="$2"; shift 2 ;;
         --checkpoint-id) CHECKPOINT_ID="$2"; shift 2 ;;
+        --checkpoint-path) CHECKPOINT_PATH="$2"; shift 2 ;;
         --base-checkpoint-id) BASE_CHECKPOINT_ID="$2"; shift 2 ;;
         --base-mean-entropy) BASE_MEAN_ENTROPY="$2"; shift 2 ;;
+        --allow-pg-skip-on-collapse) ALLOW_PG_SKIP_ON_COLLAPSE=1; shift 1 ;;
         --dataset) DATASET_PATH="$2"; shift 2 ;;
         --out-dir) OUT_DIR="$2"; shift 2 ;;
         --rollouts-in) ROLLOUTS_IN="$2"; shift 2 ;;
@@ -117,12 +121,17 @@ run_sharded_job1() {
             echo "[M1] Shard $i already exists ($s_out), reusing."
             continue
         fi
+        local ckpt_path_args=()
+        if [[ -n "$CHECKPOINT_PATH" ]]; then
+            ckpt_path_args+=(--checkpoint-path "$CHECKPOINT_PATH")
+        fi
         CUDA_VISIBLE_DEVICES="$i" \
         VLLM_CACHE_ROOT="$s_cache/vllm" \
         TRITON_CACHE_DIR="$s_cache/triton" \
         TORCHINDUCTOR_CACHE_DIR="$s_cache/inductor" \
         "$PYTHON_BIN" mcp_jobs/job1_rollout_passk.py \
             --checkpoint-id "$CHECKPOINT_ID" \
+            "${ckpt_path_args[@]}" \
             --dataset "$DATASET_PATH" \
             --out "$s_out" \
             --n "$N_ROLLOUTS" \
@@ -182,8 +191,13 @@ run_sharded_job2() {
             echo "[M1] Token stats shard $i already exists ($s_out), reusing."
             continue
         fi
+        local ckpt_path_args=()
+        if [[ -n "$CHECKPOINT_PATH" ]]; then
+            ckpt_path_args+=(--checkpoint-path "$CHECKPOINT_PATH")
+        fi
         CUDA_VISIBLE_DEVICES="$i" "$PYTHON_BIN" mcp_jobs/job2_logprob_entropy.py \
             --checkpoint-id "$CHECKPOINT_ID" \
+            "${ckpt_path_args[@]}" \
             --dataset "$DATASET_PATH" \
             --rollouts "$rollouts_pq" \
             --out "$s_out" \
@@ -290,8 +304,16 @@ case "$MODE" in
             exit 2
         fi
         GRAD_JSON="$OUT_DIR/grad_stats_${CHECKPOINT_ID}.json"
+        GRAD_EXTRA_ARGS=()
+        if [[ -n "$CHECKPOINT_PATH" ]]; then
+            GRAD_EXTRA_ARGS+=(--checkpoint-path "$CHECKPOINT_PATH")
+        fi
+        if [[ "$ALLOW_PG_SKIP_ON_COLLAPSE" -eq 1 ]]; then
+            GRAD_EXTRA_ARGS+=(--allow-pg-skip-on-collapse)
+        fi
         CUDA_VISIBLE_DEVICES=0 "$PYTHON_BIN" mcp_jobs/job4_grad_geometry.py \
             --checkpoint-id "$CHECKPOINT_ID" \
+            "${GRAD_EXTRA_ARGS[@]}" \
             --dataset "$DATASET_PATH" \
             --rollouts "$ROLLOUTS_IN" \
             --out "$GRAD_JSON" \

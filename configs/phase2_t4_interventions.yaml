@@ -1,0 +1,165 @@
+# Frozen Phase-2 Causal Interventions on T4 DAPO (8xH200)
+# Baseline source of truth:
+#   /inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/
+#   t4-targeted-rl-20261218/run-public-20261220-rolling/dapo/full/{launch.json,resolved.yaml}
+
+metadata:
+  protocol_version: "phase2_v1_20261226"
+  dispatch_doc: "docs/reviews/phase2_dispatch_20261226.md"
+  baseline_run_dir: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/run-public-20261220-rolling/dapo/full"
+  phase2_output_root: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/phase2-t4-interventions-20261226"
+  t4_data_dir: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/data"
+  t4_recipe_yaml: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/HW-SFT-RL-Eval-t4-targeted-rl/configs/training/t4_targeted_rl.yaml"
+  t4_reward_py: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/projects/HW-SFT-RL-Eval-t4-targeted-rl/src/dual_track_opd/training/t4_reward.py"
+  t4_reward_fn: "compute_score"
+  manifest_sha256: "6a466a743b2643aa4adfe60e702c738e09991276de78f8b62d10a9af9ecb90ea"
+  verifier_sha256: "2d6253a3cc39d25afcd7f7d82a6a0f4f98f821734f84cacbbbc7e7c41a05a9d6"
+
+checkpoints:
+  qwen3_vl_8b_base: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/models/Qwen3-VL-8B-Instruct"
+  t4_mopd_step351: "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/inputs/T4_ckpt"
+
+# Exact frozen hyperparameters shared across baseline T4 DAPO and all Phase-2 arms.
+# No arm may alter any key here unless explicitly declared in its single-variable `overrides`.
+frozen_baseline_dapo:
+  algorithm.adv_estimator: "grpo"
+  algorithm.norm_adv_by_std_in_grpo: true
+  algorithm.use_kl_in_reward: false
+  algorithm.filter_groups.enable: true
+  algorithm.filter_groups.metric: "acc"
+  algorithm.filter_groups.max_inflight_gen_batches: 1
+  data.train_max_samples: -1
+  data.val_max_samples: -1
+  data.train_batch_size: 64
+  data.max_prompt_length: 4096
+  data.max_response_length: 8192
+  data.filter_overlong_prompts: true
+  data.filter_overlong_prompts_workers: 8
+  data.truncation: "error"
+  data.shuffle: true
+  data.seed: 1
+  data.image_key: "images"
+  data.image_patch_size: 16
+  +data.mm_processor_kwargs.min_pixels: 262144
+  +data.mm_processor_kwargs.max_pixels: 1048576
+  actor_rollout_ref.model.use_remove_padding: true
+  actor_rollout_ref.model.enable_gradient_checkpointing: true
+  actor_rollout_ref.model.use_fused_kernels: false
+  actor_rollout_ref.actor.strategy: "fsdp2"
+  actor_rollout_ref.actor.use_dynamic_bsz: true
+  actor_rollout_ref.actor.ppo_max_token_len_per_gpu: 32768
+  actor_rollout_ref.actor.ppo_mini_batch_size: 64
+  actor_rollout_ref.actor.ppo_epochs: 1
+  actor_rollout_ref.actor.clip_ratio_low: 0.2
+  actor_rollout_ref.actor.clip_ratio_high: 0.28
+  actor_rollout_ref.actor.clip_ratio_c: 3.0
+  actor_rollout_ref.actor.loss_agg_mode: "token-mean"
+  actor_rollout_ref.actor.policy_loss.loss_mode: "vanilla"
+  actor_rollout_ref.actor.use_kl_loss: false
+  actor_rollout_ref.actor.kl_loss_coef: 0.001
+  actor_rollout_ref.actor.kl_loss_type: "low_var_kl"
+  actor_rollout_ref.actor.entropy_coeff: 0.0
+  actor_rollout_ref.actor.optim.lr: 1.0e-6
+  actor_rollout_ref.actor.optim.lr_warmup_steps: 10
+  actor_rollout_ref.actor.optim.lr_scheduler_type: "constant"
+  actor_rollout_ref.actor.optim.weight_decay: 0.01
+  actor_rollout_ref.actor.optim.clip_grad: 1.0
+  actor_rollout_ref.actor.use_torch_compile: false
+  actor_rollout_ref.actor.checkpoint.save_contents: ["model", "optimizer", "extra"]
+  actor_rollout_ref.rollout.name: "vllm"
+  actor_rollout_ref.rollout.tensor_model_parallel_size: 1
+  actor_rollout_ref.rollout.gpu_memory_utilization: 0.75
+  actor_rollout_ref.rollout.max_num_batched_tokens: 49152
+  actor_rollout_ref.rollout.n: 8
+  actor_rollout_ref.rollout.temperature: 1.0
+  actor_rollout_ref.rollout.top_p: 1.0
+  actor_rollout_ref.rollout.top_k: -1
+  actor_rollout_ref.rollout.seed: 1
+  actor_rollout_ref.rollout.val_kwargs.do_sample: false
+  actor_rollout_ref.rollout.val_kwargs.n: 1
+  actor_rollout_ref.rollout.log_prob_use_dynamic_bsz: true
+  actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu: 32768
+  trainer.use_v1: true
+  trainer.v1.trainer_mode: "sync"
+  trainer.nnodes: 1
+  trainer.n_gpus_per_node: 8
+  trainer.project_name: "pdp_phase2_t4_interventions"
+  trainer.logger: ["console"]
+  trainer.total_epochs: 16
+  trainer.total_training_steps: 300
+  trainer.save_freq: 50
+  trainer.max_actor_ckpt_to_keep: null
+  trainer.test_freq: 50
+  trainer.val_before_train: true
+  trainer.resume_mode: "auto"
+  trainer.rollout_data_dir: null
+
+retention_and_safety:
+  # Disable rolling deletion for these mandatory HF checkpoint steps.
+  retain_hf_steps: [100, 150, 200, 250, 300]
+  validation_steps: [0, 50, 100, 150, 200, 250, 300]
+  probe_steps: [100, 200, 300]
+  # Export huggingface_merged immediately at each retained step and prune only non-latest
+  # FSDP optimizer/model .pt shards to fit within GPFS quota while keeping all 5 HF exports.
+  prune_non_latest_fsdp_after_hf_export: true
+  prune_final_fsdp_after_completion: true
+  # Early stop ONLY if format_survival < 0.05 for two consecutive validation dumps (step >= 100).
+  early_stop_format_threshold: 0.05
+  early_stop_consecutive_vals: 2
+  early_stop_min_step: 100
+  eos_token_ids: [151645, 151643]
+
+# Strict priority order: P1 -> P2 -> P3 -> P4
+arms:
+  I2_base_dapo:
+    priority: "P1"
+    init_checkpoint_id: "qwen3_vl_8b_base"
+    description: "Exact baseline T4 DAPO recipe starting from Qwen3-VL-8B-Instruct (zero MOPD)."
+    causal_question: "Is Step-200 BPE collapse (ToolStripMenuItem/Camara) specifically caused by MOPD pre-conditioning, or does Base also collapse?"
+    interventions:
+      overlong_mask: false
+      tail_cov_gate: false
+      iso_temp_kl: false
+    overrides: {}
+
+  C0_overlong_mask:
+    priority: "P2"
+    init_checkpoint_id: "t4_mopd_step351"
+    description: "Exact baseline T4 DAPO + standard overlong truncation loss masking (loss_mask=0 on truncated rollouts)."
+    causal_question: "Engineering kill-switch control: does pure truncation masking stop non-truncated 4k_8k+_eos BPE collapse?"
+    interventions:
+      overlong_mask: true
+      tail_cov_gate: false
+      iso_temp_kl: false
+    overrides: {}
+
+  I3a_tail_cov_gate:
+    priority: "P3"
+    init_checkpoint_id: "t4_mopd_step351"
+    description: "C0 overlong mask + Top-0.1% Tail-Covariance Token Masking (loss_mask=0 on top q=0.001 tokens by |(log_pi - mean)(A - mean)| per batch)."
+    causal_question: "Primary mechanism test: does suppressing extreme tail-covariance outliers (kappa_0.001=78.5 / kappa_0.0005=116.1) prevent Step-100 fork collapse & Step-200 BPE attractor lock-in, unlocking val acc > 80.5%?"
+    interventions:
+      overlong_mask: true
+      tail_cov_gate: true
+      tail_cov_q: 0.001
+      iso_temp_kl: false
+    overrides:
+      actor_rollout_ref.actor.policy_loss.loss_mode: "tail_cov_gate"
+      actor_rollout_ref.actor.policy_loss.clip_cov_ratio: 0.001
+
+  I4_iso_temp_kl:
+    priority: "P4"
+    init_checkpoint_id: "t4_mopd_step351"
+    description: "C0 overlong mask + converged iso-entropy rollout T=0.814453125 + light reverse-KL anchor (beta_kl=0.01 to t4_mopd_step351)."
+    causal_question: "Basin/suffix stabilization test: does removing Step-0 suffix entropy inflation + anchoring basin curvature stop collapse without hurting peak accuracy?"
+    interventions:
+      overlong_mask: true
+      tail_cov_gate: false
+      iso_temp_kl: true
+      rollout_temperature: 0.814453125
+      beta_kl: 0.01
+    overrides:
+      actor_rollout_ref.rollout.temperature: 0.814453125
+      actor_rollout_ref.actor.use_kl_loss: true
+      actor_rollout_ref.actor.kl_loss_coef: 0.01
+      actor_rollout_ref.actor.kl_loss_type: "low_var_kl"
