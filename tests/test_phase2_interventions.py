@@ -237,3 +237,19 @@ def test_phase2_train_manifests_builder(tmp_path: Path) -> None:
         payload = json.loads(path.read_text(encoding="utf-8"))
         assert payload["gpu_count"] == 8
         assert f"--arm {arm_id}" in payload["command"]
+
+
+def test_phase2_summary_aggregator_includes_m1_baseline(tmp_path: Path) -> None:
+    from probes.summarize_phase2 import build_phase2_summary, render_phase2_summary_md
+
+    summary = build_phase2_summary(
+        results_root=tmp_path / "phase2_res",
+        m1_results_dir=REPO_ROOT / "results" / "m1",
+        output_root=tmp_path / "phase2_out",
+    )
+    assert summary["arms"][0]["arm_id"] == "baseline_t4_dapo"
+    assert summary["arms"][0]["val_summary"]["peak_step"] == 100
+    assert summary["arms"][0]["val_summary"]["peak_accuracy"] == pytest.approx(0.785)
+    md = render_phase2_summary_md(summary)
+    assert "baseline_t4_dapo" in md
+    assert "I2_base_dapo" in md
