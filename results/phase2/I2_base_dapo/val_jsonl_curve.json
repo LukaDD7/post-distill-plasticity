@@ -1,0 +1,474 @@
+{
+  "probe": "C_val_jsonl_curve",
+  "eval_mode": "greedy_val_jsonl",
+  "caveat": "Greedy veRL validation uses one response per prompt. Response lengths use the Base tokenizer on the saved decoded text. For these dumps, truncation is inferred at the 8192-token limit.",
+  "val_dir": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/phase2-t4-interventions-20261226/I2_base_dapo/validation",
+  "length_unit": "hf_tokenizer:/inspire/hdd/global_user/mengweicheng-240108120092/lzy/models/Qwen3-VL-8B-Instruct",
+  "max_new_tokens": 8192,
+  "steps_order": [
+    0,
+    50,
+    100,
+    150
+  ],
+  "trajectory": [
+    {
+      "step": 0,
+      "num_samples": 600,
+      "accuracy": 0.5983333333333334,
+      "format_survival": 0.845,
+      "truncation_rate": 0.14833333333333334,
+      "missing_answer_close_rate": 0.15166666666666667,
+      "eos_format_survival": 0.9921722113502935,
+      "mean_tokens": 2039.565,
+      "share_4k_8k+": 0.19,
+      "format_survival_4k_8k+": 0.19298245614035087,
+      "math_acc": 0.646875,
+      "comp_acc": 0.5428571428571428,
+      "math_format": 0.825,
+      "comp_format": 0.8678571428571429
+    },
+    {
+      "step": 50,
+      "num_samples": 600,
+      "accuracy": 0.7033333333333334,
+      "format_survival": 0.8383333333333334,
+      "truncation_rate": 0.16,
+      "missing_answer_close_rate": 0.15833333333333333,
+      "eos_format_survival": 0.998015873015873,
+      "mean_tokens": 2067.4016666666666,
+      "share_4k_8k+": 0.185,
+      "format_survival_4k_8k+": 0.12612612612612611,
+      "math_acc": 0.709375,
+      "comp_acc": 0.6964285714285714,
+      "math_format": 0.825,
+      "comp_format": 0.8535714285714285
+    },
+    {
+      "step": 100,
+      "num_samples": 600,
+      "accuracy": 0.6933333333333334,
+      "format_survival": 0.9166666666666666,
+      "truncation_rate": 0.075,
+      "missing_answer_close_rate": 0.08,
+      "eos_format_survival": 0.990990990990991,
+      "mean_tokens": 1159.7483333333332,
+      "share_4k_8k+": 0.08166666666666667,
+      "format_survival_4k_8k+": 0.04081632653061224,
+      "math_acc": 0.665625,
+      "comp_acc": 0.725,
+      "math_format": 0.884375,
+      "comp_format": 0.9535714285714286
+    },
+    {
+      "step": 150,
+      "num_samples": 600,
+      "accuracy": 0.7416666666666667,
+      "format_survival": 0.9783333333333334,
+      "truncation_rate": 0.02,
+      "missing_answer_close_rate": 0.02,
+      "eos_format_survival": 0.9982993197278912,
+      "mean_tokens": 683.415,
+      "share_4k_8k+": 0.021666666666666667,
+      "format_survival_4k_8k+": 0.07692307692307693,
+      "math_acc": 0.740625,
+      "comp_acc": 0.7428571428571429,
+      "math_format": 0.96875,
+      "comp_format": 0.9892857142857143
+    }
+  ],
+  "steps": {
+    "0": {
+      "source_file": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/phase2-t4-interventions-20261226/I2_base_dapo/validation/0.jsonl",
+      "num_samples": 600,
+      "accuracy": 0.5983333333333334,
+      "format_survival": 0.845,
+      "truncation_rate": 0.14833333333333334,
+      "missing_answer_close_rate": 0.15166666666666667,
+      "missing_think_close_rate": 1.0,
+      "eos_format_survival": 0.9921722113502935,
+      "trunc_format_survival": 0.0,
+      "mean_tokens": 2039.565,
+      "max_tokens": 8192,
+      "mean_chars": 6206.345,
+      "by_length_bucket": {
+        "0_2k": {
+          "count": 443,
+          "fraction": 0.7383333333333333,
+          "format_survival": 0.9977426636568849,
+          "accuracy": 0.708803611738149,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 487.8171557562077,
+          "mean_chars": 1455.2279909706547
+        },
+        "2k_4k": {
+          "count": 43,
+          "fraction": 0.07166666666666667,
+          "format_survival": 1.0,
+          "accuracy": 0.7674418604651163,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 3017.5116279069766,
+          "mean_chars": 8203.697674418605
+        },
+        "4k_8k+": {
+          "count": 114,
+          "fraction": 0.19,
+          "format_survival": 0.19298245614035087,
+          "accuracy": 0.10526315789473684,
+          "truncation_rate": 0.7807017543859649,
+          "missing_answer_close_rate": 0.7982456140350878,
+          "mean_tokens": 7700.728070175439,
+          "mean_chars": 23915.63157894737
+        }
+      },
+      "format_by_stratum": {
+        "0_2k_eos": {
+          "count": 443,
+          "fraction": 0.7383333333333333,
+          "format_survival": 0.9977426636568849,
+          "accuracy": 0.708803611738149,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 487.8171557562077,
+          "mean_chars": 1455.2279909706547
+        },
+        "2k_4k_eos": {
+          "count": 43,
+          "fraction": 0.07166666666666667,
+          "format_survival": 1.0,
+          "accuracy": 0.7674418604651163,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 3017.5116279069766,
+          "mean_chars": 8203.697674418605
+        },
+        "4k_8k+_eos": {
+          "count": 25,
+          "fraction": 0.041666666666666664,
+          "format_survival": 0.88,
+          "accuracy": 0.48,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.08,
+          "mean_tokens": 5951.8,
+          "mean_chars": 17318.2
+        },
+        "4k_8k+_trunc": {
+          "count": 89,
+          "fraction": 0.14833333333333334,
+          "format_survival": 0.0,
+          "accuracy": 0.0,
+          "truncation_rate": 1.0,
+          "missing_answer_close_rate": 1.0,
+          "mean_tokens": 8192.0,
+          "mean_chars": 25768.842696629214
+        }
+      },
+      "math_acc": 0.646875,
+      "comp_acc": 0.5428571428571428,
+      "math_format": 0.825,
+      "comp_format": 0.8678571428571429
+    },
+    "50": {
+      "source_file": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/phase2-t4-interventions-20261226/I2_base_dapo/validation/50.jsonl",
+      "num_samples": 600,
+      "accuracy": 0.7033333333333334,
+      "format_survival": 0.8383333333333334,
+      "truncation_rate": 0.16,
+      "missing_answer_close_rate": 0.15833333333333333,
+      "missing_think_close_rate": 1.0,
+      "eos_format_survival": 0.998015873015873,
+      "trunc_format_survival": 0.0,
+      "mean_tokens": 2067.4016666666666,
+      "max_tokens": 8192,
+      "mean_chars": 6736.66,
+      "by_length_bucket": {
+        "0_2k": {
+          "count": 448,
+          "fraction": 0.7466666666666667,
+          "format_survival": 1.0,
+          "accuracy": 0.8504464285714286,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 539.2678571428571,
+          "mean_chars": 1632.1763392857142
+        },
+        "2k_4k": {
+          "count": 41,
+          "fraction": 0.06833333333333333,
+          "format_survival": 1.0,
+          "accuracy": 0.7804878048780488,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 3064.317073170732,
+          "mean_chars": 8659.878048780487
+        },
+        "4k_8k+": {
+          "count": 111,
+          "fraction": 0.185,
+          "format_survival": 0.12612612612612611,
+          "accuracy": 0.08108108108108109,
+          "truncation_rate": 0.8648648648648649,
+          "missing_answer_close_rate": 0.8558558558558559,
+          "mean_tokens": 7866.774774774774,
+          "mean_chars": 26628.162162162163
+        }
+      },
+      "format_by_stratum": {
+        "0_2k_eos": {
+          "count": 448,
+          "fraction": 0.7466666666666667,
+          "format_survival": 1.0,
+          "accuracy": 0.8504464285714286,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 539.2678571428571,
+          "mean_chars": 1632.1763392857142
+        },
+        "2k_4k_eos": {
+          "count": 41,
+          "fraction": 0.06833333333333333,
+          "format_survival": 1.0,
+          "accuracy": 0.7804878048780488,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 3064.317073170732,
+          "mean_chars": 8659.878048780487
+        },
+        "4k_8k+_eos": {
+          "count": 15,
+          "fraction": 0.025,
+          "format_survival": 0.9333333333333333,
+          "accuracy": 0.6,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.06666666666666667,
+          "mean_tokens": 5785.333333333333,
+          "mean_chars": 15774.2
+        },
+        "4k_8k+_trunc": {
+          "count": 96,
+          "fraction": 0.16,
+          "format_survival": 0.0,
+          "accuracy": 0.0,
+          "truncation_rate": 1.0,
+          "missing_answer_close_rate": 0.9791666666666666,
+          "mean_tokens": 8192.0,
+          "mean_chars": 28324.09375
+        }
+      },
+      "math_acc": 0.709375,
+      "comp_acc": 0.6964285714285714,
+      "math_format": 0.825,
+      "comp_format": 0.8535714285714285
+    },
+    "100": {
+      "source_file": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/phase2-t4-interventions-20261226/I2_base_dapo/validation/100.jsonl",
+      "num_samples": 600,
+      "accuracy": 0.6933333333333334,
+      "format_survival": 0.9166666666666666,
+      "truncation_rate": 0.075,
+      "missing_answer_close_rate": 0.08,
+      "missing_think_close_rate": 1.0,
+      "eos_format_survival": 0.990990990990991,
+      "trunc_format_survival": 0.0,
+      "mean_tokens": 1159.7483333333332,
+      "max_tokens": 8192,
+      "mean_chars": 3480.6116666666667,
+      "by_length_bucket": {
+        "0_2k": {
+          "count": 536,
+          "fraction": 0.8933333333333333,
+          "format_survival": 0.9944029850746269,
+          "accuracy": 0.7611940298507462,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0018656716417910447,
+          "mean_tokens": 482.0839552238806,
+          "mean_chars": 1431.9589552238806
+        },
+        "2k_4k": {
+          "count": 15,
+          "fraction": 0.025,
+          "format_survival": 1.0,
+          "accuracy": 0.5333333333333333,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 2592.0,
+          "mean_chars": 6545.6
+        },
+        "4k_8k+": {
+          "count": 49,
+          "fraction": 0.08166666666666667,
+          "format_survival": 0.04081632653061224,
+          "accuracy": 0.0,
+          "truncation_rate": 0.9183673469387755,
+          "missing_answer_close_rate": 0.9591836734693877,
+          "mean_tokens": 8134.122448979592,
+          "mean_chars": 24952.102040816328
+        }
+      },
+      "format_by_stratum": {
+        "0_2k_eos": {
+          "count": 536,
+          "fraction": 0.8933333333333333,
+          "format_survival": 0.9944029850746269,
+          "accuracy": 0.7611940298507462,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0018656716417910447,
+          "mean_tokens": 482.0839552238806,
+          "mean_chars": 1431.9589552238806
+        },
+        "2k_4k_eos": {
+          "count": 15,
+          "fraction": 0.025,
+          "format_survival": 1.0,
+          "accuracy": 0.5333333333333333,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 2592.0,
+          "mean_chars": 6545.6
+        },
+        "4k_8k+_eos": {
+          "count": 4,
+          "fraction": 0.006666666666666667,
+          "format_survival": 0.5,
+          "accuracy": 0.0,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.5,
+          "mean_tokens": 7483.0,
+          "mean_chars": 19502.75
+        },
+        "4k_8k+_trunc": {
+          "count": 45,
+          "fraction": 0.075,
+          "format_survival": 0.0,
+          "accuracy": 0.0,
+          "truncation_rate": 1.0,
+          "missing_answer_close_rate": 1.0,
+          "mean_tokens": 8192.0,
+          "mean_chars": 25436.48888888889
+        }
+      },
+      "math_acc": 0.665625,
+      "comp_acc": 0.725,
+      "math_format": 0.884375,
+      "comp_format": 0.9535714285714286
+    },
+    "150": {
+      "source_file": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/phase2-t4-interventions-20261226/I2_base_dapo/validation/150.jsonl",
+      "num_samples": 600,
+      "accuracy": 0.7416666666666667,
+      "format_survival": 0.9783333333333334,
+      "truncation_rate": 0.02,
+      "missing_answer_close_rate": 0.02,
+      "missing_think_close_rate": 1.0,
+      "eos_format_survival": 0.9982993197278912,
+      "trunc_format_survival": 0.0,
+      "mean_tokens": 683.415,
+      "max_tokens": 8192,
+      "mean_chars": 1973.2866666666666,
+      "by_length_bucket": {
+        "0_2k": {
+          "count": 570,
+          "fraction": 0.95,
+          "format_survival": 0.9982456140350877,
+          "accuracy": 0.7631578947368421,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 463.9421052631579,
+          "mean_chars": 1345.1964912280703
+        },
+        "2k_4k": {
+          "count": 17,
+          "fraction": 0.028333333333333332,
+          "format_survival": 1.0,
+          "accuracy": 0.5294117647058824,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 2512.8823529411766,
+          "mean_chars": 6598.058823529412
+        },
+        "4k_8k+": {
+          "count": 13,
+          "fraction": 0.021666666666666667,
+          "format_survival": 0.07692307692307693,
+          "accuracy": 0.07692307692307693,
+          "truncation_rate": 0.9230769230769231,
+          "missing_answer_close_rate": 0.9230769230769231,
+          "mean_tokens": 7914.076923076923,
+          "mean_chars": 23464.846153846152
+        }
+      },
+      "format_by_stratum": {
+        "0_2k_eos": {
+          "count": 570,
+          "fraction": 0.95,
+          "format_survival": 0.9982456140350877,
+          "accuracy": 0.7631578947368421,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 463.9421052631579,
+          "mean_chars": 1345.1964912280703
+        },
+        "2k_4k_eos": {
+          "count": 17,
+          "fraction": 0.028333333333333332,
+          "format_survival": 1.0,
+          "accuracy": 0.5294117647058824,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 2512.8823529411766,
+          "mean_chars": 6598.058823529412
+        },
+        "4k_8k+_eos": {
+          "count": 1,
+          "fraction": 0.0016666666666666668,
+          "format_survival": 1.0,
+          "accuracy": 1.0,
+          "truncation_rate": 0.0,
+          "missing_answer_close_rate": 0.0,
+          "mean_tokens": 4579.0,
+          "mean_chars": 10830.0
+        },
+        "4k_8k+_trunc": {
+          "count": 12,
+          "fraction": 0.02,
+          "format_survival": 0.0,
+          "accuracy": 0.0,
+          "truncation_rate": 1.0,
+          "missing_answer_close_rate": 1.0,
+          "mean_tokens": 8192.0,
+          "mean_chars": 24517.75
+        }
+      },
+      "math_acc": 0.740625,
+      "comp_acc": 0.7428571428571429,
+      "math_format": 0.96875,
+      "comp_format": 0.9892857142857143
+    }
+  },
+  "validation_set_counts": {
+    "t4_math": 320,
+    "t4_comprehensive": 280
+  },
+  "run_snapshot": {
+    "collected_at_utc": "2026-12-27T05:18:34+00:00",
+    "training_code_commit": "85b1790d0a59e6b7a638f8dd69047268ceb3081a",
+    "target_training_steps": 300,
+    "retained_hf_checkpoint_steps": [
+      100,
+      150
+    ],
+    "interrupted_job": {
+      "job_id": "job-f5ba813f-6c59-48c3-ba73-c95926bccce4",
+      "stopped_at_utc": "2026-12-26T23:46:32Z",
+      "cause": "credits_exhausted",
+      "last_logged_training_step": 184
+    },
+    "continuation_job": {
+      "job_id": "job-50ff020c-3b8a-411c-addf-3ee8e7a5b0f9",
+      "submitted_at_utc": "2026-12-27T05:11:28Z",
+      "resume_checkpoint_step": 150
+    }
+  }
+}

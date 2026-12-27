@@ -1,0 +1,299 @@
+{
+  "updated_at_utc": "2026-12-27T05:18:34.936929+00:00",
+  "protocol_version": "phase2_v1_20261226",
+  "arms": [
+    {
+      "arm_id": "baseline_t4_dapo",
+      "priority": "Ref",
+      "status": "completed",
+      "init_checkpoint_id": "t4_mopd_step351",
+      "description": "M1 collapsed baseline T4 DAPO (run-public-20261220-rolling/dapo/full).",
+      "val_summary": {
+        "steps": [
+          0,
+          100,
+          200,
+          250,
+          300
+        ],
+        "peak_step": 100,
+        "peak_accuracy": 0.785,
+        "final_step": 300,
+        "final_accuracy": 0.10166666666666667,
+        "final_format_survival": 0.12166666666666667,
+        "final_eos_format_survival": 0.12166666666666667,
+        "final_truncation_rate": 0.0,
+        "final_share_4k_8k+": 0.8733333333333333,
+        "final_format_4k_8k+": 0.0,
+        "by_step": {
+          "0": {
+            "step": 0,
+            "num_samples": 600,
+            "accuracy": 0.7516666666666667,
+            "format_survival": 0.955,
+            "truncation_rate": 0.03833333333333333,
+            "missing_answer_close_rate": 0.03833333333333333,
+            "eos_format_survival": 0.9930675909878682,
+            "mean_tokens": 1594.48,
+            "share_4k_8k+": 0.10166666666666667,
+            "format_survival_4k_8k+": 0.6229508196721312
+          },
+          "100": {
+            "step": 100,
+            "num_samples": 600,
+            "accuracy": 0.785,
+            "format_survival": 0.9883333333333333,
+            "truncation_rate": 0.0033333333333333335,
+            "missing_answer_close_rate": 0.006666666666666667,
+            "eos_format_survival": 0.9916387959866221,
+            "mean_tokens": 1498.8916666666667,
+            "share_4k_8k+": 0.08166666666666667,
+            "format_survival_4k_8k+": 0.8979591836734694
+          },
+          "200": {
+            "step": 200,
+            "num_samples": 600,
+            "accuracy": 0.5383333333333333,
+            "format_survival": 0.625,
+            "truncation_rate": 0.011666666666666667,
+            "missing_answer_close_rate": 0.295,
+            "eos_format_survival": 0.6323777403035413,
+            "mean_tokens": 3216.3516666666665,
+            "share_4k_8k+": 0.3466666666666667,
+            "format_survival_4k_8k+": 0.014423076923076924
+          },
+          "250": {
+            "step": 250,
+            "num_samples": 600,
+            "accuracy": 0.22166666666666668,
+            "format_survival": 0.255,
+            "truncation_rate": 0.0,
+            "missing_answer_close_rate": 0.735,
+            "eos_format_survival": 0.255,
+            "mean_tokens": 5537.905,
+            "share_4k_8k+": 0.7433333333333333,
+            "format_survival_4k_8k+": 0.0
+          },
+          "300": {
+            "step": 300,
+            "num_samples": 600,
+            "accuracy": 0.10166666666666667,
+            "format_survival": 0.12166666666666667,
+            "truncation_rate": 0.0,
+            "missing_answer_close_rate": 0.875,
+            "eos_format_survival": 0.12166666666666667,
+            "mean_tokens": 5273.713333333333,
+            "share_4k_8k+": 0.8733333333333333,
+            "format_survival_4k_8k+": 0.0
+          }
+        }
+      },
+      "probe_b": {
+        "100": {
+          "global_mean_entropy": 0.20511754746183206,
+          "fork_token_fraction": 0.036860291727354104,
+          "R_fork_vs_baseline": 0.4329988321717886,
+          "kappa_0.001": 78.47275660302238,
+          "kappa_0.0005": 116.06726248702076
+        },
+        "300": {
+          "global_mean_entropy": 0.01396550062114094,
+          "fork_token_fraction": 0.0031668433032098343,
+          "R_fork_vs_baseline": 0.958400851267715,
+          "kappa_0.001": 38.9281181686025,
+          "kappa_0.0005": 44.8659912995592
+        }
+      },
+      "probe_c": {
+        "100": {
+          "eos_format_survival": 0.9987421383647799,
+          "truncation_rate": 0.00625,
+          "stratum_4k_8k_eos": {
+            "count": 371,
+            "format_survival": 0.9973045822102425,
+            "accuracy": 0.5525606469002695
+          }
+        },
+        "300": {
+          "eos_format_survival": 0.983633387888707,
+          "truncation_rate": 0.8727083333333333,
+          "stratum_4k_8k_eos": null
+        }
+      },
+      "probe_d": {
+        "100": {
+          "base_loss": 0.21297008748726812,
+          "sharpness_slope_002": 0.8424272266054624,
+          "nll_late_mlp_cos": 0.35045291450709015,
+          "nll_lm_head_cos": 0.09060056918372927,
+          "pg_late_mlp_cos": -0.012440125317011445,
+          "pg_lm_head_cos": -0.0015458089119651012,
+          "pg_skipped_reason": null
+        },
+        "300": {
+          "base_loss": 88.53284212650422,
+          "sharpness_slope_002": 743.4172843690956,
+          "nll_late_mlp_cos": 0.9934622215789735,
+          "nll_lm_head_cos": 0.9997236093082967,
+          "pg_late_mlp_cos": null,
+          "pg_lm_head_cos": null,
+          "pg_skipped_reason": "Skipped RLVR PG alignment due to collapsed checkpoint (< 8 non-zero-advantage prompts): math_A=4/64, math_B=0/64, comp_B=4/64"
+        }
+      }
+    },
+    {
+      "arm_id": "I2_base_dapo",
+      "priority": "P1",
+      "status": "probed_partial",
+      "init_checkpoint_id": "qwen3_vl_8b_base",
+      "description": "Exact baseline T4 DAPO recipe starting from Qwen3-VL-8B-Instruct (zero MOPD).",
+      "causal_question": "Is Step-200 BPE collapse (ToolStripMenuItem/Camara) specifically caused by MOPD pre-conditioning, or does Base also collapse?",
+      "completed": null,
+      "val_summary": {
+        "steps": [
+          0,
+          50,
+          100,
+          150
+        ],
+        "peak_step": 150,
+        "peak_accuracy": 0.7416666666666667,
+        "final_step": 150,
+        "final_accuracy": 0.7416666666666667,
+        "final_format_survival": 0.9783333333333334,
+        "final_eos_format_survival": 0.9982993197278912,
+        "final_truncation_rate": 0.02,
+        "final_share_4k_8k+": 0.021666666666666667,
+        "final_format_4k_8k+": 0.07692307692307693,
+        "by_step": {
+          "0": {
+            "step": 0,
+            "num_samples": 600,
+            "accuracy": 0.5983333333333334,
+            "format_survival": 0.845,
+            "truncation_rate": 0.14833333333333334,
+            "missing_answer_close_rate": 0.15166666666666667,
+            "eos_format_survival": 0.9921722113502935,
+            "mean_tokens": 2039.565,
+            "share_4k_8k+": 0.19,
+            "format_survival_4k_8k+": 0.19298245614035087,
+            "math_acc": 0.646875,
+            "comp_acc": 0.5428571428571428,
+            "math_format": 0.825,
+            "comp_format": 0.8678571428571429
+          },
+          "50": {
+            "step": 50,
+            "num_samples": 600,
+            "accuracy": 0.7033333333333334,
+            "format_survival": 0.8383333333333334,
+            "truncation_rate": 0.16,
+            "missing_answer_close_rate": 0.15833333333333333,
+            "eos_format_survival": 0.998015873015873,
+            "mean_tokens": 2067.4016666666666,
+            "share_4k_8k+": 0.185,
+            "format_survival_4k_8k+": 0.12612612612612611,
+            "math_acc": 0.709375,
+            "comp_acc": 0.6964285714285714,
+            "math_format": 0.825,
+            "comp_format": 0.8535714285714285
+          },
+          "100": {
+            "step": 100,
+            "num_samples": 600,
+            "accuracy": 0.6933333333333334,
+            "format_survival": 0.9166666666666666,
+            "truncation_rate": 0.075,
+            "missing_answer_close_rate": 0.08,
+            "eos_format_survival": 0.990990990990991,
+            "mean_tokens": 1159.7483333333332,
+            "share_4k_8k+": 0.08166666666666667,
+            "format_survival_4k_8k+": 0.04081632653061224,
+            "math_acc": 0.665625,
+            "comp_acc": 0.725,
+            "math_format": 0.884375,
+            "comp_format": 0.9535714285714286
+          },
+          "150": {
+            "step": 150,
+            "num_samples": 600,
+            "accuracy": 0.7416666666666667,
+            "format_survival": 0.9783333333333334,
+            "truncation_rate": 0.02,
+            "missing_answer_close_rate": 0.02,
+            "eos_format_survival": 0.9982993197278912,
+            "mean_tokens": 683.415,
+            "share_4k_8k+": 0.021666666666666667,
+            "format_survival_4k_8k+": 0.07692307692307693,
+            "math_acc": 0.740625,
+            "comp_acc": 0.7428571428571429,
+            "math_format": 0.96875,
+            "comp_format": 0.9892857142857143
+          }
+        }
+      },
+      "probe_b": {},
+      "probe_c": {},
+      "probe_d": {},
+      "run_snapshot": {
+        "collected_at_utc": "2026-12-27T05:18:34+00:00",
+        "training_code_commit": "85b1790d0a59e6b7a638f8dd69047268ceb3081a",
+        "target_training_steps": 300,
+        "retained_hf_checkpoint_steps": [
+          100,
+          150
+        ],
+        "interrupted_job": {
+          "job_id": "job-f5ba813f-6c59-48c3-ba73-c95926bccce4",
+          "stopped_at_utc": "2026-12-26T23:46:32Z",
+          "cause": "credits_exhausted",
+          "last_logged_training_step": 184
+        },
+        "continuation_job": {
+          "job_id": "job-50ff020c-3b8a-411c-addf-3ee8e7a5b0f9",
+          "submitted_at_utc": "2026-12-27T05:11:28Z",
+          "resume_checkpoint_step": 150
+        }
+      }
+    },
+    {
+      "arm_id": "C0_overlong_mask",
+      "priority": "P2",
+      "status": "pending",
+      "init_checkpoint_id": "t4_mopd_step351",
+      "description": "Exact baseline T4 DAPO + standard overlong truncation loss masking (loss_mask=0 on truncated rollouts).",
+      "causal_question": "Engineering kill-switch control: does pure truncation masking stop non-truncated 4k_8k+_eos BPE collapse?",
+      "completed": null,
+      "val_summary": null,
+      "probe_b": {},
+      "probe_c": {},
+      "probe_d": {}
+    },
+    {
+      "arm_id": "I3a_tail_cov_gate",
+      "priority": "P3",
+      "status": "pending",
+      "init_checkpoint_id": "t4_mopd_step351",
+      "description": "C0 overlong mask + Top-0.1% Tail-Covariance Token Masking (loss_mask=0 on top q=0.001 tokens by |(log_pi - mean)(A - mean)| per batch).",
+      "causal_question": "Primary mechanism test: does suppressing extreme tail-covariance outliers (kappa_0.001=78.5 / kappa_0.0005=116.1) prevent Step-100 fork collapse & Step-200 BPE attractor lock-in, unlocking val acc > 80.5%?",
+      "completed": null,
+      "val_summary": null,
+      "probe_b": {},
+      "probe_c": {},
+      "probe_d": {}
+    },
+    {
+      "arm_id": "I4_iso_temp_kl",
+      "priority": "P4",
+      "status": "pending",
+      "init_checkpoint_id": "t4_mopd_step351",
+      "description": "C0 overlong mask + converged iso-entropy rollout T=0.814453125 + light reverse-KL anchor (beta_kl=0.01 to t4_mopd_step351).",
+      "causal_question": "Basin/suffix stabilization test: does removing Step-0 suffix entropy inflation + anchoring basin curvature stop collapse without hurting peak accuracy?",
+      "completed": null,
+      "val_summary": null,
+      "probe_b": {},
+      "probe_c": {},
+      "probe_d": {}
+    }
+  ]
+}
