@@ -41,6 +41,7 @@ from interventions.phase2_overlay import prepare_phase2_verl_overlay  # noqa: E4
 from mcp_jobs.common import resolve_hw_eval_src  # noqa: E402
 
 DEFAULT_PHASE2_YAML = REPO_ROOT / "configs" / "phase2_t4_interventions.yaml"
+PROCESS_REWARD = REPO_ROOT / "interventions" / "phase2_reward.py"
 
 
 def load_phase2_config(config_path: Path = DEFAULT_PHASE2_YAML) -> dict[str, Any]:
@@ -63,13 +64,14 @@ def build_arm_overrides(
     init_ckpt_path = Path(cfg["checkpoints"][init_ckpt_id]).resolve()
 
     meta = cfg["metadata"]
+    reward_path = PROCESS_REWARD if arm.get("math_reward_in_process") else Path(meta["t4_reward_py"]).resolve()
     values: dict[str, Any] = dict(cfg["frozen_baseline_dapo"])
     values.update(
         {
             "data.train_files": files["train"],
             "data.val_files": files["validation"],
             "actor_rollout_ref.model.path": str(init_ckpt_path),
-            "reward.custom_reward_function.path": f"file://{Path(meta['t4_reward_py']).resolve()}",
+            "reward.custom_reward_function.path": f"file://{reward_path}",
             "reward.custom_reward_function.name": str(meta["t4_reward_fn"]),
             "trainer.n_gpus_per_node": int(gpus),
             "trainer.experiment_name": f"phase2_{arm_id}",
@@ -95,6 +97,10 @@ def build_arm_overrides(
         "PDP_EARLY_STOP_MIN_STEP": str(ret["early_stop_min_step"]),
         "PDP_EOS_TOKEN_IDS": ",".join(str(int(x)) for x in ret["eos_token_ids"]),
     }
+    if drain_timeout := arm.get("dapo_drain_timeout_seconds"):
+        arm_env["PDP_DAPO_DRAIN_TIMEOUT_SECONDS"] = str(drain_timeout)
+    if extra_steps := arm.get("extra_checkpoint_steps"):
+        arm_env["PDP_EXTRA_CHECKPOINT_STEPS"] = ",".join(str(int(step)) for step in extra_steps)
     return cli_args, arm_env, init_ckpt_path
 
 
@@ -204,6 +210,8 @@ def main(argv: list[str] | None = None) -> int:
             "verifier_sha256": file_sha256(Path(meta["t4_reward_py"]).resolve()),
             "versions": {name: version(name) for name in ("verl", "vllm", "torch", "transformers", "math-verify")},
         }
+        if cfg["arms"][args.arm].get("math_reward_in_process"):
+            identity["reward_adapter_sha256"] = file_sha256(PROCESS_REWARD)
         write_json(output_dir / "launch.json", identity)
         (output_dir / "resolved.yaml").write_text(resolved, encoding="utf-8")
 

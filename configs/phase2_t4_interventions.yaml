@@ -114,6 +114,9 @@ arms:
   I2_base_dapo:
     priority: "P1"
     init_checkpoint_id: "qwen3_vl_8b_base"
+    dapo_drain_timeout_seconds: 2700
+    math_reward_in_process: true
+    extra_checkpoint_steps: [270, 285]
     description: "Exact baseline T4 DAPO recipe starting from Qwen3-VL-8B-Instruct (zero MOPD)."
     causal_question: "Is Step-200 BPE collapse (ToolStripMenuItem/Camara) specifically caused by MOPD pre-conditioning, or does Base also collapse?"
     interventions:

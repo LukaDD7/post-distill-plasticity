@@ -9,6 +9,7 @@ and applies exact, assertion-checked hooks for:
    - Retained HF checkpoint export at steps 100/150/200/250/300 (no rolling deletion).
    - Overlong truncation loss masking (`PDP_OVERLONG_MASK=1`) syncing `response_mask` and `loss_mask`.
    - Consecutive-collapse early-stop check (`format_survival < 0.05` twice in a row at step >= 100).
+5. `replay_buffer.py`: optional timeout when synchronous DAPO waits for remaining rollouts.
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-OVERLAY_VERSION = "phase2_overlay_v2"
+OVERLAY_VERSION = "phase2_overlay_v4"
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -243,6 +244,28 @@ def _patch_trainer_base(path: Path) -> None:
         "        publish_checkpoint(checkpoint_root, stage, self.global_steps, self.config.trainer.n_gpus_per_node)"
     )
     src = _replace_once(src, old_save_end, new_save_end, label="trainer_base_save_end")
+    src = _replace_once(
+        src,
+        "        self.on_train_begin()\n        last_val_metrics = None",
+        (
+            "        extra_checkpoint_steps = {\n"
+            "            int(step) for step in os.getenv(\"PDP_EXTRA_CHECKPOINT_STEPS\", \"\").split(\",\") if step\n"
+            "        }\n"
+            "        self.on_train_begin()\n"
+            "        last_val_metrics = None"
+        ),
+        label="trainer_base_extra_checkpoint_steps",
+    )
+    src = _replace_once(
+        src,
+        "                    is_last_step or self.global_steps % self.config.trainer.save_freq == 0",
+        (
+            "                    is_last_step\n"
+            "                    or self.global_steps % self.config.trainer.save_freq == 0\n"
+            "                    or self.global_steps in extra_checkpoint_steps"
+        ),
+        label="trainer_base_extra_checkpoint_due",
+    )
 
     # 5. Overlong truncation loss masking in _compute_advantage (when PDP_OVERLONG_MASK=1)
     old_adv_fetch = (
@@ -311,6 +334,45 @@ def _patch_trainer_base(path: Path) -> None:
     path.write_text(src, encoding="utf-8")
 
 
+def _patch_replay_buffer(path: Path) -> None:
+    src = path.read_text(encoding="utf-8")
+    src = _replace_once(
+        src,
+        "        draining = False\n        max_inflight_prompts = 0",
+        (
+            "        draining = False\n"
+            "        drain_timeout = int(os.getenv(\"PDP_DAPO_DRAIN_TIMEOUT_SECONDS\", \"0\"))\n"
+            "        last_inflight = frozenset()\n"
+            "        drain_progress_at = 0.0\n"
+            "        max_inflight_prompts = 0"
+        ),
+        label="sync_dapo_drain_timeout_config",
+    )
+    src = _replace_once(
+        src,
+        "            last_debug_time = self._wait_for_next_poll(partition_id, last_debug_time)\n\n"
+        "        selected_uids = set(selected_prompt_uids)",
+        (
+            "            if drain_timeout > 0 and draining and inflight_count:\n"
+            "                inflight = frozenset(self.pending_keys[partition_id] | self.running_keys[partition_id])\n"
+            "                now = time.monotonic()\n"
+            "                if inflight != last_inflight:\n"
+            "                    last_inflight = inflight\n"
+            "                    drain_progress_at = now\n"
+            "                elif now - drain_progress_at >= drain_timeout:\n"
+            "                    raise TimeoutError(\n"
+            "                        f\"[Phase2][DAPO_DRAIN_TIMEOUT] step={global_steps} \"\n"
+            "                        f\"no rollout group completed for {drain_timeout}s \"\n"
+            "                        f\"finished={len(sampleable_keys)} inflight={sorted(inflight)}\"\n"
+            "                    )\n\n"
+            "            last_debug_time = self._wait_for_next_poll(partition_id, last_debug_time)\n\n"
+            "        selected_uids = set(selected_prompt_uids)"
+        ),
+        label="sync_dapo_drain_timeout",
+    )
+    path.write_text(src, encoding="utf-8")
+
+
 def prepare_phase2_verl_overlay(verl_source: Path, run_root: Path) -> Path:
     """Create or reuse a verified veRL overlay under `<run_root>/verl-phase2-overlay`."""
     verl_source = verl_source.resolve()
@@ -322,6 +384,7 @@ def prepare_phase2_verl_overlay(verl_source: Path, run_root: Path) -> Path:
         "utils/checkpoint/fsdp_checkpoint_manager.py",
         "trainer/ppo/core_algos.py",
         "trainer/ppo/v1/trainer_base.py",
+        "trainer/ppo/v1/replay_buffer.py",
     )
     identity = {
         "overlay_version": OVERLAY_VERSION,
@@ -349,6 +412,7 @@ def prepare_phase2_verl_overlay(verl_source: Path, run_root: Path) -> Path:
             _patch_fsdp_checkpoint_manager(stage / "verl" / "utils" / "checkpoint" / "fsdp_checkpoint_manager.py")
             _patch_core_algos(stage / "verl" / "trainer" / "ppo" / "core_algos.py")
             _patch_trainer_base(stage / "verl" / "trainer" / "ppo" / "v1" / "trainer_base.py")
+            _patch_replay_buffer(stage / "verl" / "trainer" / "ppo" / "v1" / "replay_buffer.py")
             (stage / "identity.json").write_text(
                 json.dumps(identity, indent=2, ensure_ascii=False) + "\n",
                 encoding="utf-8",

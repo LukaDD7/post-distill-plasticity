@@ -35,6 +35,14 @@ exec > >(tee -a "$LOG_FILE") 2>&1
 
 trap 'rc=$?; echo "[Phase2][EXIT] Arm=$ARM_ID rc=$rc at $(date -u +%FT%TZ)" >&2; exit $rc' EXIT
 
+TRAIN_LOG="$ARM_DIR/train.log"
+TRAIN_LOG_INODE=0
+TRAIN_LOG_OFFSET=0
+if [[ -f "$TRAIN_LOG" ]]; then
+    read -r TRAIN_LOG_INODE TRAIN_LOG_OFFSET < <(stat -c '%i %s' -- "$TRAIN_LOG")
+fi
+echo "[Phase2][ATTEMPT] started=$(date -u +%FT%TZ) inode=$TRAIN_LOG_INODE offset=$TRAIN_LOG_OFFSET"
+
 echo "============================================================"
 echo "[Phase2] Arm: $ARM_ID | GPUs: $NUM_GPUS"
 echo "[Phase2] Host: $(hostname) | Time: $(date -u +%FT%TZ)"
