@@ -311,7 +311,7 @@ case "$MODE" in
         if [[ "$ALLOW_PG_SKIP_ON_COLLAPSE" -eq 1 ]]; then
             GRAD_EXTRA_ARGS+=(--allow-pg-skip-on-collapse)
         fi
-        CUDA_VISIBLE_DEVICES=0 "$PYTHON_BIN" mcp_jobs/job4_grad_geometry.py \
+        CUDA_VISIBLE_DEVICES="${M1_GPU_ID:-0}" "$PYTHON_BIN" mcp_jobs/job4_grad_geometry.py \
             --checkpoint-id "$CHECKPOINT_ID" \
             "${GRAD_EXTRA_ARGS[@]}" \
             --dataset "$DATASET_PATH" \

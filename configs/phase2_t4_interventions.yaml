@@ -128,6 +128,8 @@ arms:
   C0_overlong_mask:
     priority: "P2"
     init_checkpoint_id: "t4_mopd_step351"
+    dapo_drain_timeout_seconds: 2700
+    math_reward_in_process: true
     description: "Exact baseline T4 DAPO + standard overlong truncation loss masking (loss_mask=0 on truncated rollouts)."
     causal_question: "Engineering kill-switch control: does pure truncation masking stop non-truncated 4k_8k+_eos BPE collapse?"
     interventions:
@@ -139,6 +141,8 @@ arms:
   I3a_tail_cov_gate:
     priority: "P3"
     init_checkpoint_id: "t4_mopd_step351"
+    dapo_drain_timeout_seconds: 2700
+    math_reward_in_process: true
     description: "C0 overlong mask + Top-0.1% Tail-Covariance Token Masking (loss_mask=0 on top q=0.001 tokens by |(log_pi - mean)(A - mean)| per batch)."
     causal_question: "Primary mechanism test: does suppressing extreme tail-covariance outliers (kappa_0.001=78.5 / kappa_0.0005=116.1) prevent Step-100 fork collapse & Step-200 BPE attractor lock-in, unlocking val acc > 80.5%?"
     interventions:
@@ -153,6 +157,8 @@ arms:
   I4_iso_temp_kl:
     priority: "P4"
     init_checkpoint_id: "t4_mopd_step351"
+    dapo_drain_timeout_seconds: 2700
+    math_reward_in_process: true
     description: "C0 overlong mask + converged iso-entropy rollout T=0.814453125 + light reverse-KL anchor (beta_kl=0.01 to t4_mopd_step351)."
     causal_question: "Basin/suffix stabilization test: does removing Step-0 suffix entropy inflation + anchoring basin curvature stop collapse without hurting peak accuracy?"
     interventions:
