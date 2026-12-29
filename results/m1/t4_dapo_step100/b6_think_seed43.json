@@ -1,0 +1,123 @@
+{
+  "checkpoint_id": "t4_dapo_step100",
+  "training_completed_step": 300,
+  "evaluated_checkpoint_step": 100,
+  "checkpoint_selection": {
+    "policy": "validation_best",
+    "validation_equal_domain_mean": 0.7828125
+  },
+  "protocol": "project15-think-seed43-v1",
+  "stage": "b6",
+  "think_mode": "think",
+  "seed": 43,
+  "repeat_count": 1,
+  "temperature": 1.0,
+  "judge_alias": "Qwen3-VL-32B-Instruct",
+  "run_name": "t4_dapo_rolling_step100_think_seed43_midterm7",
+  "evaluation_code_revision": "17d92aa1f812491967478509e3bd53ae27e6d703",
+  "evaluation_identity_sha256": "ed471c73027937880aa7b7964c0e15a37bf6117a457c6c5891c1fcd948615a39",
+  "validated_shards": 48,
+  "planned_shards": 48,
+  "total_generation_records": 48348,
+  "total_truncated": 196,
+  "category_comparison_with_t1": {
+    "mathematics": {
+      "t1_percent": 48.98135493947676,
+      "t4_percent": 59.667219836001564,
+      "delta_points": 10.685864896524805,
+      "over_ten_points": true
+    },
+    "comprehensive": {
+      "t1_percent": 68.34033529984308,
+      "t4_percent": 74.27447708718192,
+      "delta_points": 5.934141787338845,
+      "over_ten_points": false
+    }
+  },
+  "seven_task_macro_percent": 66.44142510768414,
+  "benchmarks": [
+    {
+      "benchmark": "mmmu_pro",
+      "score_percent": 60.40462427745664,
+      "completed": 1730,
+      "expected": 1730,
+      "truncated": 12,
+      "truncation_rate": 0.006936416184971098,
+      "task": "mmmu_pro_standard_v2",
+      "metric": "mmmu_acc",
+      "max_new_tokens": 32768
+    },
+    {
+      "benchmark": "mmbench",
+      "score_percent": 88.14432989690721,
+      "completed": 4329,
+      "expected": 4329,
+      "truncated": 0,
+      "truncation_rate": 0.0,
+      "task": "mmbench_en_dev",
+      "metric": "gpt_eval_score",
+      "max_new_tokens": 16384
+    },
+    {
+      "benchmark": "remi",
+      "score_percent": 58.192307692307686,
+      "completed": 2600,
+      "expected": 2600,
+      "truncated": 18,
+      "truncation_rate": 0.006923076923076923,
+      "task": "ReMI",
+      "metric": "exact_accuracy_full_denominator",
+      "max_new_tokens": 32768
+    },
+    {
+      "benchmark": "mathverse",
+      "score_percent": 61.142131979695435,
+      "completed": 3940,
+      "expected": 3940,
+      "truncated": 6,
+      "truncation_rate": 0.0015228426395939086,
+      "task": "mathverse_testmini",
+      "metric": "gpt_eval_score",
+      "max_new_tokens": 16384
+    },
+    {
+      "benchmark": "gqa",
+      "score_percent": 59.961838130068365,
+      "completed": 12578,
+      "expected": 12578,
+      "truncated": 96,
+      "truncation_rate": 0.00763237398632533,
+      "task": "gqa_v2",
+      "metric": "exact_match",
+      "max_new_tokens": 16384
+    },
+    {
+      "benchmark": "scienceqa",
+      "score_percent": 96.9261279127417,
+      "completed": 2017,
+      "expected": 2017,
+      "truncated": 5,
+      "truncation_rate": 0.002478929102627665,
+      "task": "scienceqa_img_offline",
+      "metric": "exact_match",
+      "max_new_tokens": 4096
+    },
+    {
+      "benchmark": "mindcube",
+      "score_percent": 40.31861586461189,
+      "completed": 21154,
+      "expected": 21154,
+      "truncated": 59,
+      "truncation_rate": 0.0027890706249409096,
+      "task": "mindcube_full_offline",
+      "metric": "overall_accuracy",
+      "max_new_tokens": 8192
+    }
+  ],
+  "formal_report": "https://github.com/LukaDD7/HW-SFT-RL-Eval/blob/90fe03211ba402bc6b830eeb94c79561b6691ca6/docs/t4_targeted_rl_progress_20261222.md",
+  "qz_evaluation_job_url": "https://qz.sii.edu.cn/jobs/distributedTrainingDetail/job-ba86ca45-f436-49f9-99b3-43bf0e590e32?spaceId=ws-9dcc0e1f-80a4-4af2-bc2f-0e352e7b17e6",
+  "sources": {
+    "checkpoint_selection": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/run-public-20261220-rolling/eval/completed.json",
+    "full_validation": "/inspire/hdd/global_user/mengweicheng-240108120092/lzy/fc-opd-storage/outputs/t4-targeted-rl-20261218/run-public-20261220-rolling/eval-early-step100/full.validated.json"
+  }
+}
