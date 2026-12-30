@@ -1,0 +1,151 @@
+{
+  "probe": "D_domain_geometry",
+  "checkpoint_id": "I2_base_dapo_step100",
+  "module_alignments": {
+    "vision_projector": {
+      "token_share": {
+        "math": 0.5816877449892759,
+        "comp": 0.41831225501072405
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.12052280148279727,
+          "self_cosine_d1": 0.1086503880635653,
+          "self_cosine_d2": 0.1667957947772607,
+          "normalized_alignment": 0.8952844236036992
+        }
+      },
+      "grad_mode": "nll"
+    },
+    "early_attn": {
+      "token_share": {
+        "math": 0.5816877449892759,
+        "comp": 0.41831225501072405
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.2856803802835863,
+          "self_cosine_d1": 0.6303589358126539,
+          "self_cosine_d2": 0.13254455222724368,
+          "normalized_alignment": 0.9883380539445715
+        }
+      },
+      "grad_mode": "nll"
+    },
+    "late_mlp": {
+      "token_share": {
+        "math": 0.5816877449892759,
+        "comp": 0.41831225501072405
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.10141713665957401,
+          "self_cosine_d1": 0.06431475921494247,
+          "self_cosine_d2": 0.009831108205510305,
+          "normalized_alignment": 4.033246658923595
+        }
+      },
+      "grad_mode": "nll"
+    },
+    "lm_head": {
+      "token_share": {
+        "math": 0.5816877449892759,
+        "comp": 0.41831225501072405
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.040820749499172734,
+          "self_cosine_d1": 0.016210110572168743,
+          "self_cosine_d2": 0.04423772605333188,
+          "normalized_alignment": 1.5243741951275824
+        }
+      },
+      "grad_mode": "nll"
+    }
+  },
+  "basin_sharpness": {
+    "base_loss": 0.09064679973238206,
+    "by_rho": [
+      {
+        "rho": 0.005,
+        "num_draws": 8,
+        "mean_delta_loss": 0.00034945989218151605,
+        "sharpness_slope": 0.06989197843630321
+      },
+      {
+        "rho": 0.01,
+        "num_draws": 8,
+        "mean_delta_loss": 0.0017417409574811485,
+        "sharpness_slope": 0.17417409574811485
+      },
+      {
+        "rho": 0.02,
+        "num_draws": 8,
+        "mean_delta_loss": 0.00754251785944028,
+        "sharpness_slope": 0.377125892972014
+      }
+    ]
+  },
+  "module_alignments_pg": {
+    "vision_projector": {
+      "token_share": {
+        "math": 0.6037117740422739,
+        "comp": 0.396288225957726
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.009966858600526882,
+          "self_cosine_d1": -0.01222084322840025,
+          "self_cosine_d2": -0.01939821695857282,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "pg"
+    },
+    "early_attn": {
+      "token_share": {
+        "math": 0.6037117740422739,
+        "comp": 0.396288225957726
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": 0.05449756400988422,
+          "self_cosine_d1": -0.01941153526815925,
+          "self_cosine_d2": 0.06129505941777977,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "pg"
+    },
+    "late_mlp": {
+      "token_share": {
+        "math": 0.6037117740422739,
+        "comp": 0.396288225957726
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": -0.00042422345030031076,
+          "self_cosine_d1": -0.010958542477309076,
+          "self_cosine_d2": 0.015833005990214106,
+          "normalized_alignment": null
+        }
+      },
+      "grad_mode": "pg"
+    },
+    "lm_head": {
+      "token_share": {
+        "math": 0.6037117740422739,
+        "comp": 0.396288225957726
+      },
+      "alignments": {
+        "math__comp": {
+          "raw_cosine": -0.019307265213970137,
+          "self_cosine_d1": 0.02361731469372232,
+          "self_cosine_d2": 0.011836423746462469,
+          "normalized_alignment": -1.1547693592764565
+        }
+      },
+      "grad_mode": "pg"
+    }
+  }
+}
