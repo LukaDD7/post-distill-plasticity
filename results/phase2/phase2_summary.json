@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-30T03:25:40.174703+00:00",
+  "updated_at_utc": "2026-12-30T07:48:35.424877+00:00",
   "protocol_version": "phase2_v1_20261226",
   "arms": [
     {
@@ -384,12 +384,104 @@
     {
       "arm_id": "C0_overlong_mask",
       "priority": "P2",
-      "status": "running_or_queued",
+      "status": "probed_partial",
       "init_checkpoint_id": "t4_mopd_step351",
       "description": "Exact baseline T4 DAPO + standard overlong truncation loss masking (loss_mask=0 on truncated rollouts).",
       "causal_question": "Engineering kill-switch control: does pure truncation masking stop non-truncated 4k_8k+_eos BPE collapse?",
       "completed": null,
-      "val_summary": null,
+      "val_summary": {
+        "steps": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ],
+        "peak_step": 150,
+        "peak_accuracy": 0.7966666666666666,
+        "final_step": 250,
+        "final_accuracy": 0.06166666666666667,
+        "final_format_survival": 0.075,
+        "final_eos_format_survival": 1.0,
+        "final_truncation_rate": 0.925,
+        "final_share_4k_8k+": 0.925,
+        "final_format_4k_8k+": 0.0,
+        "by_step": {
+          "0": {
+            "step": 0,
+            "num_samples": 600,
+            "accuracy": 0.755,
+            "format_survival": 0.96,
+            "truncation_rate": 0.03666666666666667,
+            "missing_answer_close_rate": 0.03666666666666667,
+            "eos_format_survival": 0.9965397923875432,
+            "mean_tokens": 1581.0533333333333,
+            "share_4k_8k+": 0.10333333333333333,
+            "format_survival_4k_8k+": 0.6451612903225806
+          },
+          "50": {
+            "step": 50,
+            "num_samples": 600,
+            "accuracy": 0.7733333333333333,
+            "format_survival": 0.975,
+            "truncation_rate": 0.021666666666666667,
+            "missing_answer_close_rate": 0.023333333333333334,
+            "eos_format_survival": 0.9965928449744463,
+            "mean_tokens": 1501.1266666666668,
+            "share_4k_8k+": 0.08,
+            "format_survival_4k_8k+": 0.7083333333333334
+          },
+          "100": {
+            "step": 100,
+            "num_samples": 600,
+            "accuracy": 0.795,
+            "format_survival": 0.9766666666666667,
+            "truncation_rate": 0.01,
+            "missing_answer_close_rate": 0.018333333333333333,
+            "eos_format_survival": 0.9865319865319865,
+            "mean_tokens": 1643.8066666666666,
+            "share_4k_8k+": 0.1,
+            "format_survival_4k_8k+": 0.8166666666666667
+          },
+          "150": {
+            "step": 150,
+            "num_samples": 600,
+            "accuracy": 0.7966666666666666,
+            "format_survival": 0.96,
+            "truncation_rate": 0.025,
+            "missing_answer_close_rate": 0.035,
+            "eos_format_survival": 0.9846153846153847,
+            "mean_tokens": 1920.9366666666667,
+            "share_4k_8k+": 0.15333333333333332,
+            "format_survival_4k_8k+": 0.7608695652173914
+          },
+          "200": {
+            "step": 200,
+            "num_samples": 600,
+            "accuracy": 0.535,
+            "format_survival": 0.625,
+            "truncation_rate": 0.3466666666666667,
+            "missing_answer_close_rate": 0.375,
+            "eos_format_survival": 0.9566326530612245,
+            "mean_tokens": 4567.661666666667,
+            "share_4k_8k+": 0.5233333333333333,
+            "format_survival_4k_8k+": 0.28343949044585987
+          },
+          "250": {
+            "step": 250,
+            "num_samples": 600,
+            "accuracy": 0.06166666666666667,
+            "format_survival": 0.075,
+            "truncation_rate": 0.925,
+            "missing_answer_close_rate": 0.925,
+            "eos_format_survival": 1.0,
+            "mean_tokens": 7588.781666666667,
+            "share_4k_8k+": 0.925,
+            "format_survival_4k_8k+": 0.0
+          }
+        }
+      },
       "probe_b": {},
       "probe_c": {},
       "probe_d": {}
@@ -524,19 +616,150 @@
           }
         }
       },
-      "probe_b": {},
-      "probe_c": {},
-      "probe_d": {}
+      "probe_b": {
+        "100": {
+          "global_mean_entropy": 0.4742629864498678,
+          "fork_token_fraction": 0.1475313752036737,
+          "R_fork_vs_baseline": 0.5487738569659857,
+          "kappa_0.001": 59.05257327951053,
+          "kappa_0.0005": 80.15376183363473
+        },
+        "200": {
+          "global_mean_entropy": 1.6200360837239434,
+          "fork_token_fraction": 0.23277925972418362,
+          "R_fork_vs_baseline": 1.867055403628297,
+          "kappa_0.001": 18.538551610096093,
+          "kappa_0.0005": 19.321961989078105
+        },
+        "300": {
+          "global_mean_entropy": 0.63493244356883,
+          "fork_token_fraction": 0.17641878852064902,
+          "R_fork_vs_baseline": 0.800475138800755,
+          "kappa_0.001": 67.03887921598535,
+          "kappa_0.0005": 87.98244359614505
+        }
+      },
+      "probe_c": {
+        "100": {
+          "eos_format_survival": 0.9979127530786892,
+          "truncation_rate": 0.001875,
+          "stratum_4k_8k_eos": {
+            "count": 256,
+            "format_survival": 1.0,
+            "accuracy": 0.48828125
+          }
+        },
+        "200": {
+          "eos_format_survival": 0.976319791440365,
+          "truncation_rate": 0.041041666666666664,
+          "stratum_4k_8k_eos": {
+            "count": 99,
+            "format_survival": 0.7070707070707071,
+            "accuracy": 0.35353535353535354
+          }
+        },
+        "300": {
+          "eos_format_survival": 0.995249406175772,
+          "truncation_rate": 0.035208333333333335,
+          "stratum_4k_8k_eos": {
+            "count": 2,
+            "format_survival": 0.0,
+            "accuracy": 0.0
+          }
+        }
+      },
+      "probe_d": {
+        "100": {
+          "base_loss": 0.3719652782363155,
+          "sharpness_slope_002": 0.5676825523579451,
+          "nll_late_mlp_cos": 0.589111546798951,
+          "nll_lm_head_cos": 0.3032585395541055,
+          "pg_late_mlp_cos": 0.06626733204190595,
+          "pg_lm_head_cos": -0.010222057850933738,
+          "pg_skipped_reason": null
+        },
+        "200": {
+          "base_loss": 1.4740759571015967,
+          "sharpness_slope_002": 1.0345630163350272,
+          "nll_late_mlp_cos": 0.5673150743123576,
+          "nll_lm_head_cos": 0.1837654292002408,
+          "pg_late_mlp_cos": 0.447368496669542,
+          "pg_lm_head_cos": 0.03795762098797966,
+          "pg_skipped_reason": null
+        },
+        "300": {
+          "base_loss": 0.779759276489475,
+          "sharpness_slope_002": 2.8178951628883846,
+          "nll_late_mlp_cos": 0.13918107406926714,
+          "nll_lm_head_cos": 0.3291497238541625,
+          "pg_late_mlp_cos": 0.34305523716450403,
+          "pg_lm_head_cos": 0.5661713903902413,
+          "pg_skipped_reason": null
+        }
+      }
     },
     {
       "arm_id": "I4_iso_temp_kl",
       "priority": "P4",
-      "status": "running_or_queued",
+      "status": "probed_partial",
       "init_checkpoint_id": "t4_mopd_step351",
       "description": "C0 overlong mask + converged iso-entropy rollout T=0.814453125 + light reverse-KL anchor (beta_kl=0.01 to t4_mopd_step351).",
       "causal_question": "Basin/suffix stabilization test: does removing Step-0 suffix entropy inflation + anchoring basin curvature stop collapse without hurting peak accuracy?",
       "completed": null,
-      "val_summary": null,
+      "val_summary": {
+        "steps": [
+          0,
+          50,
+          100
+        ],
+        "peak_step": 100,
+        "peak_accuracy": 0.7733333333333333,
+        "final_step": 100,
+        "final_accuracy": 0.7733333333333333,
+        "final_format_survival": 0.94,
+        "final_eos_format_survival": 0.9964664310954063,
+        "final_truncation_rate": 0.056666666666666664,
+        "final_share_4k_8k+": 0.15666666666666668,
+        "final_format_4k_8k+": 0.6382978723404256,
+        "by_step": {
+          "0": {
+            "step": 0,
+            "num_samples": 600,
+            "accuracy": 0.755,
+            "format_survival": 0.965,
+            "truncation_rate": 0.03333333333333333,
+            "missing_answer_close_rate": 0.03333333333333333,
+            "eos_format_survival": 0.9982758620689656,
+            "mean_tokens": 1588.8583333333333,
+            "share_4k_8k+": 0.09833333333333333,
+            "format_survival_4k_8k+": 0.6610169491525424
+          },
+          "50": {
+            "step": 50,
+            "num_samples": 600,
+            "accuracy": 0.7616666666666667,
+            "format_survival": 0.9583333333333334,
+            "truncation_rate": 0.04,
+            "missing_answer_close_rate": 0.04,
+            "eos_format_survival": 0.9982638888888888,
+            "mean_tokens": 1765.5183333333334,
+            "share_4k_8k+": 0.125,
+            "format_survival_4k_8k+": 0.6666666666666666
+          },
+          "100": {
+            "step": 100,
+            "num_samples": 600,
+            "accuracy": 0.7733333333333333,
+            "format_survival": 0.94,
+            "truncation_rate": 0.056666666666666664,
+            "missing_answer_close_rate": 0.056666666666666664,
+            "eos_format_survival": 0.9964664310954063,
+            "mean_tokens": 1947.4033333333334,
+            "share_4k_8k+": 0.15666666666666668,
+            "format_survival_4k_8k+": 0.6382978723404256
+          }
+        }
+      },
       "probe_b": {},
       "probe_c": {},
       "probe_d": {}
